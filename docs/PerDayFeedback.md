@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **session_count** | **number** | Count of unique sessions (visitor count) | [optional] [default to 0]
 **human_message_count** | **number** | Count of human messages | [optional] [default to 0]
 **tool_calling_count** | **number** | Count of tool calls | [optional] [default to undefined]
+**error_message_count** | **number** | Count of error messages | [optional] [default to 0]
 
 ## Example
 
@@ -24,6 +25,7 @@ const instance: PerDayFeedback = {
     session_count,
     human_message_count,
     tool_calling_count,
+    error_message_count,
 };
 ```
 

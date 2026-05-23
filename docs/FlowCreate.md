@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **category_id** | **string** |  | [optional] [default to undefined]
 **engine_version** | [**FlowEngineVersion**](FlowEngineVersion.md) |  | [optional] [default to undefined]
 **try_flow_input_placeholder** | **string** |  | [optional] [default to undefined]
-**disable_text_input** | **boolean** |  | [optional] [default to undefined]
+**disable_text_input** | **boolean** | Disable the text input area in the chatbot for this flow | [optional] [default to false]
 
 ## Example
 

@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **product_plans** | [**{ [key: string]: SubscriptionPlan; }**](SubscriptionPlan.md) |  | [optional] [default to undefined]
 **billing_provider** | [**BillingProvider**](BillingProvider.md) |  | [optional] [default to undefined]
 **sudoer** | **boolean** | Whether the user has superuser privileges | [optional] [default to false]
+**onboarding** | [**OnboardingStateResponse**](OnboardingStateResponse.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -30,6 +31,7 @@ const instance: UserResponse = {
     product_plans,
     billing_provider,
     sudoer,
+    onboarding,
 };
 ```
 

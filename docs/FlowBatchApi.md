@@ -28,6 +28,8 @@ All URIs are relative to *https://api.flowhunt.io*
 |[**importCsv_0**](#importcsv_0) | **POST** /v2/flows/{flow_id}/batch/{batch_run_id}/import-csv | Import Csv|
 |[**listBatchRuns**](#listbatchruns) | **GET** /v2/flows/{flow_id}/batch | List Batch Runs|
 |[**listBatchRuns_0**](#listbatchruns_0) | **GET** /v2/flows/{flow_id}/batch | List Batch Runs|
+|[**searchBatchRun**](#searchbatchrun) | **POST** /v2/flows/{flow_id}/batch/{batch_run_id}/search | Search Batch Run|
+|[**searchBatchRun_0**](#searchbatchrun_0) | **POST** /v2/flows/{flow_id}/batch/{batch_run_id}/search | Search Batch Run|
 |[**startExportZip**](#startexportzip) | **POST** /v2/flows/{flow_id}/batch/{batch_run_id}/export-zip | Start Export Zip|
 |[**startExportZip_0**](#startexportzip_0) | **POST** /v2/flows/{flow_id}/batch/{batch_run_id}/export-zip | Start Export Zip|
 |[**stopAllRows**](#stopallrows) | **POST** /v2/flows/{flow_id}/batch/{batch_run_id}/stop-all | Stop All Rows|
@@ -1006,7 +1008,7 @@ const { status, data } = await apiInstance.exportCsv_0(
 # **getBatchRun**
 > FlowBatchRunDetailResponse getBatchRun()
 
-Get batch run details with cursor-based paginated rows.  Use ``rows_cursor`` (the ``next_cursor`` from a previous response) to fetch subsequent pages.  ``rows_status`` filters rows by their execution status.
+Get batch run details with paginated rows.
 
 ### Example
 
@@ -1073,7 +1075,7 @@ const { status, data } = await apiInstance.getBatchRun(
 # **getBatchRun_0**
 > FlowBatchRunDetailResponse getBatchRun_0()
 
-Get batch run details with cursor-based paginated rows.  Use ``rows_cursor`` (the ``next_cursor`` from a previous response) to fetch subsequent pages.  ``rows_status`` filters rows by their execution status.
+Get batch run details with paginated rows.
 
 ### Example
 
@@ -1492,6 +1494,130 @@ const { status, data } = await apiInstance.listBatchRuns_0(
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **searchBatchRun**
+> FlowBatchRunDetailResponse searchBatchRun(flowBatchSearchRequest)
+
+Search batch run details with paginated rows using POST request.
+
+### Example
+
+```typescript
+import {
+    FlowBatchApi,
+    Configuration,
+    FlowBatchSearchRequest
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new FlowBatchApi(configuration);
+
+let flowId: string; // (default to undefined)
+let batchRunId: string; // (default to undefined)
+let workspaceId: string; // (default to undefined)
+let flowBatchSearchRequest: FlowBatchSearchRequest; //
+
+const { status, data } = await apiInstance.searchBatchRun(
+    flowId,
+    batchRunId,
+    workspaceId,
+    flowBatchSearchRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **flowBatchSearchRequest** | **FlowBatchSearchRequest**|  | |
+| **flowId** | [**string**] |  | defaults to undefined|
+| **batchRunId** | [**string**] |  | defaults to undefined|
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**FlowBatchRunDetailResponse**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **searchBatchRun_0**
+> FlowBatchRunDetailResponse searchBatchRun_0(flowBatchSearchRequest)
+
+Search batch run details with paginated rows using POST request.
+
+### Example
+
+```typescript
+import {
+    FlowBatchApi,
+    Configuration,
+    FlowBatchSearchRequest
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new FlowBatchApi(configuration);
+
+let flowId: string; // (default to undefined)
+let batchRunId: string; // (default to undefined)
+let workspaceId: string; // (default to undefined)
+let flowBatchSearchRequest: FlowBatchSearchRequest; //
+
+const { status, data } = await apiInstance.searchBatchRun_0(
+    flowId,
+    batchRunId,
+    workspaceId,
+    flowBatchSearchRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **flowBatchSearchRequest** | **FlowBatchSearchRequest**|  | |
+| **flowId** | [**string**] |  | defaults to undefined|
+| **batchRunId** | [**string**] |  | defaults to undefined|
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**FlowBatchRunDetailResponse**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

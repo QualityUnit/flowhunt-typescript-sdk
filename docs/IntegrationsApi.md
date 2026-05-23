@@ -16,12 +16,18 @@ All URIs are relative to *https://api.flowhunt.io*
 |[**getAirtableBases**](#getairtablebases) | **GET** /v2/integrations/airtable/ | Get Airtable Bases|
 |[**getAirtableTables**](#getairtabletables) | **GET** /v2/integrations/airtable/bases/{base_id}/tables | Get Airtable Tables|
 |[**getAllIntegrations**](#getallintegrations) | **GET** /v2/integrations/all | Get All Integrations|
+|[**getAllowedDirectories**](#getalloweddirectories) | **GET** /v2/integrations/google/allowed_directories | Get Allowed Directories|
+|[**getAsanaProjectTasks**](#getasanaprojecttasks) | **GET** /v2/integrations/asana/{integration_id}/projects/{project_gid}/tasks | Get Asana Project Tasks|
+|[**getAsanaProjects**](#getasanaprojects) | **GET** /v2/integrations/asana/{integration_id}/projects | Get Asana Projects|
+|[**getAsanaUsers**](#getasanausers) | **GET** /v2/integrations/asana/{integration_id}/users | Get Asana Users|
+|[**getAsanaWorkspaces**](#getasanaworkspaces) | **GET** /v2/integrations/asana/ | Get Asana Workspaces|
 |[**getBranches**](#getbranches) | **GET** /v2/integrations/gitlab/branches | Get Branches|
 |[**getCalendars**](#getcalendars) | **GET** /v2/integrations/google/calendar | Get Calendars|
 |[**getClickupSpaces**](#getclickupspaces) | **GET** /v2/integrations/clickup/{integration_id}/spaces | Get Clickup Spaces|
 |[**getClickupWorkspaces**](#getclickupworkspaces) | **GET** /v2/integrations/clickup/ | Get Clickup Workspaces|
 |[**getConfluencePages**](#getconfluencepages) | **GET** /v2/integrations/atlassian/confluence/spaces/{space_key}/pages | Get Confluence Pages|
 |[**getConfluenceSpaces**](#getconfluencespaces) | **GET** /v2/integrations/atlassian/confluence/spaces | Get Confluence Spaces|
+|[**getDriveFolders**](#getdrivefolders) | **GET** /v2/integrations/google/drive_folders | Get Drive Folders|
 |[**getHubspotCustomChannelConnect**](#gethubspotcustomchannelconnect) | **GET** /v2/integrations/hubspot_custom_channel_connect | Get Hubspot Custom Channel Connect|
 |[**getIntegration**](#getintegration) | **GET** /v2/integrations/{slug}/{integration_id} | Get Integration|
 |[**getJiraAssignees**](#getjiraassignees) | **GET** /v2/integrations/atlassian/jira/projects/{project_key}/assignees | Get Jira Assignees|
@@ -30,6 +36,7 @@ All URIs are relative to *https://api.flowhunt.io*
 |[**getJiraTransitions**](#getjiratransitions) | **GET** /v2/integrations/atlassian/jira/issues/{issue_key}/transitions | Get Jira Transitions|
 |[**getMembers**](#getmembers) | **GET** /v2/integrations/wix/members | Get Members|
 |[**getPickerToken**](#getpickertoken) | **GET** /v2/integrations/google/picker_token | Get Picker Token|
+|[**getPowerbiWorkspaces**](#getpowerbiworkspaces) | **GET** /v2/integrations/powerbi/workspaces | Get Powerbi Workspaces|
 |[**getProfileInformation**](#getprofileinformation) | **GET** /v2/integrations/instagram/profile_information | Get Profile Information|
 |[**getProjects**](#getprojects) | **GET** /v2/integrations/gitlab/projects | Get Projects|
 |[**getRepos**](#getrepos) | **GET** /v2/integrations/github/repos | Get Repos|
@@ -48,11 +55,13 @@ All URIs are relative to *https://api.flowhunt.io*
 |[**manifest**](#manifest) | **GET** /v2/integrations/zendesk_channel/manifest.json | Manifest|
 |[**messagingWebhook**](#messagingwebhook) | **POST** /v2/integrations/zendesk_channel/messaging_webhook | Messaging Webhook|
 |[**messagingWebhookHead**](#messagingwebhookhead) | **HEAD** /v2/integrations/zendesk_channel/messaging_webhook | Messaging Webhook Head|
+|[**resolveIntegrationGatewayToken**](#resolveintegrationgatewaytoken) | **GET** /v2/integrations/integrate/gateway/{token} | Resolve an integration gateway token|
 |[**searchIntegrations**](#searchintegrations) | **POST** /v2/integrations/{slug} | Search Integrations|
 |[**shopRedact**](#shopredact) | **POST** /v2/integrations/shopify/webhooks/shop/redact | Shop Redact|
 |[**subscriptionCancel**](#subscriptioncancel) | **POST** /v2/integrations/shopify/webhooks/billing/subscription_cancel | Subscription Cancel|
 |[**subscriptionUpdate**](#subscriptionupdate) | **POST** /v2/integrations/shopify/webhooks/billing/subscription_update | Subscription Update|
 |[**updateAdminConsent**](#updateadminconsent) | **POST** /v2/integrations/microsoft_entra_id/admin_consent | Update Admin Consent|
+|[**updateAllowedDirectories**](#updatealloweddirectories) | **PUT** /v2/integrations/google/allowed_directories | Update Allowed Directories|
 
 # **adminUi**
 > string adminUi()
@@ -670,6 +679,273 @@ const { status, data } = await apiInstance.getAllIntegrations(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **getAllowedDirectories**
+> GoogleAllowedDirectoriesResponse getAllowedDirectories()
+
+
+### Example
+
+```typescript
+import {
+    IntegrationsApi,
+    Configuration
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new IntegrationsApi(configuration);
+
+let workspaceId: string; // (default to undefined)
+
+const { status, data } = await apiInstance.getAllowedDirectories(
+    workspaceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**GoogleAllowedDirectoriesResponse**
+
+### Authorization
+
+[HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getAsanaProjectTasks**
+> Array<AsanaTaskResponse> getAsanaProjectTasks()
+
+
+### Example
+
+```typescript
+import {
+    IntegrationsApi,
+    Configuration
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new IntegrationsApi(configuration);
+
+let integrationId: string; // (default to undefined)
+let projectGid: string; // (default to undefined)
+let workspaceId: string; // (default to undefined)
+
+const { status, data } = await apiInstance.getAsanaProjectTasks(
+    integrationId,
+    projectGid,
+    workspaceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **integrationId** | [**string**] |  | defaults to undefined|
+| **projectGid** | [**string**] |  | defaults to undefined|
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**Array<AsanaTaskResponse>**
+
+### Authorization
+
+[HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getAsanaProjects**
+> Array<AsanaProjectResponse> getAsanaProjects()
+
+
+### Example
+
+```typescript
+import {
+    IntegrationsApi,
+    Configuration
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new IntegrationsApi(configuration);
+
+let integrationId: string; // (default to undefined)
+let workspaceId: string; // (default to undefined)
+
+const { status, data } = await apiInstance.getAsanaProjects(
+    integrationId,
+    workspaceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **integrationId** | [**string**] |  | defaults to undefined|
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**Array<AsanaProjectResponse>**
+
+### Authorization
+
+[HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getAsanaUsers**
+> Array<AsanaUserResponse> getAsanaUsers()
+
+
+### Example
+
+```typescript
+import {
+    IntegrationsApi,
+    Configuration
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new IntegrationsApi(configuration);
+
+let integrationId: string; // (default to undefined)
+let workspaceId: string; // (default to undefined)
+
+const { status, data } = await apiInstance.getAsanaUsers(
+    integrationId,
+    workspaceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **integrationId** | [**string**] |  | defaults to undefined|
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**Array<AsanaUserResponse>**
+
+### Authorization
+
+[HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getAsanaWorkspaces**
+> Array<AsanaWorkspaceResponse> getAsanaWorkspaces()
+
+
+### Example
+
+```typescript
+import {
+    IntegrationsApi,
+    Configuration
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new IntegrationsApi(configuration);
+
+let workspaceId: string; // (default to undefined)
+
+const { status, data } = await apiInstance.getAsanaWorkspaces(
+    workspaceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**Array<AsanaWorkspaceResponse>**
+
+### Authorization
+
+[HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **getBranches**
 > GitLabBranchesResponse getBranches()
 
@@ -968,6 +1244,57 @@ const { status, data } = await apiInstance.getConfluenceSpaces(
 ### Return type
 
 **ConfluenceSpacesResponse**
+
+### Authorization
+
+[HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getDriveFolders**
+> GoogleDriveFoldersResponse getDriveFolders()
+
+
+### Example
+
+```typescript
+import {
+    IntegrationsApi,
+    Configuration
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new IntegrationsApi(configuration);
+
+let workspaceId: string; // (default to undefined)
+
+const { status, data } = await apiInstance.getDriveFolders(
+    workspaceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**GoogleDriveFoldersResponse**
 
 ### Authorization
 
@@ -1406,6 +1733,57 @@ const { status, data } = await apiInstance.getPickerToken(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **getPowerbiWorkspaces**
+> PowerBIWorkspacesResponse getPowerbiWorkspaces()
+
+
+### Example
+
+```typescript
+import {
+    IntegrationsApi,
+    Configuration
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new IntegrationsApi(configuration);
+
+let workspaceId: string; // (default to undefined)
+
+const { status, data } = await apiInstance.getPowerbiWorkspaces(
+    workspaceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**PowerBIWorkspacesResponse**
+
+### Authorization
+
+[HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **getProfileInformation**
 > InstagramProfileInformationResponse getProfileInformation()
 
@@ -1681,10 +2059,12 @@ const apiInstance = new IntegrationsApi(configuration);
 
 let slackTeamId: string; // (default to undefined)
 let workspaceId: string; // (default to undefined)
+let types: string; // (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getSlackChannels(
     slackTeamId,
-    workspaceId
+    workspaceId,
+    types
 );
 ```
 
@@ -1694,6 +2074,7 @@ const { status, data } = await apiInstance.getSlackChannels(
 |------------- | ------------- | ------------- | -------------|
 | **slackTeamId** | [**string**] |  | defaults to undefined|
 | **workspaceId** | [**string**] |  | defaults to undefined|
+| **types** | [**string**] |  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -2322,6 +2703,58 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **resolveIntegrationGatewayToken**
+> IntegrationGatewayResponse resolveIntegrationGatewayToken()
+
+Resolves a temporary token issued by an AI agent when a required integration is missing.  Returns the workspace and slug so the frontend can redirect to the integration setup page.
+
+### Example
+
+```typescript
+import {
+    IntegrationsApi,
+    Configuration
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new IntegrationsApi(configuration);
+
+let token: string; // (default to undefined)
+
+const { status, data } = await apiInstance.resolveIntegrationGatewayToken(
+    token
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **token** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**IntegrationGatewayResponse**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **searchIntegrations**
 > Array<IntegrationDetailResponse> searchIntegrations(integrationSearchRequest)
 
@@ -2586,6 +3019,61 @@ const { status, data } = await apiInstance.updateAdminConsent(
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **updateAllowedDirectories**
+> GoogleAllowedDirectoriesResponse updateAllowedDirectories(googleAllowedDirectoriesRequest)
+
+
+### Example
+
+```typescript
+import {
+    IntegrationsApi,
+    Configuration,
+    GoogleAllowedDirectoriesRequest
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new IntegrationsApi(configuration);
+
+let workspaceId: string; // (default to undefined)
+let googleAllowedDirectoriesRequest: GoogleAllowedDirectoriesRequest; //
+
+const { status, data } = await apiInstance.updateAllowedDirectories(
+    workspaceId,
+    googleAllowedDirectoriesRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **googleAllowedDirectoriesRequest** | **GoogleAllowedDirectoriesRequest**|  | |
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**GoogleAllowedDirectoriesResponse**
+
+### Authorization
+
+[HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

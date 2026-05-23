@@ -4,6 +4,8 @@ All URIs are relative to *https://api.flowhunt.io*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
+|[**bulkDeleteFlows**](#bulkdeleteflows) | **POST** /v2/flows/delete | Bulk Delete Flows|
+|[**bulkUpdateFlows**](#bulkupdateflows) | **POST** /v2/flows/update | Bulk Update Flows|
 |[**cancelFlowSession**](#cancelflowsession) | **POST** /v2/flows/sessions/{session_id}/cancel | Cancel Flow Session|
 |[**createChatbotSession**](#createchatbotsession) | **POST** /v2/flows/sessions/create | Create Chatbot Session|
 |[**createFlow**](#createflow) | **POST** /v2/flows/create | Create Flow|
@@ -17,6 +19,7 @@ All URIs are relative to *https://api.flowhunt.io*
 |[**deleteFlowCron**](#deleteflowcron) | **DELETE** /v2/flows/crons/{flow_id}/{cron_id} | Delete Flow Cron|
 |[**downloadAttachment**](#downloadattachment) | **GET** /v2/flows/sessions/{session_id}/attachments/{file_id} | Download attachment|
 |[**executeFlowCron**](#executeflowcron) | **POST** /v2/flows/crons/{flow_id}/{cron_id}/execute | Execute Flow Cron|
+|[**fireChatHook**](#firechathook) | **POST** /v2/flows/sessions/{session_id}/hook | Fire Chat Hook|
 |[**generateCommitMessage**](#generatecommitmessage) | **POST** /v2/flows/{flow_id}/generate-commit-msg | Generate Commit Message|
 |[**get**](#get) | **GET** /v2/flows/{flow_id} | Get|
 |[**getAllComponents**](#getallcomponents) | **GET** /v2/flows/components/all | Get All Components|
@@ -40,7 +43,118 @@ All URIs are relative to *https://api.flowhunt.io*
 |[**updateFlow**](#updateflow) | **PUT** /v2/flows/{flow_id} | Update Flow|
 |[**updateFlowCategory**](#updateflowcategory) | **PUT** /v2/flows/categories/{cat_id} | Update Flow Category|
 |[**updateFlowCron**](#updateflowcron) | **PUT** /v2/flows/crons/{flow_id}/{cron_id} | Update Flow Cron|
+|[**updateSessionVariables**](#updatesessionvariables) | **PATCH** /v2/flows/sessions/{session_id}/variables | Update Session Variables|
 |[**uploadAttachments**](#uploadattachments) | **POST** /v2/flows/sessions/{session_id}/attachments | Upload Attachments|
+
+# **bulkDeleteFlows**
+> Completed bulkDeleteFlows(flowBulkDeleteRequest)
+
+
+### Example
+
+```typescript
+import {
+    FlowsApi,
+    Configuration,
+    FlowBulkDeleteRequest
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new FlowsApi(configuration);
+
+let workspaceId: string; // (default to undefined)
+let flowBulkDeleteRequest: FlowBulkDeleteRequest; //
+
+const { status, data } = await apiInstance.bulkDeleteFlows(
+    workspaceId,
+    flowBulkDeleteRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **flowBulkDeleteRequest** | **FlowBulkDeleteRequest**|  | |
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**Completed**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **bulkUpdateFlows**
+> Completed bulkUpdateFlows(flowBulkUpdateRequest)
+
+
+### Example
+
+```typescript
+import {
+    FlowsApi,
+    Configuration,
+    FlowBulkUpdateRequest
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new FlowsApi(configuration);
+
+let workspaceId: string; // (default to undefined)
+let flowBulkUpdateRequest: FlowBulkUpdateRequest; //
+
+const { status, data } = await apiInstance.bulkUpdateFlows(
+    workspaceId,
+    flowBulkUpdateRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **flowBulkUpdateRequest** | **FlowBulkUpdateRequest**|  | |
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**Completed**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **cancelFlowSession**
 > Completed cancelFlowSession()
@@ -754,6 +868,61 @@ const { status, data } = await apiInstance.executeFlowCron(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **fireChatHook**
+> FlowSessionInvocationResponse fireChatHook(flowSessionHookRequest)
+
+
+### Example
+
+```typescript
+import {
+    FlowsApi,
+    Configuration,
+    FlowSessionHookRequest
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new FlowsApi(configuration);
+
+let sessionId: string; // (default to undefined)
+let flowSessionHookRequest: FlowSessionHookRequest; //
+
+const { status, data } = await apiInstance.fireChatHook(
+    sessionId,
+    flowSessionHookRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **flowSessionHookRequest** | **FlowSessionHookRequest**|  | |
+| **sessionId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**FlowSessionInvocationResponse**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **generateCommitMessage**
 > FlowCommitResponse generateCommitMessage()
 
@@ -964,7 +1133,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getAttachments**
-> Array<FlowSessionAttachmentResponse> getAttachments()
+> Array<InhouseAttachment> getAttachments()
 
 
 ### Example
@@ -994,7 +1163,7 @@ const { status, data } = await apiInstance.getAttachments(
 
 ### Return type
 
-**Array<FlowSessionAttachmentResponse>**
+**Array<InhouseAttachment>**
 
 ### Authorization
 
@@ -2022,8 +2191,63 @@ const { status, data } = await apiInstance.updateFlowCron(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **updateSessionVariables**
+> FlowSessionVariablesResponse updateSessionVariables(flowSessionVariablesRequest)
+
+
+### Example
+
+```typescript
+import {
+    FlowsApi,
+    Configuration,
+    FlowSessionVariablesRequest
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new FlowsApi(configuration);
+
+let sessionId: string; // (default to undefined)
+let flowSessionVariablesRequest: FlowSessionVariablesRequest; //
+
+const { status, data } = await apiInstance.updateSessionVariables(
+    sessionId,
+    flowSessionVariablesRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **flowSessionVariablesRequest** | **FlowSessionVariablesRequest**|  | |
+| **sessionId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**FlowSessionVariablesResponse**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **uploadAttachments**
-> FlowSessionAttachmentResponse uploadAttachments()
+> InhouseAttachment uploadAttachments()
 
 
 ### Example
@@ -2056,7 +2280,7 @@ const { status, data } = await apiInstance.uploadAttachments(
 
 ### Return type
 
-**FlowSessionAttachmentResponse**
+**InhouseAttachment**
 
 ### Authorization
 

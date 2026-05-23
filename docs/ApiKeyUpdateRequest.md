@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**display_name** | **string** | User defined name of the API key | [default to undefined]
+**display_name** | **string** |  | [optional] [default to undefined]
 **valid_to** | **string** |  | [optional] [default to undefined]
 
 ## Example

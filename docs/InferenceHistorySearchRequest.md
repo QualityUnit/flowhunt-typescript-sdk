@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **from_date** | **string** |  | [optional] [default to undefined]
 **to_date** | **string** |  | [optional] [default to undefined]
 **limit** | **number** | The number of results to return | [optional] [default to 10]
-**search_after** | **Array&lt;any&gt;** |  | [optional] [default to undefined]
+**search_after** | [**Array&lt;InferenceHistorySearchRequestSearchAfterInner&gt;**](InferenceHistorySearchRequestSearchAfterInner.md) |  | [optional] [default to undefined]
 **base_model** | [**BaseFoundationModel**](BaseFoundationModel.md) |  | [optional] [default to undefined]
 **style** | **string** |  | [optional] [default to undefined]
 **effect** | **string** |  | [optional] [default to undefined]

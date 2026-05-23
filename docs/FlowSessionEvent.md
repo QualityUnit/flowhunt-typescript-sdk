@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **credits** | **number** | Credits | [default to undefined]
 **metadata** | [**Metadata**](Metadata.md) |  | [optional] [default to undefined]
 **component_name** | **string** |  | [optional] [default to undefined]
+**run_id** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -30,6 +31,7 @@ const instance: FlowSessionEvent = {
     credits,
     metadata,
     component_name,
+    run_id,
 };
 ```
 

@@ -6,6 +6,7 @@ All URIs are relative to *https://api.flowhunt.io*
 |------------- | ------------- | -------------|
 |[**checkMigrationReadiness**](#checkmigrationreadiness) | **GET** /v3/flows/{flow_id}/migration-readiness | Check Migration Readiness|
 |[**createV3FlowAssistantSession**](#createv3flowassistantsession) | **POST** /v3/flow-assistants/create | Create V3 Flow Assistant Session|
+|[**fireSessionClosed**](#firesessionclosed) | **POST** /v3/flows/{flow_id}/sessions/{session_id}/fire-session-closed | Fire Session Closed|
 |[**getAllComponentsV3**](#getallcomponentsv3) | **GET** /v3/flows/components/all | Get All Components V3|
 |[**getTool**](#gettool) | **GET** /v3/tools/{step_name} | Get Tool|
 |[**getV3Components**](#getv3components) | **GET** /v3/flows/components/v3 | Get V3 Components|
@@ -123,6 +124,64 @@ const { status, data } = await apiInstance.createV3FlowAssistantSession(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**201** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **fireSessionClosed**
+> ManualSessionClosedResponse fireSessionClosed()
+
+Manually fire the SessionClosed trigger for a live session.  Used from the flow-editor playground so authors can iterate on their close-session branch without waiting ~3h for the natural idle timer.  Behaviour: - Loads the DRAFT branch of the flow (the version being authored). - Validates the flow contains a SessionClosed trigger node. - Validates the session exists in Redis and belongs to the workspace. - Rejects (409) when the session is already suppressed/escalated. - Revokes the pending Celery close-session task. - Marks the session ``session_close_suppressed`` so the scheduled task   cannot fire after this manual run. - Synchronously starts the close-session execution; the actual branch   output streams via the regular session event channel.  Args:     workspace_id: The workspace ID.     flow_id: The flow whose SessionClosed branch should fire.     session_id: The live session id to close.     flow_v3_controller: Injected controller.     user: Current authenticated user (must have UPDATE permission on         the workspace).  Returns:     ManualSessionClosedResponse with run_id and pending status.
+
+### Example
+
+```typescript
+import {
+    V3Api,
+    Configuration
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new V3Api(configuration);
+
+let flowId: string; // (default to undefined)
+let sessionId: string; // (default to undefined)
+let workspaceId: string; // (default to undefined)
+
+const { status, data } = await apiInstance.fireSessionClosed(
+    flowId,
+    sessionId,
+    workspaceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **flowId** | [**string**] |  | defaults to undefined|
+| **sessionId** | [**string**] |  | defaults to undefined|
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**ManualSessionClosedResponse**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
 |**422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

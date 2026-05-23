@@ -31,6 +31,20 @@
 
 * `HookWaitingForInput` (value: `'hook_waiting_for_input'`)
 
+* `EvaluateClientJs` (value: `'evaluate_client_js'`)
+
+* `SessionClosed` (value: `'session_closed'`)
+
+* `AgentInitialized` (value: `'agent_initialized'`)
+
+* `SubagentPrompt` (value: `'subagent_prompt'`)
+
+* `HitlApprovalRequested` (value: `'hitl_approval_requested'`)
+
+* `IntegrationMissing` (value: `'integration_missing'`)
+
+* `FileAccessRequired` (value: `'file_access_required'`)
+
 * `AddComponent` (value: `'add_component'`)
 
 * `DeleteComponent` (value: `'delete_component'`)

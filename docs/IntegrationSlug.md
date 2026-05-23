@@ -85,7 +85,15 @@
 
 * `ClickupIntegration` (value: `'clickup_integration'`)
 
+* `AsanaIntegration` (value: `'asana_integration'`)
+
+* `SalesforceIntegration` (value: `'salesforce_integration'`)
+
+* `FinstatIntegration` (value: `'finstat_integration'`)
+
 * `KlaviyoIntegration` (value: `'klaviyo_integration'`)
+
+* `SmtpMailIntegration` (value: `'smtp_mail_integration'`)
 
 * `GoogleCalendarIntegration` (value: `'google_calendar_integration'`)
 

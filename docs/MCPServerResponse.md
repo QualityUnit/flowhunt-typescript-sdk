@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **created_at** | **string** | Creation timestamp | [default to undefined]
 **updated_at** | **string** | Last update timestamp | [default to undefined]
 **remote_mcp_url** | **string** |  | [optional] [default to undefined]
+**mcp_api_key** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -29,6 +30,7 @@ const instance: MCPServerResponse = {
     created_at,
     updated_at,
     remote_mcp_url,
+    mcp_api_key,
 };
 ```
 

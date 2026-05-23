@@ -7,9 +7,9 @@ Metadata
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **message_id** | **string** | Message ID | [default to undefined]
-**message** | **string** | Message | [default to undefined]
+**message** | **string** | User-facing message explaining why access is needed | [default to '']
 **sender** | [**HumanAgentSender**](HumanAgentSender.md) |  | [optional] [default to undefined]
-**tool_name** | **string** | Tool name | [default to undefined]
+**tool_name** | **string** | Name of the tool requiring approval | [default to undefined]
 **loading_desc** | **string** | Loading description | [default to undefined]
 **icon** | **string** |  | [optional] [default to undefined]
 **color** | **string** |  | [optional] [default to undefined]
@@ -25,14 +25,28 @@ Name | Type | Description | Notes
 **artefacts** | [**Array&lt;FlowSessionArtefactInfo&gt;**](FlowSessionArtefactInfo.md) | List of artefact files created by agent | [default to undefined]
 **cot_id** | **string** | Unique CoT identifier for updates | [default to undefined]
 **content** | **string** | Chain of thought / reasoning text | [default to undefined]
+**agent_name** | **string** | Name of the agent | [default to undefined]
+**agent_type** | **string** | Agent type: supervisor, lead, or worker | [default to undefined]
+**model** | **string** | LLM model name used by the agent | [default to undefined]
+**task** | **string** | The full prompt sent to the subagent. | [default to undefined]
+**started_by** | **string** | Name of the agent that initiated this delegation. | [default to undefined]
+**target_agent** | **string** | Name of the subagent receiving the task. | [default to undefined]
 **todo_id** | **string** | Unique todo list identifier for updates | [default to undefined]
 **todos** | [**Array&lt;TodoItem&gt;**](TodoItem.md) | List of todo items | [default to undefined]
 **action_description** | **string** |  | [optional] [default to undefined]
 **duration_ms** | **number** |  | [optional] [default to undefined]
 **stage** | **string** | Initialization stage (e.g., \&#39;starting\&#39;, \&#39;creating_agent\&#39;, \&#39;ready\&#39;) | [default to undefined]
 **hook_id** | **string** | Hook ID for resuming the hook | [default to undefined]
-**hook_name** | **string** | Hook name (e.g., \&#39;wait_for_user_input\&#39;) | [default to undefined]
+**hook_name** | **string** | Internal pyworkflow hook name | [default to undefined]
 **prompt_message** | **string** | Message to show the user | [default to undefined]
+**script** | **string** | JS expression to evaluate in the visitor\&#39;s browser | [default to undefined]
+**timeout_ms** | **number** | Maximum time the widget should wait before returning a timeout error | [optional] [default to 5000]
+**request_id** | **string** | Correlates the request with the response posted back from the widget | [default to undefined]
+**hitl_id** | **string** | HITL request ID for correlation | [optional] [default to '']
+**tool_args** | **{ [key: string]: any; }** | Arguments the tool would be called with | [default to undefined]
+**tool_description** | **string** | Description of the tool | [optional] [default to '']
+**channel** | **string** | Notification channel type | [optional] [default to 'flowhunt']
+**channel_config** | **{ [key: string]: any; }** | Channel-specific configuration | [optional] [default to undefined]
 **action_id** | **string** | Action ID | [default to undefined]
 **component_id** | **string** | Component ID | [default to undefined]
 **component_type** | **string** | Component name | [default to undefined]
@@ -49,7 +63,10 @@ Name | Type | Description | Notes
 **file_id** | **string** | File ID | [default to undefined]
 **file_name** | **string** | File name | [default to undefined]
 **file_type** | **string** |  | [optional] [default to undefined]
-**document_type** | [**DocumentType**](DocumentType.md) |  | [optional] [default to undefined]
+**document_type** | **string** | Type of document (e.g., google_sheets) | [default to undefined]
+**slug** | **string** | Integration slug that is missing | [default to undefined]
+**integration_url** | **string** | URL for the user to set up the integration | [default to undefined]
+**document_id** | **string** | ID of the document requiring access | [default to undefined]
 
 ## Example
 
@@ -76,6 +93,12 @@ const instance: Metadata = {
     artefacts,
     cot_id,
     content,
+    agent_name,
+    agent_type,
+    model,
+    task,
+    started_by,
+    target_agent,
     todo_id,
     todos,
     action_description,
@@ -84,6 +107,14 @@ const instance: Metadata = {
     hook_id,
     hook_name,
     prompt_message,
+    script,
+    timeout_ms,
+    request_id,
+    hitl_id,
+    tool_args,
+    tool_description,
+    channel,
+    channel_config,
     action_id,
     component_id,
     component_type,
@@ -101,6 +132,9 @@ const instance: Metadata = {
     file_name,
     file_type,
     document_type,
+    slug,
+    integration_url,
+    document_id,
 };
 ```
 

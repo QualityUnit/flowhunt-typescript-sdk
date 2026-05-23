@@ -24,10 +24,12 @@ const apiInstance = new SlackApi(configuration);
 
 let slackTeamId: string; // (default to undefined)
 let workspaceId: string; // (default to undefined)
+let types: string; // (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getSlackChannels(
     slackTeamId,
-    workspaceId
+    workspaceId,
+    types
 );
 ```
 
@@ -37,6 +39,7 @@ const { status, data } = await apiInstance.getSlackChannels(
 |------------- | ------------- | ------------- | -------------|
 | **slackTeamId** | [**string**] |  | defaults to undefined|
 | **workspaceId** | [**string**] |  | defaults to undefined|
+| **types** | [**string**] |  | (optional) defaults to undefined|
 
 
 ### Return type

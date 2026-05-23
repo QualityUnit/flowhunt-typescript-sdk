@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **session_count** | **number** | Total count of unique sessions (visitor count) | [optional] [default to 0]
 **human_message_count** | **number** | Average human messages per session | [optional] [default to 0.0]
 **tool_calling_count** | **number** | Average tool calls per session | [optional] [default to 0.0]
+**avg_error_message** | **number** | Average error messages per session | [optional] [default to 0.0]
 
 ## Example
 
@@ -22,6 +23,7 @@ const instance: TotalFeedback = {
     session_count,
     human_message_count,
     tool_calling_count,
+    avg_error_message,
 };
 ```
 

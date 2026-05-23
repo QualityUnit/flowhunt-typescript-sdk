@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **status** | **string** |  | [default to undefined]
+**failed** | **Array&lt;string&gt;** | IDs of items that failed to process in bulk operations | [optional] [default to undefined]
 
 ## Example
 
@@ -14,6 +15,7 @@ import { Completed } from 'flowhunt';
 
 const instance: Completed = {
     status,
+    failed,
 };
 ```
 

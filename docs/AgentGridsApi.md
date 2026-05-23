@@ -14,6 +14,7 @@ All URIs are relative to *https://api.flowhunt.io*
 |[**insertRow**](#insertrow) | **POST** /v2/agent_grids/{agent_grid_id}/rows | Insert a row|
 |[**insertRowsBulk**](#insertrowsbulk) | **POST** /v2/agent_grids/{agent_grid_id}/rows/bulk | Bulk insert rows|
 |[**listAgentGrids**](#listagentgrids) | **GET** /v2/agent_grids/ | List all Flow Tables|
+|[**searchAgentGrids**](#searchagentgrids) | **POST** /v2/agent_grids/search | Search Flow Tables|
 |[**searchRows**](#searchrows) | **POST** /v2/agent_grids/{agent_grid_id}/search | Search rows|
 
 # **createAgentGrid**
@@ -573,6 +574,62 @@ const { status, data } = await apiInstance.listAgentGrids(
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **searchAgentGrids**
+> Array<AgentGridResponse> searchAgentGrids(agentGridSearchListRequest)
+
+Returns Flow Tables (Agent Grids) for the workspace, optionally filtered by a case-insensitive substring match on name or description. An empty body returns the full list.
+
+### Example
+
+```typescript
+import {
+    AgentGridsApi,
+    Configuration,
+    AgentGridSearchListRequest
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new AgentGridsApi(configuration);
+
+let workspaceId: string; // (default to undefined)
+let agentGridSearchListRequest: AgentGridSearchListRequest; //
+
+const { status, data } = await apiInstance.searchAgentGrids(
+    workspaceId,
+    agentGridSearchListRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **agentGridSearchListRequest** | **AgentGridSearchListRequest**|  | |
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**Array<AgentGridResponse>**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

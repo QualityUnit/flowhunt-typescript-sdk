@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **name** | **string** | Field name (must be snake_case: lowercase letters, numbers, underscores only) | [default to undefined]
 **field_type** | [**AgentGridFieldType**](AgentGridFieldType.md) | Field type | [default to undefined]
 **required** | **boolean** | Whether the field is required | [optional] [default to false]
+**unique** | **boolean** | Whether the field is part of the unique-key set. Rows with the same composite values across all unique fields upsert in place instead of duplicating. Unique fields must also be required and cannot be of type boolean. | [optional] [default to false]
 
 ## Example
 
@@ -19,6 +20,7 @@ const instance: AgentGridFieldRequest = {
     name,
     field_type,
     required,
+    unique,
 };
 ```
 

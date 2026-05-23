@@ -4,12 +4,68 @@ All URIs are relative to *https://api.flowhunt.io*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
+|[**bulkDeleteMcpServers**](#bulkdeletemcpservers) | **POST** /v2/mcp_servers/delete | Bulk Delete Mcp Servers|
 |[**createMcpServer**](#createmcpserver) | **POST** /v2/mcp_servers/create | Create Mcp Server|
 |[**deleteMcpServer**](#deletemcpserver) | **DELETE** /v2/mcp_servers/{mcp_server_id} | Delete Mcp Server|
 |[**getAllMcpSubservers**](#getallmcpsubservers) | **GET** /v2/mcp_servers/all | Get All Mcp Subservers|
 |[**getMcpServer**](#getmcpserver) | **GET** /v2/mcp_servers/{mcp_server_id} | Get Mcp Server|
 |[**searchMcpServers**](#searchmcpservers) | **POST** /v2/mcp_servers/ | Search Mcp Servers|
 |[**updateMcpServer**](#updatemcpserver) | **PUT** /v2/mcp_servers/{mcp_server_id} | Update Mcp Server|
+
+# **bulkDeleteMcpServers**
+> Completed bulkDeleteMcpServers(mCPServerBulkDeleteRequest)
+
+
+### Example
+
+```typescript
+import {
+    MCPServersApi,
+    Configuration,
+    MCPServerBulkDeleteRequest
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new MCPServersApi(configuration);
+
+let workspaceId: string; // (default to undefined)
+let mCPServerBulkDeleteRequest: MCPServerBulkDeleteRequest; //
+
+const { status, data } = await apiInstance.bulkDeleteMcpServers(
+    workspaceId,
+    mCPServerBulkDeleteRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **mCPServerBulkDeleteRequest** | **MCPServerBulkDeleteRequest**|  | |
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**Completed**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **createMcpServer**
 > MCPServerResponse createMcpServer(mCPServerCreateRequest)

@@ -21,6 +21,8 @@ Name | Type | Description | Notes
 **url** | **string** |  | [optional] [default to undefined]
 **positive_feedback_count** | **number** |  | [optional] [default to undefined]
 **negative_feedback_count** | **number** |  | [optional] [default to undefined]
+**error_message_count** | **number** |  | [optional] [default to undefined]
+**chat_session_title** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -44,6 +46,8 @@ const instance: FlowSessionViewResponse = {
     url,
     positive_feedback_count,
     negative_feedback_count,
+    error_message_count,
+    chat_session_title,
 };
 ```
 

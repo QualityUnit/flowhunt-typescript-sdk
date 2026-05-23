@@ -35,6 +35,7 @@ Name | Type | Description | Notes
 **remove_branding** | **boolean** |  | [optional] [default to undefined]
 **chatbot_style** | **string** |  | [optional] [default to undefined]
 **session_message_history** | **boolean** |  | [optional] [default to undefined]
+**show_embed_close_button** | **boolean** |  | [optional] [default to undefined]
 **chatbot_bubble_size** | **number** |  | [optional] [default to undefined]
 **message_header_logo_url** | **string** |  | [optional] [default to undefined]
 **popup_messages** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
@@ -78,6 +79,7 @@ const instance: ChatbotResponse = {
     remove_branding,
     chatbot_style,
     session_message_history,
+    show_embed_close_button,
     chatbot_bubble_size,
     message_header_logo_url,
     popup_messages,

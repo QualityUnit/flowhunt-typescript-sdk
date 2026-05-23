@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **owner_name** | **string** | Name of the owner of the workspace | [default to undefined]
 **owner_email** | **string** | Email of the owner of the workspace | [default to undefined]
 **role** | **string** | Role of the user in the workspace (A - Admin, E - Editor, M - Member, G - Guest) | [default to undefined]
+**can_white_label** | **boolean** | Whether the workspace owner has white label enabled | [optional] [default to false]
 
 ## Example
 
@@ -22,6 +23,7 @@ const instance: WorkspaceRole = {
     owner_name,
     owner_email,
     role,
+    can_white_label,
 };
 ```
 

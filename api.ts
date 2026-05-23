@@ -24,6 +24,522 @@ import type { RequestArgs } from './base';
 import { BASE_PATH, COLLECTION_FORMATS, BaseAPI, RequiredError, operationServerMap } from './base';
 
 /**
+ * Slim shape used on the library catalog grid.
+ * @export
+ * @interface AIProjectTemplateCardResponse
+ */
+export interface AIProjectTemplateCardResponse {
+    /**
+     * 
+     * @type {string}
+     * @memberof AIProjectTemplateCardResponse
+     */
+    'id': string;
+    /**
+     * 
+     * @type {number}
+     * @memberof AIProjectTemplateCardResponse
+     */
+    'version': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof AIProjectTemplateCardResponse
+     */
+    'role': AIProjectTemplateCardResponseRoleEnum;
+    /**
+     * 
+     * @type {string}
+     * @memberof AIProjectTemplateCardResponse
+     */
+    'team_size_bucket': AIProjectTemplateCardResponseTeamSizeBucketEnum;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof AIProjectTemplateCardResponse
+     */
+    'integrations_for_card': Array<string>;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof AIProjectTemplateCardResponse
+     */
+    'tags': Array<string>;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof AIProjectTemplateCardResponse
+     */
+    'aha_pick': boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof AIProjectTemplateCardResponse
+     */
+    'popular': boolean;
+    /**
+     * 
+     * @type {string}
+     * @memberof AIProjectTemplateCardResponse
+     */
+    'setup_time_label': string;
+    /**
+     * 
+     * @type {number}
+     * @memberof AIProjectTemplateCardResponse
+     */
+    'hire_count': number;
+    /**
+     * 
+     * @type {number}
+     * @memberof AIProjectTemplateCardResponse
+     */
+    'rating': number | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AIProjectTemplateCardResponse
+     */
+    'name': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AIProjectTemplateCardResponse
+     */
+    'tagline': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AIProjectTemplateCardResponse
+     */
+    'description': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AIProjectTemplateCardResponse
+     */
+    'icon_emoji': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AIProjectTemplateCardResponse
+     */
+    'icon_color_class': AIProjectTemplateCardResponseIconColorClassEnum;
+    /**
+     * 
+     * @type {string}
+     * @memberof AIProjectTemplateCardResponse
+     */
+    'banner_style': AIProjectTemplateCardResponseBannerStyleEnum | null;
+    /**
+     * 
+     * @type {TeamPreview}
+     * @memberof AIProjectTemplateCardResponse
+     */
+    'team_preview': TeamPreview;
+    /**
+     * 
+     * @type {Array<RequiredIntegration>}
+     * @memberof AIProjectTemplateCardResponse
+     */
+    'required_integrations': Array<RequiredIntegration>;
+    /**
+     * 
+     * @type {InitialIssueSeed}
+     * @memberof AIProjectTemplateCardResponse
+     */
+    'initial_periodic_issue': InitialIssueSeed | null;
+}
+
+export const AIProjectTemplateCardResponseRoleEnum = {
+    Marketing: 'marketing',
+    Sales: 'sales',
+    Engineering: 'engineering',
+    Operations: 'operations',
+    Support: 'support',
+    Research: 'research',
+    Hr: 'hr',
+    Product: 'product',
+    Finance: 'finance'
+} as const;
+
+export type AIProjectTemplateCardResponseRoleEnum = typeof AIProjectTemplateCardResponseRoleEnum[keyof typeof AIProjectTemplateCardResponseRoleEnum];
+export const AIProjectTemplateCardResponseTeamSizeBucketEnum = {
+    Solo: 'solo',
+    _23: '2-3',
+    _46: '4-6',
+    _7: '7+'
+} as const;
+
+export type AIProjectTemplateCardResponseTeamSizeBucketEnum = typeof AIProjectTemplateCardResponseTeamSizeBucketEnum[keyof typeof AIProjectTemplateCardResponseTeamSizeBucketEnum];
+export const AIProjectTemplateCardResponseIconColorClassEnum = {
+    IcBlue: 'ic-blue',
+    IcPink: 'ic-pink',
+    IcAmber: 'ic-amber',
+    IcGreen: 'ic-green',
+    IcViolet: 'ic-violet',
+    IcCyan: 'ic-cyan',
+    IcRose: 'ic-rose',
+    IcSlate: 'ic-slate',
+    IcOrange: 'ic-orange',
+    IcTeal: 'ic-teal',
+    IcIndigo: 'ic-indigo',
+    IcYellow: 'ic-yellow'
+} as const;
+
+export type AIProjectTemplateCardResponseIconColorClassEnum = typeof AIProjectTemplateCardResponseIconColorClassEnum[keyof typeof AIProjectTemplateCardResponseIconColorClassEnum];
+export const AIProjectTemplateCardResponseBannerStyleEnum = {
+    BannerResearch: 'banner-research',
+    BannerContent: 'banner-content',
+    BannerSales: 'banner-sales'
+} as const;
+
+export type AIProjectTemplateCardResponseBannerStyleEnum = typeof AIProjectTemplateCardResponseBannerStyleEnum[keyof typeof AIProjectTemplateCardResponseBannerStyleEnum];
+
+/**
+ * Detail shape — adds required-integration hints. Intentionally omits agents_spec and initial_issues to keep the payload small and avoid leaking the full team graph to clients.
+ * @export
+ * @interface AIProjectTemplateDetailResponse
+ */
+export interface AIProjectTemplateDetailResponse {
+    /**
+     * 
+     * @type {string}
+     * @memberof AIProjectTemplateDetailResponse
+     */
+    'id': string;
+    /**
+     * 
+     * @type {number}
+     * @memberof AIProjectTemplateDetailResponse
+     */
+    'version': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof AIProjectTemplateDetailResponse
+     */
+    'role': AIProjectTemplateDetailResponseRoleEnum;
+    /**
+     * 
+     * @type {string}
+     * @memberof AIProjectTemplateDetailResponse
+     */
+    'team_size_bucket': AIProjectTemplateDetailResponseTeamSizeBucketEnum;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof AIProjectTemplateDetailResponse
+     */
+    'integrations_for_card': Array<string>;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof AIProjectTemplateDetailResponse
+     */
+    'tags': Array<string>;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof AIProjectTemplateDetailResponse
+     */
+    'aha_pick': boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof AIProjectTemplateDetailResponse
+     */
+    'popular': boolean;
+    /**
+     * 
+     * @type {string}
+     * @memberof AIProjectTemplateDetailResponse
+     */
+    'setup_time_label': string;
+    /**
+     * 
+     * @type {number}
+     * @memberof AIProjectTemplateDetailResponse
+     */
+    'hire_count': number;
+    /**
+     * 
+     * @type {number}
+     * @memberof AIProjectTemplateDetailResponse
+     */
+    'rating': number | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AIProjectTemplateDetailResponse
+     */
+    'name': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AIProjectTemplateDetailResponse
+     */
+    'tagline': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AIProjectTemplateDetailResponse
+     */
+    'description': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AIProjectTemplateDetailResponse
+     */
+    'icon_emoji': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AIProjectTemplateDetailResponse
+     */
+    'icon_color_class': AIProjectTemplateDetailResponseIconColorClassEnum;
+    /**
+     * 
+     * @type {string}
+     * @memberof AIProjectTemplateDetailResponse
+     */
+    'banner_style': AIProjectTemplateDetailResponseBannerStyleEnum | null;
+    /**
+     * 
+     * @type {TeamPreview}
+     * @memberof AIProjectTemplateDetailResponse
+     */
+    'team_preview': TeamPreview;
+    /**
+     * 
+     * @type {Array<RequiredIntegration>}
+     * @memberof AIProjectTemplateDetailResponse
+     */
+    'required_integrations': Array<RequiredIntegration>;
+    /**
+     * 
+     * @type {InitialIssueSeed}
+     * @memberof AIProjectTemplateDetailResponse
+     */
+    'initial_periodic_issue': InitialIssueSeed | null;
+}
+
+export const AIProjectTemplateDetailResponseRoleEnum = {
+    Marketing: 'marketing',
+    Sales: 'sales',
+    Engineering: 'engineering',
+    Operations: 'operations',
+    Support: 'support',
+    Research: 'research',
+    Hr: 'hr',
+    Product: 'product',
+    Finance: 'finance'
+} as const;
+
+export type AIProjectTemplateDetailResponseRoleEnum = typeof AIProjectTemplateDetailResponseRoleEnum[keyof typeof AIProjectTemplateDetailResponseRoleEnum];
+export const AIProjectTemplateDetailResponseTeamSizeBucketEnum = {
+    Solo: 'solo',
+    _23: '2-3',
+    _46: '4-6',
+    _7: '7+'
+} as const;
+
+export type AIProjectTemplateDetailResponseTeamSizeBucketEnum = typeof AIProjectTemplateDetailResponseTeamSizeBucketEnum[keyof typeof AIProjectTemplateDetailResponseTeamSizeBucketEnum];
+export const AIProjectTemplateDetailResponseIconColorClassEnum = {
+    IcBlue: 'ic-blue',
+    IcPink: 'ic-pink',
+    IcAmber: 'ic-amber',
+    IcGreen: 'ic-green',
+    IcViolet: 'ic-violet',
+    IcCyan: 'ic-cyan',
+    IcRose: 'ic-rose',
+    IcSlate: 'ic-slate',
+    IcOrange: 'ic-orange',
+    IcTeal: 'ic-teal',
+    IcIndigo: 'ic-indigo',
+    IcYellow: 'ic-yellow'
+} as const;
+
+export type AIProjectTemplateDetailResponseIconColorClassEnum = typeof AIProjectTemplateDetailResponseIconColorClassEnum[keyof typeof AIProjectTemplateDetailResponseIconColorClassEnum];
+export const AIProjectTemplateDetailResponseBannerStyleEnum = {
+    BannerResearch: 'banner-research',
+    BannerContent: 'banner-content',
+    BannerSales: 'banner-sales'
+} as const;
+
+export type AIProjectTemplateDetailResponseBannerStyleEnum = typeof AIProjectTemplateDetailResponseBannerStyleEnum[keyof typeof AIProjectTemplateDetailResponseBannerStyleEnum];
+
+/**
+ * 
+ * @export
+ * @interface AIStudioFlowTemplateResponse
+ */
+export interface AIStudioFlowTemplateResponse {
+    /**
+     * 
+     * @type {string}
+     * @memberof AIStudioFlowTemplateResponse
+     */
+    'id': string;
+    /**
+     * 
+     * @type {number}
+     * @memberof AIStudioFlowTemplateResponse
+     */
+    'version': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof AIStudioFlowTemplateResponse
+     */
+    'flow_id': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AIStudioFlowTemplateResponse
+     */
+    'engine_version': AIStudioFlowTemplateResponseEngineVersionEnum;
+    /**
+     * 
+     * @type {string}
+     * @memberof AIStudioFlowTemplateResponse
+     */
+    'category': AIStudioFlowTemplateResponseCategoryEnum;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof AIStudioFlowTemplateResponse
+     */
+    'tags': Array<string>;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof AIStudioFlowTemplateResponse
+     */
+    'aha_pick': boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof AIStudioFlowTemplateResponse
+     */
+    'popular': boolean;
+    /**
+     * 
+     * @type {number}
+     * @memberof AIStudioFlowTemplateResponse
+     */
+    'hire_count': number;
+    /**
+     * 
+     * @type {number}
+     * @memberof AIStudioFlowTemplateResponse
+     */
+    'rating': number | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AIStudioFlowTemplateResponse
+     */
+    'estimated_run_time_label': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AIStudioFlowTemplateResponse
+     */
+    'name': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AIStudioFlowTemplateResponse
+     */
+    'tagline': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AIStudioFlowTemplateResponse
+     */
+    'description': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AIStudioFlowTemplateResponse
+     */
+    'icon_emoji': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AIStudioFlowTemplateResponse
+     */
+    'icon_color_class': AIStudioFlowTemplateResponseIconColorClassEnum;
+    /**
+     * 
+     * @type {string}
+     * @memberof AIStudioFlowTemplateResponse
+     */
+    'banner_style': AIStudioFlowTemplateResponseBannerStyleEnum | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AIStudioFlowTemplateResponse
+     */
+    'inputs_summary': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AIStudioFlowTemplateResponse
+     */
+    'outputs_summary': string;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof AIStudioFlowTemplateResponse
+     */
+    'integrations_for_card': Array<string>;
+}
+
+export const AIStudioFlowTemplateResponseEngineVersionEnum = {
+    V2: 'v2',
+    V3: 'v3'
+} as const;
+
+export type AIStudioFlowTemplateResponseEngineVersionEnum = typeof AIStudioFlowTemplateResponseEngineVersionEnum[keyof typeof AIStudioFlowTemplateResponseEngineVersionEnum];
+export const AIStudioFlowTemplateResponseCategoryEnum = {
+    Research: 'research',
+    Marketing: 'marketing',
+    Sales: 'sales',
+    Support: 'support',
+    Content: 'content',
+    Ops: 'ops',
+    Engineering: 'engineering',
+    Data: 'data'
+} as const;
+
+export type AIStudioFlowTemplateResponseCategoryEnum = typeof AIStudioFlowTemplateResponseCategoryEnum[keyof typeof AIStudioFlowTemplateResponseCategoryEnum];
+export const AIStudioFlowTemplateResponseIconColorClassEnum = {
+    IcBlue: 'ic-blue',
+    IcPink: 'ic-pink',
+    IcAmber: 'ic-amber',
+    IcGreen: 'ic-green',
+    IcViolet: 'ic-violet',
+    IcCyan: 'ic-cyan',
+    IcRose: 'ic-rose',
+    IcSlate: 'ic-slate',
+    IcOrange: 'ic-orange',
+    IcTeal: 'ic-teal',
+    IcIndigo: 'ic-indigo',
+    IcYellow: 'ic-yellow'
+} as const;
+
+export type AIStudioFlowTemplateResponseIconColorClassEnum = typeof AIStudioFlowTemplateResponseIconColorClassEnum[keyof typeof AIStudioFlowTemplateResponseIconColorClassEnum];
+export const AIStudioFlowTemplateResponseBannerStyleEnum = {
+    BannerResearch: 'banner-research',
+    BannerContent: 'banner-content',
+    BannerSales: 'banner-sales'
+} as const;
+
+export type AIStudioFlowTemplateResponseBannerStyleEnum = typeof AIStudioFlowTemplateResponseBannerStyleEnum[keyof typeof AIStudioFlowTemplateResponseBannerStyleEnum];
+
+/**
  * Schema for bulk insert response.
  * @export
  * @interface AgentGridBulkInsertResponse
@@ -91,6 +607,12 @@ export interface AgentGridFieldRequest {
      * @memberof AgentGridFieldRequest
      */
     'required'?: boolean;
+    /**
+     * Whether the field is part of the unique-key set. Rows with the same composite values across all unique fields upsert in place instead of duplicating. Unique fields must also be required and cannot be of type boolean.
+     * @type {boolean}
+     * @memberof AgentGridFieldRequest
+     */
+    'unique'?: boolean;
 }
 
 
@@ -118,6 +640,12 @@ export interface AgentGridFieldResponse {
      * @memberof AgentGridFieldResponse
      */
     'required': boolean;
+    /**
+     * Whether the field is part of the unique-key set. Inserts with matching composite values upsert the existing row in place.
+     * @type {boolean}
+     * @memberof AgentGridFieldResponse
+     */
+    'unique'?: boolean;
 }
 
 
@@ -324,12 +852,6 @@ export interface AgentGridResponse {
      */
     'semantic_search_enabled': boolean;
     /**
-     * Number of rows in the table
-     * @type {number}
-     * @memberof AgentGridResponse
-     */
-    'row_count': number;
-    /**
      * Creation timestamp
      * @type {string}
      * @memberof AgentGridResponse
@@ -382,6 +904,19 @@ export interface AgentGridRowsBulkInsertRequest {
     'rows': Array<{ [key: string]: any; } | null>;
 }
 /**
+ * Schema for searching/listing Flow Tables (Agent Grids) in a workspace.
+ * @export
+ * @interface AgentGridSearchListRequest
+ */
+export interface AgentGridSearchListRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentGridSearchListRequest
+     */
+    'name'?: string | null;
+}
+/**
  * Schema for searching rows in an agent grid.
  * @export
  * @interface AgentGridSearchRequest
@@ -395,10 +930,10 @@ export interface AgentGridSearchRequest {
     'query'?: string | null;
     /**
      * 
-     * @type {{ [key: string]: any; }}
+     * @type {{ [key: string]: AgentGridSearchRequestFiltersValue; }}
      * @memberof AgentGridSearchRequest
      */
-    'filters'?: { [key: string]: any; } | null;
+    'filters'?: { [key: string]: AgentGridSearchRequestFiltersValue; } | null;
     /**
      * Maximum number of rows to return
      * @type {number}
@@ -412,6 +947,12 @@ export interface AgentGridSearchRequest {
      */
     'offset'?: number;
 }
+/**
+ * @type AgentGridSearchRequestFiltersValue
+ * @export
+ */
+export type AgentGridSearchRequestFiltersValue = { op: 'match' } & MatchFilter | { op: 'range' } & RangeFilter | { op: 'term' } & TermFilter | { op: 'terms' } & TermsFilter;
+
 /**
  * Schema for agent grid search response.
  * @export
@@ -430,6 +971,365 @@ export interface AgentGridSearchResponse {
      * @memberof AgentGridSearchResponse
      */
     'total_count': number;
+}
+/**
+ * 
+ * @export
+ * @interface AgentTeamProjectChatRequest
+ */
+export interface AgentTeamProjectChatRequest {
+    /**
+     * User message to send to the project\'s agent team
+     * @type {string}
+     * @memberof AgentTeamProjectChatRequest
+     */
+    'message': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectChatRequest
+     */
+    'session_id'?: string | null;
+}
+/**
+ * 
+ * @export
+ * @interface AgentTeamProjectCreate
+ */
+export interface AgentTeamProjectCreate {
+    /**
+     * The project name
+     * @type {string}
+     * @memberof AgentTeamProjectCreate
+     */
+    'name': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectCreate
+     */
+    'description'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectCreate
+     */
+    'specification'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectCreate
+     */
+    'color'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectCreate
+     */
+    'icon'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectCreate
+     */
+    'image_url'?: string | null;
+    /**
+     * 
+     * @type {{ [key: string]: any; }}
+     * @memberof AgentTeamProjectCreate
+     */
+    'channel_spec'?: { [key: string]: any; } | null;
+    /**
+     * 
+     * @type {{ [key: string]: any; }}
+     * @memberof AgentTeamProjectCreate
+     */
+    'agents_spec'?: { [key: string]: any; } | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof AgentTeamProjectCreate
+     */
+    'max_task_concurrency'?: number | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectCreate
+     */
+    'hitl_mode'?: string | null;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof AgentTeamProjectCreate
+     */
+    'hitl_approved_tools'?: Array<string> | null;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof AgentTeamProjectCreate
+     */
+    'sandbox_enabled'?: boolean | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectCreate
+     */
+    'sandbox_clone_url'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectCreate
+     */
+    'sandbox_clone_ref'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectCreate
+     */
+    'template_id'?: string | null;
+}
+/**
+ * 
+ * @export
+ * @interface AgentTeamProjectResponse
+ */
+export interface AgentTeamProjectResponse {
+    /**
+     * Project ID
+     * @type {string}
+     * @memberof AgentTeamProjectResponse
+     */
+    'id': string;
+    /**
+     * Project name
+     * @type {string}
+     * @memberof AgentTeamProjectResponse
+     */
+    'name': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectResponse
+     */
+    'description'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectResponse
+     */
+    'specification'?: string | null;
+    /**
+     * 
+     * @type {{ [key: string]: any; }}
+     * @memberof AgentTeamProjectResponse
+     */
+    'agents_spec'?: { [key: string]: any; } | null;
+    /**
+     * 
+     * @type {Array<{ [key: string]: any; } | null>}
+     * @memberof AgentTeamProjectResponse
+     */
+    'suggestions'?: Array<{ [key: string]: any; } | null> | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectResponse
+     */
+    'color'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectResponse
+     */
+    'icon'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectResponse
+     */
+    'image_url'?: string | null;
+    /**
+     * 
+     * @type {{ [key: string]: any; }}
+     * @memberof AgentTeamProjectResponse
+     */
+    'channel_spec'?: { [key: string]: any; } | null;
+    /**
+     * Created at
+     * @type {string}
+     * @memberof AgentTeamProjectResponse
+     */
+    'created_at': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectResponse
+     */
+    'updated_at'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectResponse
+     */
+    'last_visited'?: string | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof AgentTeamProjectResponse
+     */
+    'max_task_concurrency'?: number | null;
+    /**
+     * Tool approval mode: \'disabled\', \'side_effects_only\', or \'all_third_party\'
+     * @type {string}
+     * @memberof AgentTeamProjectResponse
+     */
+    'hitl_mode'?: string;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof AgentTeamProjectResponse
+     */
+    'hitl_approved_tools'?: Array<string> | null;
+    /**
+     * 
+     * @type {{ [key: string]: Array<string>; }}
+     * @memberof AgentTeamProjectResponse
+     */
+    'model_options'?: { [key: string]: Array<string>; } | null;
+    /**
+     * Whether agents run inside an isolated sandbox container.
+     * @type {boolean}
+     * @memberof AgentTeamProjectResponse
+     */
+    'sandbox_enabled'?: boolean;
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectResponse
+     */
+    'sandbox_clone_url'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectResponse
+     */
+    'sandbox_clone_ref'?: string | null;
+}
+/**
+ * 
+ * @export
+ * @interface AgentTeamProjectSearchRequest
+ */
+export interface AgentTeamProjectSearchRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectSearchRequest
+     */
+    'name'?: string | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof AgentTeamProjectSearchRequest
+     */
+    'limit'?: number | null;
+    /**
+     * 
+     * @type {Pagination}
+     * @memberof AgentTeamProjectSearchRequest
+     */
+    'pagination'?: Pagination | null;
+}
+/**
+ * 
+ * @export
+ * @interface AgentTeamProjectUpdate
+ */
+export interface AgentTeamProjectUpdate {
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectUpdate
+     */
+    'name'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectUpdate
+     */
+    'description'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectUpdate
+     */
+    'specification'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectUpdate
+     */
+    'color'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectUpdate
+     */
+    'icon'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectUpdate
+     */
+    'image_url'?: string | null;
+    /**
+     * 
+     * @type {{ [key: string]: any; }}
+     * @memberof AgentTeamProjectUpdate
+     */
+    'channel_spec'?: { [key: string]: any; } | null;
+    /**
+     * 
+     * @type {{ [key: string]: any; }}
+     * @memberof AgentTeamProjectUpdate
+     */
+    'agents_spec'?: { [key: string]: any; } | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof AgentTeamProjectUpdate
+     */
+    'max_task_concurrency'?: number | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectUpdate
+     */
+    'hitl_mode'?: string | null;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof AgentTeamProjectUpdate
+     */
+    'hitl_approved_tools'?: Array<string> | null;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof AgentTeamProjectUpdate
+     */
+    'sandbox_enabled'?: boolean | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectUpdate
+     */
+    'sandbox_clone_url'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectUpdate
+     */
+    'sandbox_clone_ref'?: string | null;
 }
 /**
  * 
@@ -603,6 +1503,57 @@ export interface AllFlowsSearchRequest {
 /**
  * 
  * @export
+ * @interface ApiKeyBulkDeleteRequest
+ */
+export interface ApiKeyBulkDeleteRequest {
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof ApiKeyBulkDeleteRequest
+     */
+    'items': Array<string>;
+}
+/**
+ * 
+ * @export
+ * @interface ApiKeyBulkUpdateItem
+ */
+export interface ApiKeyBulkUpdateItem {
+    /**
+     * 
+     * @type {string}
+     * @memberof ApiKeyBulkUpdateItem
+     */
+    'api_key_id': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ApiKeyBulkUpdateItem
+     */
+    'valid_to'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof ApiKeyBulkUpdateItem
+     */
+    'display_name'?: string | null;
+}
+/**
+ * 
+ * @export
+ * @interface ApiKeyBulkUpdateRequest
+ */
+export interface ApiKeyBulkUpdateRequest {
+    /**
+     * 
+     * @type {Array<ApiKeyBulkUpdateItem>}
+     * @memberof ApiKeyBulkUpdateRequest
+     */
+    'items': Array<ApiKeyBulkUpdateItem>;
+}
+/**
+ * 
+ * @export
  * @interface ApiKeyCreateRequest
  */
 export interface ApiKeyCreateRequest {
@@ -694,11 +1645,11 @@ export interface ApiKeySearchRequest {
  */
 export interface ApiKeyUpdateRequest {
     /**
-     * User defined name of the API key
+     * 
      * @type {string}
      * @memberof ApiKeyUpdateRequest
      */
-    'display_name': string;
+    'display_name'?: string | null;
     /**
      * 
      * @type {string}
@@ -741,6 +1692,118 @@ export interface AppUrlOutput {
 /**
  * 
  * @export
+ * @interface AsanaProjectResponse
+ */
+export interface AsanaProjectResponse {
+    /**
+     * 
+     * @type {string}
+     * @memberof AsanaProjectResponse
+     */
+    'project_gid': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AsanaProjectResponse
+     */
+    'project_name': string;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof AsanaProjectResponse
+     */
+    'archived'?: boolean | null;
+}
+/**
+ * 
+ * @export
+ * @interface AsanaTaskResponse
+ */
+export interface AsanaTaskResponse {
+    /**
+     * 
+     * @type {string}
+     * @memberof AsanaTaskResponse
+     */
+    'task_gid': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AsanaTaskResponse
+     */
+    'task_name': string;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof AsanaTaskResponse
+     */
+    'completed'?: boolean | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AsanaTaskResponse
+     */
+    'due_on'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AsanaTaskResponse
+     */
+    'notes'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AsanaTaskResponse
+     */
+    'assignee_name'?: string | null;
+}
+/**
+ * 
+ * @export
+ * @interface AsanaUserResponse
+ */
+export interface AsanaUserResponse {
+    /**
+     * 
+     * @type {string}
+     * @memberof AsanaUserResponse
+     */
+    'user_gid': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AsanaUserResponse
+     */
+    'user_name': string;
+}
+/**
+ * 
+ * @export
+ * @interface AsanaWorkspaceResponse
+ */
+export interface AsanaWorkspaceResponse {
+    /**
+     * 
+     * @type {string}
+     * @memberof AsanaWorkspaceResponse
+     */
+    'workspace_gid': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AsanaWorkspaceResponse
+     */
+    'workspace_name': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AsanaWorkspaceResponse
+     */
+    'integration_id': string;
+}
+/**
+ * 
+ * @export
  * @enum {string}
  */
 
@@ -764,17 +1827,92 @@ export type AspecRatio = typeof AspecRatio[keyof typeof AspecRatio];
 /**
  * 
  * @export
+ * @interface AvailableModelsResponse
+ */
+export interface AvailableModelsResponse {
+    /**
+     * 
+     * @type {{ [key: string]: Array<string>; }}
+     * @memberof AvailableModelsResponse
+     */
+    'grouped_options': { [key: string]: Array<string>; };
+    /**
+     * 
+     * @type {{ [key: string]: string; }}
+     * @memberof AvailableModelsResponse
+     */
+    'custom_model_labels': { [key: string]: string; };
+    /**
+     * 
+     * @type {{ [key: string]: CustomModelFamily; }}
+     * @memberof AvailableModelsResponse
+     */
+    'custom_model_families': { [key: string]: CustomModelFamily; };
+}
+/**
+ * 
+ * @export
+ * @interface AvatarChip
+ */
+export interface AvatarChip {
+    /**
+     * 
+     * @type {string}
+     * @memberof AvatarChip
+     */
+    'initial': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AvatarChip
+     */
+    'bg': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AvatarChip
+     */
+    'fg': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AvatarChip
+     */
+    'role'?: string | null;
+}
+/**
+ * 
+ * @export
  * @enum {string}
  */
 
 export const BaseFoundationModel = {
     FluxDev: 'flux-dev',
     FluxSchnell: 'flux-schnell',
+    Flux2Max: 'flux-2-max',
+    Flux2Flex: 'flux-2-flex',
+    Flux2Pro: 'flux-2-pro',
+    FluxKontextMax: 'flux-kontext-max',
+    FluxKontextPro: 'flux-kontext-pro',
+    Flux11ProUltra: 'flux-1.1-pro-ultra',
+    Flux2Klein4b: 'flux-2-klein-4b',
+    FluxDevLora: 'flux-dev-lora',
+    FluxFast: 'flux-fast',
+    FluxKontextDev: 'flux-kontext-dev',
+    FluxKontextFast: 'flux-kontext-fast',
+    MultiImageKontextMax: 'multi-image-kontext-max',
+    MultiImageKontextPro: 'multi-image-kontext-pro',
+    RestoreImage: 'restore-image',
+    MultiImageList: 'multi-image-list',
     StableDiffusion35Medium: 'stable-diffusion-3.5-medium',
     StableDiffusion35LargeTurbo: 'stable-diffusion-3.5-large-turbo',
     StableDiffusion35Large: 'stable-diffusion-3.5-large',
+    StableDiffusion: 'stable-diffusion',
     Imagen3: 'imagen-3',
     Imagen3Fast: 'imagen-3-fast',
+    Imagen4: 'imagen-4',
+    Imagen4Ultra: 'imagen-4-ultra',
+    Imagen4Fast: 'imagen-4-fast',
     IdeogramV2: 'ideogram-v2',
     IdeogramV2Turbo: 'ideogram-v2-turbo',
     IdeogramV2a: 'ideogram-v2a',
@@ -783,12 +1921,50 @@ export const BaseFoundationModel = {
     IdeogramV3Turbo: 'ideogram-v3-turbo',
     IdeogramV3Balanced: 'ideogram-v3-balanced',
     GptImage15: 'gpt-image-1.5',
+    GptImage2: 'gpt-image-2',
     Sora2: 'sora-2',
     NanoBanana: 'nano-banana',
     NanoBananaPro: 'nano-banana-pro',
     Gemini25Flash: 'gemini-2.5-flash',
     QwenImageEditPlus: 'qwen-image-edit-plus',
     QwenImage: 'qwen-image',
+    QwenImageEdit: 'qwen-image-edit',
+    RecraftV4: 'recraft-v4',
+    RecraftV4Pro: 'recraft-v4-pro',
+    RecraftV4Svg: 'recraft-v4-svg',
+    RecraftV4ProSvg: 'recraft-v4-pro-svg',
+    RecraftV3: 'recraft-v3',
+    RecraftV3Svg: 'recraft-v3-svg',
+    Seedream45: 'seedream-4.5',
+    Seedream4: 'seedream-4',
+    Seedream3: 'seedream-3',
+    Photon: 'photon',
+    PhotonFlash: 'photon-flash',
+    GrokImagineImage: 'grok-imagine-image',
+    HunyuanImage3: 'hunyuan-image-3',
+    MinimaxImage01: 'minimax-image-01',
+    ZImageTurbo: 'z-image-turbo',
+    PImage: 'p-image',
+    PImageLora: 'p-image-lora',
+    PImageEdit: 'p-image-edit',
+    SdxlLightning: 'sdxl-lightning',
+    Wan22Image: 'wan-2.2-image',
+    GrokImagineVideo: 'grok-imagine-video',
+    Gen45: 'gen-4.5',
+    KlingV3Video: 'kling-v3-video',
+    KlingV3OmniVideo: 'kling-v3-omni-video',
+    KlingO1: 'kling-o1',
+    KlingV26: 'kling-v2.6',
+    KlingV25TurboPro: 'kling-v2.5-turbo-pro',
+    KlingV21Master: 'kling-v2.1-master',
+    KlingV21: 'kling-v2.1',
+    KlingV20: 'kling-v2.0',
+    KlingV16Pro: 'kling-v1.6-pro',
+    KlingV16Standard: 'kling-v1.6-standard',
+    DreamactorM20: 'dreamactor-m2.0',
+    Seedance1Pro: 'seedance-1-pro',
+    Seedance1Lite: 'seedance-1-lite',
+    Seedance1ProFast: 'seedance-1-pro-fast',
     Wan22AnimateReplace: 'wan-2.2-animate-replace',
     Wan25T2vFast: 'wan-2.5-t2v-fast',
     Wan22AnimateAnimation: 'wan-2.2-animate-animation',
@@ -852,12 +2028,6 @@ export interface BrandingResponse {
      * @type {string}
      * @memberof BrandingResponse
      */
-    'slug'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof BrandingResponse
-     */
     'dashboard_primary_color'?: string | null;
     /**
      * 
@@ -877,7 +2047,111 @@ export interface BrandingResponse {
      * @memberof BrandingResponse
      */
     'show_photomatic_ai'?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof BrandingResponse
+     */
+    'show_ai_factory'?: boolean;
+    /**
+     * 
+     * @type {string}
+     * @memberof BrandingResponse
+     */
+    'custom_my_agents_label'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof BrandingResponse
+     */
+    'custom_my_assistants_label'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof BrandingResponse
+     */
+    'custom_active_services_label'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof BrandingResponse
+     */
+    'custom_more_label'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof BrandingResponse
+     */
+    'custom_agents_search_label'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof BrandingResponse
+     */
+    'custom_no_agents_label'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof BrandingResponse
+     */
+    'custom_agent_column_label'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof BrandingResponse
+     */
+    'entity_name'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof BrandingResponse
+     */
+    'project_name'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof BrandingResponse
+     */
+    'smtp_host'?: string | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof BrandingResponse
+     */
+    'smtp_port'?: number | null;
+    /**
+     * 
+     * @type {SmtpEncryption}
+     * @memberof BrandingResponse
+     */
+    'smtp_encryption'?: SmtpEncryption | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof BrandingResponse
+     */
+    'smtp_sender_email'?: string | null;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof BrandingResponse
+     */
+    'smtp_password_is_set'?: boolean;
+    /**
+     * 
+     * @type {string}
+     * @memberof BrandingResponse
+     */
+    'custom_domain'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof BrandingResponse
+     */
+    'custom_domain_status'?: string | null;
 }
+
+
 /**
  * 
  * @export
@@ -896,12 +2170,6 @@ export interface BrandingUpdateRequest {
      * @memberof BrandingUpdateRequest
      */
     'brand_avatar_url'?: string | null;
-    /**
-     * 
-     * @type {string}
-     * @memberof BrandingUpdateRequest
-     */
-    'slug'?: string | null;
     /**
      * 
      * @type {string}
@@ -926,7 +2194,105 @@ export interface BrandingUpdateRequest {
      * @memberof BrandingUpdateRequest
      */
     'show_photomatic_ai'?: boolean | null;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof BrandingUpdateRequest
+     */
+    'show_ai_factory'?: boolean | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof BrandingUpdateRequest
+     */
+    'custom_my_agents_label'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof BrandingUpdateRequest
+     */
+    'custom_my_assistants_label'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof BrandingUpdateRequest
+     */
+    'custom_active_services_label'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof BrandingUpdateRequest
+     */
+    'custom_more_label'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof BrandingUpdateRequest
+     */
+    'custom_agents_search_label'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof BrandingUpdateRequest
+     */
+    'custom_no_agents_label'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof BrandingUpdateRequest
+     */
+    'custom_agent_column_label'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof BrandingUpdateRequest
+     */
+    'entity_name'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof BrandingUpdateRequest
+     */
+    'project_name'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof BrandingUpdateRequest
+     */
+    'smtp_host'?: string | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof BrandingUpdateRequest
+     */
+    'smtp_port'?: number | null;
+    /**
+     * 
+     * @type {SmtpEncryption}
+     * @memberof BrandingUpdateRequest
+     */
+    'smtp_encryption'?: SmtpEncryption | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof BrandingUpdateRequest
+     */
+    'smtp_sender_email'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof BrandingUpdateRequest
+     */
+    'smtp_password'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof BrandingUpdateRequest
+     */
+    'custom_domain'?: string | null;
 }
+
+
 /**
  * 
  * @export
@@ -941,6 +2307,44 @@ export const CategoryType = {
 export type CategoryType = typeof CategoryType[keyof typeof CategoryType];
 
 
+/**
+ * Request body for the channel connection test endpoint.
+ * @export
+ * @interface ChannelTestRequest
+ */
+export interface ChannelTestRequest {
+    /**
+     * Channel specification dict as stored on the project (must include ``channel_type`` and channel-specific fields).
+     * @type {{ [key: string]: any; }}
+     * @memberof ChannelTestRequest
+     */
+    'channel_spec': { [key: string]: any; };
+}
+/**
+ * Result of a channel connection test.
+ * @export
+ * @interface ChannelTestResponse
+ */
+export interface ChannelTestResponse {
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ChannelTestResponse
+     */
+    'success': boolean;
+    /**
+     * 
+     * @type {string}
+     * @memberof ChannelTestResponse
+     */
+    'error'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof ChannelTestResponse
+     */
+    'instructions'?: string | null;
+}
 /**
  * 
  * @export
@@ -972,6 +2376,72 @@ export interface ChartsFeedbackRequest {
      * @memberof ChartsFeedbackRequest
      */
     'end_date'?: string | null;
+}
+/**
+ * 
+ * @export
+ * @interface ChatStartResponse
+ */
+export interface ChatStartResponse {
+    /**
+     * Chat session ID for polling events
+     * @type {string}
+     * @memberof ChatStartResponse
+     */
+    'session_id': string;
+    /**
+     * Timestamp (ms since epoch) for polling
+     * @type {string}
+     * @memberof ChatStartResponse
+     */
+    'created_at': string;
+}
+/**
+ * 
+ * @export
+ * @interface ChatbotBulkDeleteRequest
+ */
+export interface ChatbotBulkDeleteRequest {
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof ChatbotBulkDeleteRequest
+     */
+    'items': Array<string>;
+}
+/**
+ * 
+ * @export
+ * @interface ChatbotBulkUpdateItem
+ */
+export interface ChatbotBulkUpdateItem {
+    /**
+     * 
+     * @type {string}
+     * @memberof ChatbotBulkUpdateItem
+     */
+    'chatbot_id': string;
+    /**
+     * 
+     * @type {ChatbotStatus}
+     * @memberof ChatbotBulkUpdateItem
+     */
+    'status'?: ChatbotStatus | null;
+}
+
+
+/**
+ * 
+ * @export
+ * @interface ChatbotBulkUpdateRequest
+ */
+export interface ChatbotBulkUpdateRequest {
+    /**
+     * 
+     * @type {Array<ChatbotBulkUpdateItem>}
+     * @memberof ChatbotBulkUpdateRequest
+     */
+    'items': Array<ChatbotBulkUpdateItem>;
 }
 /**
  * 
@@ -1147,6 +2617,12 @@ export interface ChatbotCreateRequest {
      * @memberof ChatbotCreateRequest
      */
     'session_message_history'?: boolean | null;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ChatbotCreateRequest
+     */
+    'show_embed_close_button'?: boolean | null;
     /**
      * 
      * @type {number}
@@ -1372,6 +2848,12 @@ export interface ChatbotResponse {
      * @memberof ChatbotResponse
      */
     'session_message_history'?: boolean | null;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ChatbotResponse
+     */
+    'show_embed_close_button'?: boolean | null;
     /**
      * 
      * @type {number}
@@ -1632,6 +3114,12 @@ export interface ChatbotUpdateRequest {
     'session_message_history'?: boolean | null;
     /**
      * 
+     * @type {boolean}
+     * @memberof ChatbotUpdateRequest
+     */
+    'show_embed_close_button'?: boolean | null;
+    /**
+     * 
      * @type {number}
      * @memberof ChatbotUpdateRequest
      */
@@ -1733,6 +3221,21 @@ export interface CommunityImageGenerationsResponse {
     'prompt': string;
 }
 /**
+ * Body for PATCH /v2/users/me/onboarding.
+ * @export
+ * @interface CompleteOnboardingRequest
+ */
+export interface CompleteOnboardingRequest {
+    /**
+     * Product the user picked on the welcome screen.
+     * @type {OnboardingPrimaryGoal}
+     * @memberof CompleteOnboardingRequest
+     */
+    'primary_goal': OnboardingPrimaryGoal;
+}
+
+
+/**
  * 
  * @export
  * @interface Completed
@@ -1744,6 +3247,12 @@ export interface Completed {
      * @memberof Completed
      */
     'status': string;
+    /**
+     * IDs of items that failed to process in bulk operations
+     * @type {Array<string>}
+     * @memberof Completed
+     */
+    'failed'?: Array<string>;
 }
 /**
  * Request to validate a V3 component configuration.
@@ -2171,6 +3680,278 @@ export interface CreditTransactionSearchRequest {
 /**
  * 
  * @export
+ * @interface CustomModelBulkDeleteRequest
+ */
+export interface CustomModelBulkDeleteRequest {
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof CustomModelBulkDeleteRequest
+     */
+    'items': Array<string>;
+}
+/**
+ * Compatibility profile of a custom model.  Determines which API shape is used to talk to the model at runtime.
+ * @export
+ * @enum {string}
+ */
+
+export const CustomModelCompatibility = {
+    O: 'O'
+} as const;
+
+export type CustomModelCompatibility = typeof CustomModelCompatibility[keyof typeof CustomModelCompatibility];
+
+
+/**
+ * 
+ * @export
+ * @interface CustomModelCreateRequest
+ */
+export interface CustomModelCreateRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomModelCreateRequest
+     */
+    'name': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomModelCreateRequest
+     */
+    'api_base_url': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomModelCreateRequest
+     */
+    'model_id': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomModelCreateRequest
+     */
+    'api_key'?: string | null;
+    /**
+     * 
+     * @type {CustomModelCompatibility}
+     * @memberof CustomModelCreateRequest
+     */
+    'compatibility'?: CustomModelCompatibility;
+    /**
+     * 
+     * @type {CustomModelProvider}
+     * @memberof CustomModelCreateRequest
+     */
+    'provider'?: CustomModelProvider;
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomModelCreateRequest
+     */
+    'reasoning_effort'?: CustomModelCreateRequestReasoningEffortEnum | null;
+}
+
+export const CustomModelCreateRequestReasoningEffortEnum = {
+    None: 'none',
+    Low: 'low',
+    Medium: 'medium',
+    High: 'high'
+} as const;
+
+export type CustomModelCreateRequestReasoningEffortEnum = typeof CustomModelCreateRequestReasoningEffortEnum[keyof typeof CustomModelCreateRequestReasoningEffortEnum];
+
+/**
+ * The model family / brand of the underlying model.  Indicates which organisation\'s model architecture is used, independent of the hosting platform.
+ * @export
+ * @enum {string}
+ */
+
+export const CustomModelFamily = {
+    Openai: 'openai',
+    Anthropic: 'anthropic',
+    Google: 'google',
+    Llama: 'llama',
+    Mistral: 'mistral',
+    Kimi: 'kimi',
+    Xai: 'xai',
+    Cohere: 'cohere',
+    Deepseek: 'deepseek',
+    Qwen: 'qwen',
+    Other: 'other'
+} as const;
+
+export type CustomModelFamily = typeof CustomModelFamily[keyof typeof CustomModelFamily];
+
+
+/**
+ * The provider variant the user picked when adding a custom model.  All current providers speak the OpenAI-compatible HTTP shape at runtime (so ``compatibility`` stays ``OPENAI`` for every value here). This field exists purely so the UI can re-open the same provider-specific edit form and tailor its instructions and model-id input.
+ * @export
+ * @enum {string}
+ */
+
+export const CustomModelProvider = {
+    OpenaiCompatible: 'openai_compatible',
+    Ollama: 'ollama',
+    Nvidia: 'nvidia'
+} as const;
+
+export type CustomModelProvider = typeof CustomModelProvider[keyof typeof CustomModelProvider];
+
+
+/**
+ * 
+ * @export
+ * @interface CustomModelResponse
+ */
+export interface CustomModelResponse {
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomModelResponse
+     */
+    'custom_model_id': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomModelResponse
+     */
+    'name': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomModelResponse
+     */
+    'api_base_url': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomModelResponse
+     */
+    'model_id': string;
+    /**
+     * 
+     * @type {CustomModelCompatibility}
+     * @memberof CustomModelResponse
+     */
+    'compatibility': CustomModelCompatibility;
+    /**
+     * 
+     * @type {CustomModelProvider}
+     * @memberof CustomModelResponse
+     */
+    'provider': CustomModelProvider;
+    /**
+     * 
+     * @type {CustomModelFamily}
+     * @memberof CustomModelResponse
+     */
+    'model_family'?: CustomModelFamily | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomModelResponse
+     */
+    'reasoning_effort'?: CustomModelResponseReasoningEffortEnum | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomModelResponse
+     */
+    'created_at': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomModelResponse
+     */
+    'updated_at': string;
+}
+
+export const CustomModelResponseReasoningEffortEnum = {
+    None: 'none',
+    Low: 'low',
+    Medium: 'medium',
+    High: 'high'
+} as const;
+
+export type CustomModelResponseReasoningEffortEnum = typeof CustomModelResponseReasoningEffortEnum[keyof typeof CustomModelResponseReasoningEffortEnum];
+
+/**
+ * 
+ * @export
+ * @interface CustomModelSearchRequest
+ */
+export interface CustomModelSearchRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomModelSearchRequest
+     */
+    'name'?: string | null;
+}
+/**
+ * 
+ * @export
+ * @interface CustomModelUpdateRequest
+ */
+export interface CustomModelUpdateRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomModelUpdateRequest
+     */
+    'name'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomModelUpdateRequest
+     */
+    'api_base_url'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomModelUpdateRequest
+     */
+    'model_id'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomModelUpdateRequest
+     */
+    'api_key'?: string | null;
+    /**
+     * 
+     * @type {CustomModelCompatibility}
+     * @memberof CustomModelUpdateRequest
+     */
+    'compatibility'?: CustomModelCompatibility | null;
+    /**
+     * 
+     * @type {CustomModelProvider}
+     * @memberof CustomModelUpdateRequest
+     */
+    'provider'?: CustomModelProvider | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomModelUpdateRequest
+     */
+    'reasoning_effort'?: CustomModelUpdateRequestReasoningEffortEnum | null;
+}
+
+export const CustomModelUpdateRequestReasoningEffortEnum = {
+    None: 'none',
+    Low: 'low',
+    Medium: 'medium',
+    High: 'high'
+} as const;
+
+export type CustomModelUpdateRequestReasoningEffortEnum = typeof CustomModelUpdateRequestReasoningEffortEnum[keyof typeof CustomModelUpdateRequestReasoningEffortEnum];
+
+/**
+ * 
+ * @export
  * @interface CustomerDataRequestPayload
  */
 export interface CustomerDataRequestPayload {
@@ -2411,6 +4192,72 @@ export interface DeleteNodeRequest {
      * @memberof DeleteNodeRequest
      */
     'cat_id'?: string | null;
+}
+/**
+ * 
+ * @export
+ * @interface DocumentBulkDeleteRequest
+ */
+export interface DocumentBulkDeleteRequest {
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof DocumentBulkDeleteRequest
+     */
+    'items': Array<string>;
+}
+/**
+ * 
+ * @export
+ * @interface DocumentBulkUpdateItem
+ */
+export interface DocumentBulkUpdateItem {
+    /**
+     * 
+     * @type {string}
+     * @memberof DocumentBulkUpdateItem
+     */
+    'doc_id': string;
+    /**
+     * 
+     * @type {UserDocumentStatus}
+     * @memberof DocumentBulkUpdateItem
+     */
+    'user_status'?: UserDocumentStatus | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof DocumentBulkUpdateItem
+     */
+    'cat_id'?: string | null;
+}
+
+
+/**
+ * 
+ * @export
+ * @interface DocumentBulkUpdateRequest
+ */
+export interface DocumentBulkUpdateRequest {
+    /**
+     * 
+     * @type {Array<DocumentBulkUpdateItem>}
+     * @memberof DocumentBulkUpdateRequest
+     */
+    'items': Array<DocumentBulkUpdateItem>;
+}
+/**
+ * 
+ * @export
+ * @interface DocumentCategoryBulkDeleteRequest
+ */
+export interface DocumentCategoryBulkDeleteRequest {
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof DocumentCategoryBulkDeleteRequest
+     */
+    'items': Array<string>;
 }
 /**
  * 
@@ -3179,8 +5026,7 @@ export interface DriverSuccessResponse {
 
 export const DriverType = {
     LangfuseDriver: 'langfuse_driver',
-    FlowhuntDriver: 'flowhunt_driver',
-    PowerBiDriver: 'power_bi_driver'
+    FlowhuntDriver: 'flowhunt_driver'
 } as const;
 
 export type DriverType = typeof DriverType[keyof typeof DriverType];
@@ -3240,6 +5086,51 @@ export interface FailedFaqItem {
      * @memberof FailedFaqItem
      */
     'reason': string;
+}
+/**
+ * 
+ * @export
+ * @interface FaqBulkDeleteRequest
+ */
+export interface FaqBulkDeleteRequest {
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof FaqBulkDeleteRequest
+     */
+    'items': Array<string>;
+}
+/**
+ * 
+ * @export
+ * @interface FaqBulkUpdateItem
+ */
+export interface FaqBulkUpdateItem {
+    /**
+     * 
+     * @type {string}
+     * @memberof FaqBulkUpdateItem
+     */
+    'faq_id': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof FaqBulkUpdateItem
+     */
+    'cat_id'?: string | null;
+}
+/**
+ * 
+ * @export
+ * @interface FaqBulkUpdateRequest
+ */
+export interface FaqBulkUpdateRequest {
+    /**
+     * 
+     * @type {Array<FaqBulkUpdateItem>}
+     * @memberof FaqBulkUpdateRequest
+     */
+    'items': Array<FaqBulkUpdateItem>;
 }
 /**
  * 
@@ -3471,29 +5362,29 @@ export type FaqType = typeof FaqType[keyof typeof FaqType];
  */
 export interface FaqUpdateRequest {
     /**
-     * Category ID
+     * 
      * @type {string}
      * @memberof FaqUpdateRequest
      */
-    'cat_id'?: string;
+    'cat_id'?: string | null;
     /**
-     * Question
+     * 
      * @type {string}
      * @memberof FaqUpdateRequest
      */
-    'primary_question'?: string;
+    'primary_question'?: string | null;
     /**
-     * Answer formatted as markdow
+     * 
      * @type {string}
      * @memberof FaqUpdateRequest
      */
-    'answer'?: string;
+    'answer'?: string | null;
     /**
-     * Parent FAQ ID if current question points to other answer
+     * 
      * @type {Array<string>}
      * @memberof FaqUpdateRequest
      */
-    'secondary_questions'?: Array<string>;
+    'secondary_questions'?: Array<string> | null;
 }
 /**
  * 
@@ -3534,7 +5425,7 @@ export interface FileUploadResponse {
  */
 
 export const FlowAssistantAIModel = {
-    ClaudeSonnet45: 'Claude Sonnet 4.5',
+    ClaudeSonnet46: 'Claude Sonnet 4.6',
     Gpt41: 'GPT4.1',
     O4Mini: 'O4 Mini',
     O3Mini: 'O3 Mini'
@@ -4286,6 +6177,33 @@ export interface FlowBatchRunUpdateRequest {
 /**
  * 
  * @export
+ * @interface FlowBatchSearchRequest
+ */
+export interface FlowBatchSearchRequest {
+    /**
+     * 
+     * @type {number}
+     * @memberof FlowBatchSearchRequest
+     */
+    'rows_limit'?: number | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof FlowBatchSearchRequest
+     */
+    'rows_cursor'?: number | null;
+    /**
+     * 
+     * @type {FlowBatchRowStatus}
+     * @memberof FlowBatchSearchRequest
+     */
+    'rows_status'?: FlowBatchRowStatus | null;
+}
+
+
+/**
+ * 
+ * @export
  * @enum {string}
  */
 
@@ -4297,6 +6215,51 @@ export const FlowBranch = {
 export type FlowBranch = typeof FlowBranch[keyof typeof FlowBranch];
 
 
+/**
+ * 
+ * @export
+ * @interface FlowBulkCategoryUpdateItem
+ */
+export interface FlowBulkCategoryUpdateItem {
+    /**
+     * 
+     * @type {string}
+     * @memberof FlowBulkCategoryUpdateItem
+     */
+    'flow_id': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof FlowBulkCategoryUpdateItem
+     */
+    'category_id'?: string | null;
+}
+/**
+ * 
+ * @export
+ * @interface FlowBulkDeleteRequest
+ */
+export interface FlowBulkDeleteRequest {
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof FlowBulkDeleteRequest
+     */
+    'items': Array<string>;
+}
+/**
+ * 
+ * @export
+ * @interface FlowBulkUpdateRequest
+ */
+export interface FlowBulkUpdateRequest {
+    /**
+     * 
+     * @type {Array<FlowBulkCategoryUpdateItem>}
+     * @memberof FlowBulkUpdateRequest
+     */
+    'items': Array<FlowBulkCategoryUpdateItem>;
+}
 /**
  * 
  * @export
@@ -4454,11 +6417,11 @@ export interface FlowCreate {
      */
     'try_flow_input_placeholder'?: string | null;
     /**
-     * 
+     * Disable the text input area in the chatbot for this flow
      * @type {boolean}
      * @memberof FlowCreate
      */
-    'disable_text_input'?: boolean | null;
+    'disable_text_input'?: boolean;
 }
 
 
@@ -4783,11 +6746,11 @@ export interface FlowDetailResponse {
      */
     'try_flow_input_placeholder'?: string | null;
     /**
-     * 
+     * Disable the text input area in the chatbot for this flow
      * @type {boolean}
      * @memberof FlowDetailResponse
      */
-    'disable_text_input'?: boolean | null;
+    'disable_text_input'?: boolean;
 }
 
 
@@ -4826,6 +6789,13 @@ export const FlowEventActionType = {
     V3ToolCallEnd: 'v3_tool_call_end',
     V3FlowAssistantInit: 'v3_flow_assistant_init',
     HookWaitingForInput: 'hook_waiting_for_input',
+    EvaluateClientJs: 'evaluate_client_js',
+    SessionClosed: 'session_closed',
+    AgentInitialized: 'agent_initialized',
+    SubagentPrompt: 'subagent_prompt',
+    HitlApprovalRequested: 'hitl_approval_requested',
+    IntegrationMissing: 'integration_missing',
+    FileAccessRequired: 'file_access_required',
     AddComponent: 'add_component',
     DeleteComponent: 'delete_component',
     ConnectComponents: 'connect_components',
@@ -5178,6 +7148,31 @@ export interface FlowSessionAgentCotMetadata {
     'content': string;
 }
 /**
+ * Metadata for agent initialized events.
+ * @export
+ * @interface FlowSessionAgentInitializedMetadata
+ */
+export interface FlowSessionAgentInitializedMetadata {
+    /**
+     * Name of the agent
+     * @type {string}
+     * @memberof FlowSessionAgentInitializedMetadata
+     */
+    'agent_name': string;
+    /**
+     * Agent type: supervisor, lead, or worker
+     * @type {string}
+     * @memberof FlowSessionAgentInitializedMetadata
+     */
+    'agent_type': string;
+    /**
+     * LLM model name used by the agent
+     * @type {string}
+     * @memberof FlowSessionAgentInitializedMetadata
+     */
+    'model': string;
+}
+/**
  * Response containing artefact file content.
  * @export
  * @interface FlowSessionArtefactContentResponse
@@ -5312,39 +7307,6 @@ export interface FlowSessionAttachmentMetadata {
 /**
  * 
  * @export
- * @interface FlowSessionAttachmentResponse
- */
-export interface FlowSessionAttachmentResponse {
-    /**
-     * File name
-     * @type {string}
-     * @memberof FlowSessionAttachmentResponse
-     */
-    'file_name': string;
-    /**
-     * File type
-     * @type {string}
-     * @memberof FlowSessionAttachmentResponse
-     */
-    'file_type': string;
-    /**
-     * File ID
-     * @type {string}
-     * @memberof FlowSessionAttachmentResponse
-     */
-    'file_id': string;
-    /**
-     * Document type
-     * @type {DocumentType}
-     * @memberof FlowSessionAttachmentResponse
-     */
-    'type': DocumentType;
-}
-
-
-/**
- * 
- * @export
  * @interface FlowSessionCreateFromFlowRequest
  */
 export interface FlowSessionCreateFromFlowRequest {
@@ -5473,6 +7435,43 @@ export interface FlowSessionCreateRequest {
     'on_chat_opened_postback_url'?: string | null;
 }
 /**
+ * Metadata for evaluate-client-js hook events.  The widget receives this metadata, runs the script in a sandboxed iframe, and posts the result back via ``POST /flows/sessions/{id}/resume-hook``.
+ * @export
+ * @interface FlowSessionEvaluateClientJsMetadata
+ */
+export interface FlowSessionEvaluateClientJsMetadata {
+    /**
+     * Hook ID for resuming the hook
+     * @type {string}
+     * @memberof FlowSessionEvaluateClientJsMetadata
+     */
+    'hook_id': string;
+    /**
+     * Internal pyworkflow hook name
+     * @type {string}
+     * @memberof FlowSessionEvaluateClientJsMetadata
+     */
+    'hook_name': string;
+    /**
+     * JS expression to evaluate in the visitor\'s browser
+     * @type {string}
+     * @memberof FlowSessionEvaluateClientJsMetadata
+     */
+    'script': string;
+    /**
+     * Maximum time the widget should wait before returning a timeout error
+     * @type {number}
+     * @memberof FlowSessionEvaluateClientJsMetadata
+     */
+    'timeout_ms'?: number;
+    /**
+     * Correlates the request with the response posted back from the widget
+     * @type {string}
+     * @memberof FlowSessionEvaluateClientJsMetadata
+     */
+    'request_id': string;
+}
+/**
  * 
  * @export
  * @interface FlowSessionEvent
@@ -5532,9 +7531,114 @@ export interface FlowSessionEvent {
      * @memberof FlowSessionEvent
      */
     'component_name'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof FlowSessionEvent
+     */
+    'run_id'?: string | null;
 }
 
 
+/**
+ * Metadata for file access required events.
+ * @export
+ * @interface FlowSessionFileAccessRequiredMetadata
+ */
+export interface FlowSessionFileAccessRequiredMetadata {
+    /**
+     * ID of the document requiring access
+     * @type {string}
+     * @memberof FlowSessionFileAccessRequiredMetadata
+     */
+    'document_id': string;
+    /**
+     * Type of document (e.g., google_sheets)
+     * @type {string}
+     * @memberof FlowSessionFileAccessRequiredMetadata
+     */
+    'document_type': string;
+    /**
+     * User-facing message explaining why access is needed
+     * @type {string}
+     * @memberof FlowSessionFileAccessRequiredMetadata
+     */
+    'message'?: string;
+}
+/**
+ * Metadata for HITL approval requested events.
+ * @export
+ * @interface FlowSessionHITLApprovalMetadata
+ */
+export interface FlowSessionHITLApprovalMetadata {
+    /**
+     * Hook ID for resuming the hook
+     * @type {string}
+     * @memberof FlowSessionHITLApprovalMetadata
+     */
+    'hook_id': string;
+    /**
+     * HITL request ID for correlation
+     * @type {string}
+     * @memberof FlowSessionHITLApprovalMetadata
+     */
+    'hitl_id'?: string;
+    /**
+     * Name of the tool requiring approval
+     * @type {string}
+     * @memberof FlowSessionHITLApprovalMetadata
+     */
+    'tool_name': string;
+    /**
+     * Arguments the tool would be called with
+     * @type {{ [key: string]: any; }}
+     * @memberof FlowSessionHITLApprovalMetadata
+     */
+    'tool_args': { [key: string]: any; };
+    /**
+     * Description of the tool
+     * @type {string}
+     * @memberof FlowSessionHITLApprovalMetadata
+     */
+    'tool_description'?: string;
+    /**
+     * Notification channel type
+     * @type {string}
+     * @memberof FlowSessionHITLApprovalMetadata
+     */
+    'channel'?: string;
+    /**
+     * Channel-specific configuration
+     * @type {{ [key: string]: any; }}
+     * @memberof FlowSessionHITLApprovalMetadata
+     */
+    'channel_config'?: { [key: string]: any; };
+}
+/**
+ * 
+ * @export
+ * @interface FlowSessionHookRequest
+ */
+export interface FlowSessionHookRequest {
+    /**
+     * The hook name to fire (must match a ChatHook trigger node)
+     * @type {string}
+     * @memberof FlowSessionHookRequest
+     */
+    'hook_name': string;
+    /**
+     * Arbitrary JSON payload for the hook
+     * @type {{ [key: string]: any; }}
+     * @memberof FlowSessionHookRequest
+     */
+    'payload'?: { [key: string]: any; };
+    /**
+     * 
+     * @type {{ [key: string]: any; }}
+     * @memberof FlowSessionHookRequest
+     */
+    'flow_variables'?: { [key: string]: any; } | null;
+}
 /**
  * Metadata for hook waiting for input events.
  * @export
@@ -5559,6 +7663,25 @@ export interface FlowSessionHookWaitingMetadata {
      * @memberof FlowSessionHookWaitingMetadata
      */
     'prompt_message': string;
+}
+/**
+ * Metadata for integration missing events.
+ * @export
+ * @interface FlowSessionIntegrationMissingMetadata
+ */
+export interface FlowSessionIntegrationMissingMetadata {
+    /**
+     * Integration slug that is missing
+     * @type {string}
+     * @memberof FlowSessionIntegrationMissingMetadata
+     */
+    'slug': string;
+    /**
+     * URL for the user to set up the integration
+     * @type {string}
+     * @memberof FlowSessionIntegrationMissingMetadata
+     */
+    'integration_url': string;
 }
 /**
  * 
@@ -5740,6 +7863,48 @@ export interface FlowSessionResumeHookRequest {
 /**
  * 
  * @export
+ * @enum {string}
+ */
+
+export const FlowSessionStatus = {
+    S: 'S',
+    F: 'F',
+    P: 'P',
+    N: 'N',
+    I: 'I'
+} as const;
+
+export type FlowSessionStatus = typeof FlowSessionStatus[keyof typeof FlowSessionStatus];
+
+
+/**
+ * Metadata for the prompt that a supervisor sends to a subagent.  Emitted from ``start_async_task`` when a delegating agent spawns a coworker workflow. Tagged with ``component_name`` = the subagent\'s name and ``run_id`` = the subagent\'s pyworkflow run, so it surfaces in the subagent\'s tab in the UI and in the ``check_async_task`` activity log.
+ * @export
+ * @interface FlowSessionSubagentPromptMetadata
+ */
+export interface FlowSessionSubagentPromptMetadata {
+    /**
+     * The full prompt sent to the subagent.
+     * @type {string}
+     * @memberof FlowSessionSubagentPromptMetadata
+     */
+    'task': string;
+    /**
+     * Name of the agent that initiated this delegation.
+     * @type {string}
+     * @memberof FlowSessionSubagentPromptMetadata
+     */
+    'started_by': string;
+    /**
+     * Name of the subagent receiving the task.
+     * @type {string}
+     * @memberof FlowSessionSubagentPromptMetadata
+     */
+    'target_agent': string;
+}
+/**
+ * 
+ * @export
  * @interface FlowSessionTaskResponseMetadata
  */
 export interface FlowSessionTaskResponseMetadata {
@@ -5896,6 +8061,32 @@ export interface FlowSessionV3ToolCallStartMetadata {
 /**
  * 
  * @export
+ * @interface FlowSessionVariablesRequest
+ */
+export interface FlowSessionVariablesRequest {
+    /**
+     * Variables to merge into the session
+     * @type {{ [key: string]: any; }}
+     * @memberof FlowSessionVariablesRequest
+     */
+    'flow_variables': { [key: string]: any; };
+}
+/**
+ * 
+ * @export
+ * @interface FlowSessionVariablesResponse
+ */
+export interface FlowSessionVariablesResponse {
+    /**
+     * Timestamp when variables were updated
+     * @type {string}
+     * @memberof FlowSessionVariablesResponse
+     */
+    'updated_at': string;
+}
+/**
+ * 
+ * @export
  * @interface FlowSessionViewResponse
  */
 export interface FlowSessionViewResponse {
@@ -5995,6 +8186,18 @@ export interface FlowSessionViewResponse {
      * @memberof FlowSessionViewResponse
      */
     'negative_feedback_count'?: number | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof FlowSessionViewResponse
+     */
+    'error_message_count'?: number | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof FlowSessionViewResponse
+     */
+    'chat_session_title'?: string | null;
 }
 /**
  * 
@@ -6046,10 +8249,10 @@ export interface FlowSessionViewSearchRequest {
     'duration_filter'?: { [key: string]: any; } | null;
     /**
      * 
-     * @type {{ [key: string]: any; }}
+     * @type {number}
      * @memberof FlowSessionViewSearchRequest
      */
-    'msg_count_filter'?: { [key: string]: any; } | null;
+    'msg_count_filter'?: number | null;
     /**
      * 
      * @type {{ [key: string]: any; }}
@@ -6092,6 +8295,18 @@ export interface FlowSessionViewSearchRequest {
      * @memberof FlowSessionViewSearchRequest
      */
     'negative_feedback'?: number | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof FlowSessionViewSearchRequest
+     */
+    'error_message'?: number | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof FlowSessionViewSearchRequest
+     */
+    'status_filter'?: string | null;
 }
 /**
  * 
@@ -6169,11 +8384,11 @@ export interface FlowUpdate {
      */
     'try_flow_input_placeholder'?: string | null;
     /**
-     * 
+     * Disable the text input area in the chatbot for this flow
      * @type {boolean}
      * @memberof FlowUpdate
      */
-    'disable_text_input'?: boolean | null;
+    'disable_text_input'?: boolean;
     /**
      * The agent branch
      * @type {FlowBranch}
@@ -6435,6 +8650,62 @@ export interface GeneralMCPSubserverResponse {
 }
 
 
+/**
+ * 
+ * @export
+ * @interface GenerateAgentConfigRequest
+ */
+export interface GenerateAgentConfigRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof GenerateAgentConfigRequest
+     */
+    'agent_type'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof GenerateAgentConfigRequest
+     */
+    'description'?: string | null;
+    /**
+     * 
+     * @type {{ [key: string]: any; }}
+     * @memberof GenerateAgentConfigRequest
+     */
+    'agents_spec'?: { [key: string]: any; } | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof GenerateAgentConfigRequest
+     */
+    'mode'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof GenerateAgentConfigRequest
+     */
+    'message'?: string | null;
+}
+/**
+ * 
+ * @export
+ * @interface GenerateAgentConfigStartResponse
+ */
+export interface GenerateAgentConfigStartResponse {
+    /**
+     * Session ID for polling events
+     * @type {string}
+     * @memberof GenerateAgentConfigStartResponse
+     */
+    'session_id': string;
+    /**
+     * Timestamp (ms since epoch) for polling
+     * @type {string}
+     * @memberof GenerateAgentConfigStartResponse
+     */
+    'created_at': string;
+}
 /**
  * 
  * @export
@@ -7601,6 +9872,32 @@ export interface GoogleAdsRecommendationsRequest {
 /**
  * 
  * @export
+ * @interface GoogleAllowedDirectoriesRequest
+ */
+export interface GoogleAllowedDirectoriesRequest {
+    /**
+     * Drive folder IDs the integration restricts Google Drive tools to. An empty list clears the restriction.
+     * @type {Array<string>}
+     * @memberof GoogleAllowedDirectoriesRequest
+     */
+    'allowed_directory_ids'?: Array<string>;
+}
+/**
+ * 
+ * @export
+ * @interface GoogleAllowedDirectoriesResponse
+ */
+export interface GoogleAllowedDirectoriesResponse {
+    /**
+     * Directory IDs the integration restricts Google Drive tools to.
+     * @type {Array<string>}
+     * @memberof GoogleAllowedDirectoriesResponse
+     */
+    'allowed_directory_ids'?: Array<string>;
+}
+/**
+ * 
+ * @export
  * @interface GoogleCalendarResponse
  */
 export interface GoogleCalendarResponse {
@@ -7629,6 +9926,44 @@ export interface GoogleCalendarsResponse {
      * @memberof GoogleCalendarsResponse
      */
     'calendars': Array<GoogleCalendarResponse>;
+}
+/**
+ * 
+ * @export
+ * @interface GoogleDriveFolderResponse
+ */
+export interface GoogleDriveFolderResponse {
+    /**
+     * Folder ID
+     * @type {string}
+     * @memberof GoogleDriveFolderResponse
+     */
+    'folder_id': string;
+    /**
+     * Folder name
+     * @type {string}
+     * @memberof GoogleDriveFolderResponse
+     */
+    'name': string;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof GoogleDriveFolderResponse
+     */
+    'parents'?: Array<string> | null;
+}
+/**
+ * 
+ * @export
+ * @interface GoogleDriveFoldersResponse
+ */
+export interface GoogleDriveFoldersResponse {
+    /**
+     * 
+     * @type {Array<GoogleDriveFolderResponse>}
+     * @memberof GoogleDriveFoldersResponse
+     */
+    'folders': Array<GoogleDriveFolderResponse>;
 }
 /**
  * 
@@ -7690,6 +10025,37 @@ export const GroupingPeriod = {
 export type GroupingPeriod = typeof GroupingPeriod[keyof typeof GroupingPeriod];
 
 
+/**
+ * Request body for HITL tool approval response.
+ * @export
+ * @interface HITLRespondRequest
+ */
+export interface HITLRespondRequest {
+    /**
+     * HITL request ID
+     * @type {string}
+     * @memberof HITLRespondRequest
+     */
+    'hitl_id': string;
+    /**
+     * Whether the tool call is approved
+     * @type {boolean}
+     * @memberof HITLRespondRequest
+     */
+    'approved': boolean;
+    /**
+     * Permanently approve this tool for the project
+     * @type {boolean}
+     * @memberof HITLRespondRequest
+     */
+    'approve_future'?: boolean;
+    /**
+     * Reason for rejection
+     * @type {string}
+     * @memberof HITLRespondRequest
+     */
+    'rejection_reason'?: string;
+}
 /**
  * 
  * @export
@@ -8267,10 +10633,10 @@ export interface InferenceHistorySearchRequest {
     'limit'?: number;
     /**
      * 
-     * @type {Array<any>}
+     * @type {Array<InferenceHistorySearchRequestSearchAfterInner>}
      * @memberof InferenceHistorySearchRequest
      */
-    'search_after'?: Array<any> | null;
+    'search_after'?: Array<InferenceHistorySearchRequestSearchAfterInner> | null;
     /**
      * 
      * @type {BaseFoundationModel}
@@ -8297,6 +10663,102 @@ export interface InferenceHistorySearchRequest {
     'aspect_ratio'?: AspecRatio | null;
 }
 
+
+/**
+ * 
+ * @export
+ * @interface InferenceHistorySearchRequestSearchAfterInner
+ */
+export interface InferenceHistorySearchRequestSearchAfterInner {
+}
+/**
+ * Attachment whose bytes live in our S3 delivery bucket.
+ * @export
+ * @interface InhouseAttachment
+ */
+export interface InhouseAttachment {
+    /**
+     * File name
+     * @type {string}
+     * @memberof InhouseAttachment
+     */
+    'file_name': string;
+    /**
+     * File type
+     * @type {string}
+     * @memberof InhouseAttachment
+     */
+    'file_type': string;
+    /**
+     * Session-local identifier
+     * @type {string}
+     * @memberof InhouseAttachment
+     */
+    'file_id': string;
+    /**
+     * Document type
+     * @type {DocumentType}
+     * @memberof InhouseAttachment
+     */
+    'type': DocumentType;
+    /**
+     * 
+     * @type {string}
+     * @memberof InhouseAttachment
+     */
+    'source'?: InhouseAttachmentSourceEnum;
+}
+
+export const InhouseAttachmentSourceEnum = {
+    Inhouse: 'inhouse'
+} as const;
+
+export type InhouseAttachmentSourceEnum = typeof InhouseAttachmentSourceEnum[keyof typeof InhouseAttachmentSourceEnum];
+
+/**
+ * 
+ * @export
+ * @interface InitialIssueSeed
+ */
+export interface InitialIssueSeed {
+    /**
+     * 
+     * @type {string}
+     * @memberof InitialIssueSeed
+     */
+    'title': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof InitialIssueSeed
+     */
+    'description'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof InitialIssueSeed
+     */
+    'type'?: InitialIssueSeedTypeEnum;
+    /**
+     * 
+     * @type {string}
+     * @memberof InitialIssueSeed
+     */
+    'frequency'?: string | null;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof InitialIssueSeed
+     */
+    'tag_refs'?: Array<string>;
+}
+
+export const InitialIssueSeedTypeEnum = {
+    Normal: 'normal',
+    Periodic: 'periodic'
+} as const;
+
+export type InitialIssueSeedTypeEnum = typeof InitialIssueSeedTypeEnum[keyof typeof InitialIssueSeedTypeEnum];
 
 /**
  * 
@@ -8402,6 +10864,31 @@ export interface IntegrationFlowResponse {
      * @memberof IntegrationFlowResponse
      */
     'redirect_to': string;
+}
+/**
+ * Payload returned when a gateway token is successfully resolved.
+ * @export
+ * @interface IntegrationGatewayResponse
+ */
+export interface IntegrationGatewayResponse {
+    /**
+     * Workspace that needs the integration
+     * @type {string}
+     * @memberof IntegrationGatewayResponse
+     */
+    'workspace_id': string;
+    /**
+     * Integration slug to set up
+     * @type {string}
+     * @memberof IntegrationGatewayResponse
+     */
+    'slug': string;
+    /**
+     * Chat session that triggered the request
+     * @type {string}
+     * @memberof IntegrationGatewayResponse
+     */
+    'session_id'?: string;
 }
 /**
  * 
@@ -8519,7 +11006,11 @@ export const IntegrationSlug = {
     ZendeskIntegration: 'zendesk_integration',
     GitlabIntegration: 'gitlab_integration',
     ClickupIntegration: 'clickup_integration',
+    AsanaIntegration: 'asana_integration',
+    SalesforceIntegration: 'salesforce_integration',
+    FinstatIntegration: 'finstat_integration',
     KlaviyoIntegration: 'klaviyo_integration',
+    SmtpMailIntegration: 'smtp_mail_integration',
     GoogleCalendarIntegration: 'google_calendar_integration',
     GoogleAdsIntegration: 'google_ads_integration',
     GoogleDocsIntegration: 'google_docs_integration',
@@ -8921,6 +11412,302 @@ export interface MCPCapabilityBinding {
     'capability_id': string;
 }
 /**
+ * Plaintext auth payload — only ever crosses the wire on create/update. Never returned in responses.
+ * @export
+ * @interface MCPConnectorAuthPayload
+ */
+export interface MCPConnectorAuthPayload {
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorAuthPayload
+     */
+    'token'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorAuthPayload
+     */
+    'username'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorAuthPayload
+     */
+    'password'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorAuthPayload
+     */
+    'header_name'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorAuthPayload
+     */
+    'header_value'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorAuthPayload
+     */
+    'token_url'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorAuthPayload
+     */
+    'client_id'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorAuthPayload
+     */
+    'client_secret'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorAuthPayload
+     */
+    'scope'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorAuthPayload
+     */
+    'grant_type'?: string | null;
+}
+/**
+ * 
+ * @export
+ * @interface MCPConnectorCreateRequest
+ */
+export interface MCPConnectorCreateRequest {
+    /**
+     * Slug-shaped label: must be lowercase ascii — letters, digits, and single underscores between words only (e.g. \'betmana_mcp\', \'my_mcp_server\')
+     * @type {string}
+     * @memberof MCPConnectorCreateRequest
+     */
+    'name': string;
+    /**
+     * MCP server URL
+     * @type {string}
+     * @memberof MCPConnectorCreateRequest
+     */
+    'url': string;
+    /**
+     * Transport: \'streamable_http\' or \'sse\'
+     * @type {string}
+     * @memberof MCPConnectorCreateRequest
+     */
+    'transport': string;
+    /**
+     * Auth type: \'none\' | \'bearer\' | \'basic\' | \'custom_header\' | \'oauth\'
+     * @type {string}
+     * @memberof MCPConnectorCreateRequest
+     */
+    'auth_type'?: string;
+    /**
+     * 
+     * @type {MCPConnectorAuthPayload}
+     * @memberof MCPConnectorCreateRequest
+     */
+    'auth_payload'?: MCPConnectorAuthPayload | null;
+    /**
+     * 
+     * @type {{ [key: string]: string; }}
+     * @memberof MCPConnectorCreateRequest
+     */
+    'headers'?: { [key: string]: string; } | null;
+}
+/**
+ * Response shape — never includes plaintext auth secrets. Only the auth_type is exposed; the presence of a secret is signalled via ``has_credentials``.
+ * @export
+ * @interface MCPConnectorResponse
+ */
+export interface MCPConnectorResponse {
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorResponse
+     */
+    'workspace_id': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorResponse
+     */
+    'connector_id': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorResponse
+     */
+    'name': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorResponse
+     */
+    'url': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorResponse
+     */
+    'transport': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorResponse
+     */
+    'auth_type': string;
+    /**
+     * True if encrypted credentials are stored on this connector
+     * @type {boolean}
+     * @memberof MCPConnectorResponse
+     */
+    'has_credentials': boolean;
+    /**
+     * 
+     * @type {{ [key: string]: string; }}
+     * @memberof MCPConnectorResponse
+     */
+    'headers'?: { [key: string]: string; } | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorResponse
+     */
+    'created_at': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorResponse
+     */
+    'updated_at'?: string | null;
+}
+/**
+ * 
+ * @export
+ * @interface MCPConnectorSearchRequest
+ */
+export interface MCPConnectorSearchRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorSearchRequest
+     */
+    'name'?: string | null;
+}
+/**
+ * Result of a live test-connection against the connector\'s MCP server. ``success`` is True when the handshake succeeded and tools were enumerated (the list may still be empty if the server exposes none); otherwise ``error`` carries a human-readable reason.
+ * @export
+ * @interface MCPConnectorTestResponse
+ */
+export interface MCPConnectorTestResponse {
+    /**
+     * 
+     * @type {boolean}
+     * @memberof MCPConnectorTestResponse
+     */
+    'success': boolean;
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorTestResponse
+     */
+    'error'?: string | null;
+    /**
+     * 
+     * @type {Array<MCPConnectorTestTool>}
+     * @memberof MCPConnectorTestResponse
+     */
+    'tools'?: Array<MCPConnectorTestTool>;
+}
+/**
+ * One tool advertised by the connector\'s MCP server during a test connection. Trimmed to fields the UI actually displays.
+ * @export
+ * @interface MCPConnectorTestTool
+ */
+export interface MCPConnectorTestTool {
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorTestTool
+     */
+    'name': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorTestTool
+     */
+    'description'?: string;
+    /**
+     * 
+     * @type {{ [key: string]: any; }}
+     * @memberof MCPConnectorTestTool
+     */
+    'input_schema'?: { [key: string]: any; } | null;
+}
+/**
+ * 
+ * @export
+ * @interface MCPConnectorUpdateRequest
+ */
+export interface MCPConnectorUpdateRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorUpdateRequest
+     */
+    'name'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorUpdateRequest
+     */
+    'url'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorUpdateRequest
+     */
+    'transport'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorUpdateRequest
+     */
+    'auth_type'?: string | null;
+    /**
+     * 
+     * @type {MCPConnectorAuthPayload}
+     * @memberof MCPConnectorUpdateRequest
+     */
+    'auth_payload'?: MCPConnectorAuthPayload | null;
+    /**
+     * 
+     * @type {{ [key: string]: string; }}
+     * @memberof MCPConnectorUpdateRequest
+     */
+    'headers'?: { [key: string]: string; } | null;
+}
+/**
+ * 
+ * @export
+ * @interface MCPServerBulkDeleteRequest
+ */
+export interface MCPServerBulkDeleteRequest {
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof MCPServerBulkDeleteRequest
+     */
+    'items': Array<string>;
+}
+/**
  * Request schema for creating a new MCP server
  * @export
  * @interface MCPServerCreateRequest
@@ -8999,6 +11786,12 @@ export interface MCPServerResponse {
      * @memberof MCPServerResponse
      */
     'remote_mcp_url'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPServerResponse
+     */
+    'mcp_api_key'?: string | null;
 }
 /**
  * Request schema for searching MCP servers
@@ -9038,6 +11831,77 @@ export interface MCPSubServerBinding {
      */
     'capabilities': Array<MCPCapabilityBinding>;
 }
+/**
+ * Response from manually firing the SessionClosed trigger.  Mirrors the contract of ``invoke_session_flow``: V3 is async, so this returns immediately with PENDING status and a ``run_id`` the frontend uses to subscribe to streamed events that render the close-session branch output.
+ * @export
+ * @interface ManualSessionClosedResponse
+ */
+export interface ManualSessionClosedResponse {
+    /**
+     * The flow that was fired
+     * @type {string}
+     * @memberof ManualSessionClosedResponse
+     */
+    'flow_id': string;
+    /**
+     * The session that was closed
+     * @type {string}
+     * @memberof ManualSessionClosedResponse
+     */
+    'session_id': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ManualSessionClosedResponse
+     */
+    'run_id'?: string | null;
+    /**
+     * Status of the close-session invocation
+     * @type {FlowSessionStatus}
+     * @memberof ManualSessionClosedResponse
+     */
+    'response_status': FlowSessionStatus;
+    /**
+     * 
+     * @type {string}
+     * @memberof ManualSessionClosedResponse
+     */
+    'error_message'?: string | null;
+}
+
+
+/**
+ * Full-text match filter — emits an ES ``match`` query.
+ * @export
+ * @interface MatchFilter
+ */
+export interface MatchFilter {
+    /**
+     * 
+     * @type {string}
+     * @memberof MatchFilter
+     */
+    'op'?: MatchFilterOpEnum;
+    /**
+     * 
+     * @type {string}
+     * @memberof MatchFilter
+     */
+    'value': string;
+    /**
+     * When true, emits ``fuzziness: AUTO`` for typo-tolerant matching.
+     * @type {boolean}
+     * @memberof MatchFilter
+     */
+    'fuzzy'?: boolean;
+}
+
+export const MatchFilterOpEnum = {
+    Match: 'match'
+} as const;
+
+export type MatchFilterOpEnum = typeof MatchFilterOpEnum[keyof typeof MatchFilterOpEnum];
+
 /**
  * 
  * @export
@@ -9497,7 +12361,7 @@ export interface Metadata {
      */
     'message_id': string;
     /**
-     * Message
+     * User-facing message explaining why access is needed
      * @type {string}
      * @memberof Metadata
      */
@@ -9509,7 +12373,7 @@ export interface Metadata {
      */
     'sender'?: HumanAgentSender;
     /**
-     * Tool name
+     * Name of the tool requiring approval
      * @type {string}
      * @memberof Metadata
      */
@@ -9605,6 +12469,42 @@ export interface Metadata {
      */
     'content': string;
     /**
+     * Name of the agent
+     * @type {string}
+     * @memberof Metadata
+     */
+    'agent_name': string;
+    /**
+     * Agent type: supervisor, lead, or worker
+     * @type {string}
+     * @memberof Metadata
+     */
+    'agent_type': string;
+    /**
+     * LLM model name used by the agent
+     * @type {string}
+     * @memberof Metadata
+     */
+    'model': string;
+    /**
+     * The full prompt sent to the subagent.
+     * @type {string}
+     * @memberof Metadata
+     */
+    'task': string;
+    /**
+     * Name of the agent that initiated this delegation.
+     * @type {string}
+     * @memberof Metadata
+     */
+    'started_by': string;
+    /**
+     * Name of the subagent receiving the task.
+     * @type {string}
+     * @memberof Metadata
+     */
+    'target_agent': string;
+    /**
      * Unique todo list identifier for updates
      * @type {string}
      * @memberof Metadata
@@ -9641,7 +12541,7 @@ export interface Metadata {
      */
     'hook_id': string;
     /**
-     * Hook name (e.g., \'wait_for_user_input\')
+     * Internal pyworkflow hook name
      * @type {string}
      * @memberof Metadata
      */
@@ -9652,6 +12552,54 @@ export interface Metadata {
      * @memberof Metadata
      */
     'prompt_message': string;
+    /**
+     * JS expression to evaluate in the visitor\'s browser
+     * @type {string}
+     * @memberof Metadata
+     */
+    'script': string;
+    /**
+     * Maximum time the widget should wait before returning a timeout error
+     * @type {number}
+     * @memberof Metadata
+     */
+    'timeout_ms'?: number;
+    /**
+     * Correlates the request with the response posted back from the widget
+     * @type {string}
+     * @memberof Metadata
+     */
+    'request_id': string;
+    /**
+     * HITL request ID for correlation
+     * @type {string}
+     * @memberof Metadata
+     */
+    'hitl_id'?: string;
+    /**
+     * Arguments the tool would be called with
+     * @type {{ [key: string]: any; }}
+     * @memberof Metadata
+     */
+    'tool_args': { [key: string]: any; };
+    /**
+     * Description of the tool
+     * @type {string}
+     * @memberof Metadata
+     */
+    'tool_description'?: string;
+    /**
+     * Notification channel type
+     * @type {string}
+     * @memberof Metadata
+     */
+    'channel'?: string;
+    /**
+     * Channel-specific configuration
+     * @type {{ [key: string]: any; }}
+     * @memberof Metadata
+     */
+    'channel_config'?: { [key: string]: any; };
     /**
      * Action ID
      * @type {string}
@@ -9749,141 +12697,287 @@ export interface Metadata {
      */
     'file_type'?: string;
     /**
-     * 
-     * @type {DocumentType}
+     * Type of document (e.g., google_sheets)
+     * @type {string}
      * @memberof Metadata
      */
-    'document_type'?: DocumentType;
+    'document_type': string;
+    /**
+     * Integration slug that is missing
+     * @type {string}
+     * @memberof Metadata
+     */
+    'slug': string;
+    /**
+     * URL for the user to set up the integration
+     * @type {string}
+     * @memberof Metadata
+     */
+    'integration_url': string;
+    /**
+     * ID of the document requiring access
+     * @type {string}
+     * @memberof Metadata
+     */
+    'document_id': string;
 }
 
 
 /**
  * 
  * @export
- * @interface MicrosoftPowerBiDatasetResponse
+ * @interface ModelCapabilitiesResponse
  */
-export interface MicrosoftPowerBiDatasetResponse {
-    /**
-     * Dataset ID
-     * @type {string}
-     * @memberof MicrosoftPowerBiDatasetResponse
-     */
-    'dataset_id': string;
-    /**
-     * Dataset name
-     * @type {string}
-     * @memberof MicrosoftPowerBiDatasetResponse
-     */
-    'dataset_name': string;
-}
-/**
- * 
- * @export
- * @interface MicrosoftPowerBiDatasetsResponse
- */
-export interface MicrosoftPowerBiDatasetsResponse {
+export interface ModelCapabilitiesResponse {
     /**
      * 
-     * @type {Array<MicrosoftPowerBiDatasetResponse>}
-     * @memberof MicrosoftPowerBiDatasetsResponse
-     */
-    'datasets': Array<MicrosoftPowerBiDatasetResponse>;
-}
-/**
- * 
- * @export
- * @interface MicrosoftPowerBiPushDatasetResponse
- */
-export interface MicrosoftPowerBiPushDatasetResponse {
-    /**
-     * Power BI workspace ID
-     * @type {string}
-     * @memberof MicrosoftPowerBiPushDatasetResponse
-     */
-    'workspace_pbi_id': string;
-    /**
-     * Dataset ID
-     * @type {string}
-     * @memberof MicrosoftPowerBiPushDatasetResponse
-     */
-    'dataset_id': string;
-    /**
-     * Table name
-     * @type {string}
-     * @memberof MicrosoftPowerBiPushDatasetResponse
-     */
-    'table_name': string;
-}
-/**
- * 
- * @export
- * @interface MicrosoftPowerBiTableResponse
- */
-export interface MicrosoftPowerBiTableResponse {
-    /**
-     * Table name
-     * @type {string}
-     * @memberof MicrosoftPowerBiTableResponse
-     */
-    'table_name': string;
-}
-/**
- * 
- * @export
- * @interface MicrosoftPowerBiTableValidateResponse
- */
-export interface MicrosoftPowerBiTableValidateResponse {
-    /**
-     * Indicates if the table is valid
      * @type {boolean}
-     * @memberof MicrosoftPowerBiTableValidateResponse
+     * @memberof ModelCapabilitiesResponse
      */
-    'valid': boolean;
-}
-/**
- * 
- * @export
- * @interface MicrosoftPowerBiTablesResponse
- */
-export interface MicrosoftPowerBiTablesResponse {
+    'supports_loras'?: boolean;
     /**
      * 
-     * @type {Array<MicrosoftPowerBiTableResponse>}
-     * @memberof MicrosoftPowerBiTablesResponse
+     * @type {boolean}
+     * @memberof ModelCapabilitiesResponse
      */
-    'tables': Array<MicrosoftPowerBiTableResponse>;
-}
-/**
- * 
- * @export
- * @interface MicrosoftPowerBiWorkspaceResponse
- */
-export interface MicrosoftPowerBiWorkspaceResponse {
-    /**
-     * Workspace ID
-     * @type {string}
-     * @memberof MicrosoftPowerBiWorkspaceResponse
-     */
-    'workspace_id': string;
-    /**
-     * Workspace name
-     * @type {string}
-     * @memberof MicrosoftPowerBiWorkspaceResponse
-     */
-    'workspace_name': string;
-}
-/**
- * 
- * @export
- * @interface MicrosoftPowerBiWorkspacesResponse
- */
-export interface MicrosoftPowerBiWorkspacesResponse {
+    'supports_guidance'?: boolean;
     /**
      * 
-     * @type {Array<MicrosoftPowerBiWorkspaceResponse>}
-     * @memberof MicrosoftPowerBiWorkspacesResponse
+     * @type {boolean}
+     * @memberof ModelCapabilitiesResponse
      */
-    'workspaces': Array<MicrosoftPowerBiWorkspaceResponse>;
+    'supports_cfg'?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ModelCapabilitiesResponse
+     */
+    'supports_steps'?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ModelCapabilitiesResponse
+     */
+    'supports_multiple_outputs'?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ModelCapabilitiesResponse
+     */
+    'supports_aspect_ratio'?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ModelCapabilitiesResponse
+     */
+    'supports_characters'?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ModelCapabilitiesResponse
+     */
+    'supports_resolution'?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ModelCapabilitiesResponse
+     */
+    'supports_duration'?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ModelCapabilitiesResponse
+     */
+    'supports_audio'?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ModelCapabilitiesResponse
+     */
+    'supports_reference_images'?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ModelCapabilitiesResponse
+     */
+    'supports_reference_videos'?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ModelCapabilitiesResponse
+     */
+    'supports_start_image'?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ModelCapabilitiesResponse
+     */
+    'supports_last_image'?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ModelCapabilitiesResponse
+     */
+    'supports_prompt'?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ModelCapabilitiesResponse
+     */
+    'supports_size'?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ModelCapabilitiesResponse
+     */
+    'requires_reference_images'?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ModelCapabilitiesResponse
+     */
+    'requires_reference_videos'?: boolean;
+}
+/**
+ * 
+ * @export
+ * @interface ModelCategoryResponse
+ */
+export interface ModelCategoryResponse {
+    /**
+     * 
+     * @type {string}
+     * @memberof ModelCategoryResponse
+     */
+    'category': string;
+    /**
+     * 
+     * @type {Array<ModelResponse>}
+     * @memberof ModelCategoryResponse
+     */
+    'models': Array<ModelResponse>;
+}
+/**
+ * 
+ * @export
+ * @interface ModelLimitsResponse
+ */
+export interface ModelLimitsResponse {
+    /**
+     * 
+     * @type {number}
+     * @memberof ModelLimitsResponse
+     */
+    'max_outputs'?: number;
+    /**
+     * 
+     * @type {Array<number>}
+     * @memberof ModelLimitsResponse
+     */
+    'step_options'?: Array<number> | null;
+    /**
+     * 
+     * @type {Array<number>}
+     * @memberof ModelLimitsResponse
+     */
+    'guidance_options'?: Array<number> | null;
+    /**
+     * 
+     * @type {Array<number>}
+     * @memberof ModelLimitsResponse
+     */
+    'duration_options'?: Array<number> | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof ModelLimitsResponse
+     */
+    'default_steps'?: number | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof ModelLimitsResponse
+     */
+    'min_steps'?: number | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof ModelLimitsResponse
+     */
+    'max_steps'?: number | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof ModelLimitsResponse
+     */
+    'max_reference_images'?: number;
+    /**
+     * 
+     * @type {string}
+     * @memberof ModelLimitsResponse
+     */
+    'resolution_type'?: string | null;
+}
+/**
+ * 
+ * @export
+ * @interface ModelResponse
+ */
+export interface ModelResponse {
+    /**
+     * 
+     * @type {string}
+     * @memberof ModelResponse
+     */
+    'slug': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ModelResponse
+     */
+    'display_name': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ModelResponse
+     */
+    'description': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ModelResponse
+     */
+    'category': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ModelResponse
+     */
+    'model_type': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ModelResponse
+     */
+    'icon_hint': string;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ModelResponse
+     */
+    'available_in_flow_v3': boolean;
+    /**
+     * 
+     * @type {ModelCapabilitiesResponse}
+     * @memberof ModelResponse
+     */
+    'capabilities': ModelCapabilitiesResponse;
+    /**
+     * 
+     * @type {ModelLimitsResponse}
+     * @memberof ModelResponse
+     */
+    'limits': ModelLimitsResponse;
 }
 /**
  * 
@@ -9981,6 +13075,75 @@ export interface ObservabilityDriverResponse {
 /**
  * 
  * @export
+ * @interface OllamaListModelsRequest
+ */
+export interface OllamaListModelsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof OllamaListModelsRequest
+     */
+    'api_base_url': string;
+}
+/**
+ * 
+ * @export
+ * @interface OllamaListModelsResponse
+ */
+export interface OllamaListModelsResponse {
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof OllamaListModelsResponse
+     */
+    'models': Array<string>;
+}
+/**
+ * Primary goal selected by a user on the post-signup welcome screen.
+ * @export
+ * @enum {string}
+ */
+
+export const OnboardingPrimaryGoal = {
+    Aistudio: 'aistudio',
+    AiProjects: 'ai_projects',
+    Photoai: 'photoai',
+    Explore: 'explore'
+} as const;
+
+export type OnboardingPrimaryGoal = typeof OnboardingPrimaryGoal[keyof typeof OnboardingPrimaryGoal];
+
+
+/**
+ * Current onboarding state for the authenticated user.
+ * @export
+ * @interface OnboardingStateResponse
+ */
+export interface OnboardingStateResponse {
+    /**
+     * Whether the user finished the welcome screen.
+     * @type {boolean}
+     * @memberof OnboardingStateResponse
+     */
+    'completed': boolean;
+    /**
+     * 
+     * @type {OnboardingPrimaryGoal}
+     * @memberof OnboardingStateResponse
+     */
+    'primary_goal'?: OnboardingPrimaryGoal | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof OnboardingStateResponse
+     */
+    'completed_at'?: string | null;
+}
+
+
+/**
+ * 
+ * @export
  * @interface OptimizedPromptResponse
  */
 export interface OptimizedPromptResponse {
@@ -10052,6 +13215,12 @@ export interface PerDayFeedback {
      * @memberof PerDayFeedback
      */
     'tool_calling_count'?: number;
+    /**
+     * Count of error messages
+     * @type {number}
+     * @memberof PerDayFeedback
+     */
+    'error_message_count'?: number;
 }
 /**
  * 
@@ -10228,84 +13397,728 @@ export type PointerType = typeof PointerType[keyof typeof PointerType];
 /**
  * 
  * @export
- * @interface PowerBiDatasetRequest
+ * @interface PowerBIWorkspaceResponse
  */
-export interface PowerBiDatasetRequest {
+export interface PowerBIWorkspaceResponse {
     /**
-     * 
+     * Power BI workspace ID
      * @type {string}
-     * @memberof PowerBiDatasetRequest
+     * @memberof PowerBIWorkspaceResponse
      */
-    'workspace_pbi_id'?: string | null;
+    'workspace_id': string;
+    /**
+     * Power BI workspace name
+     * @type {string}
+     * @memberof PowerBIWorkspaceResponse
+     */
+    'workspace_name': string;
 }
 /**
  * 
  * @export
- * @interface PowerBiPushDatasetRequest
+ * @interface PowerBIWorkspacesResponse
  */
-export interface PowerBiPushDatasetRequest {
+export interface PowerBIWorkspacesResponse {
     /**
      * 
-     * @type {string}
-     * @memberof PowerBiPushDatasetRequest
+     * @type {Array<PowerBIWorkspaceResponse>}
+     * @memberof PowerBIWorkspacesResponse
      */
-    'workspace_pbi_id'?: string | null;
-    /**
-     * 
-     * @type {string}
-     * @memberof PowerBiPushDatasetRequest
-     */
-    'dataset_name'?: string | null;
-    /**
-     * 
-     * @type {string}
-     * @memberof PowerBiPushDatasetRequest
-     */
-    'table_name'?: string | null;
+    'workspaces': Array<PowerBIWorkspaceResponse>;
 }
 /**
  * 
  * @export
- * @interface PowerBiRequest
+ * @interface ProjectInboxEntryResponse
  */
-export interface PowerBiRequest {
+export interface ProjectInboxEntryResponse {
     /**
      * 
      * @type {string}
-     * @memberof PowerBiRequest
+     * @memberof ProjectInboxEntryResponse
      */
-    'workspace_pbi_id'?: string | null;
+    'id': string;
     /**
      * 
      * @type {string}
-     * @memberof PowerBiRequest
+     * @memberof ProjectInboxEntryResponse
      */
-    'dataset_id'?: string | null;
+    'workspace_id': string;
     /**
      * 
      * @type {string}
-     * @memberof PowerBiRequest
+     * @memberof ProjectInboxEntryResponse
      */
-    'table_name'?: string | null;
+    'project_id': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectInboxEntryResponse
+     */
+    'kind': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectInboxEntryResponse
+     */
+    'status': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectInboxEntryResponse
+     */
+    'title': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectInboxEntryResponse
+     */
+    'body': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectInboxEntryResponse
+     */
+    'issue_id': string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectInboxEntryResponse
+     */
+    'session_id': string | null;
+    /**
+     * 
+     * @type {{ [key: string]: any; }}
+     * @memberof ProjectInboxEntryResponse
+     */
+    'metadata': { [key: string]: any; };
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectInboxEntryResponse
+     */
+    'created_at': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectInboxEntryResponse
+     */
+    'updated_at': string;
 }
 /**
  * 
  * @export
- * @interface PowerBiTableRequest
+ * @interface ProjectInboxSearchRequest
  */
-export interface PowerBiTableRequest {
+export interface ProjectInboxSearchRequest {
     /**
      * 
      * @type {string}
-     * @memberof PowerBiTableRequest
+     * @memberof ProjectInboxSearchRequest
      */
-    'workspace_pbi_id'?: string | null;
+    'kind'?: string | null;
     /**
      * 
      * @type {string}
-     * @memberof PowerBiTableRequest
+     * @memberof ProjectInboxSearchRequest
      */
-    'dataset_id'?: string | null;
+    'status'?: string | null;
+    /**
+     * Convenience flag — overrides status when true to return only unread entries.
+     * @type {boolean}
+     * @memberof ProjectInboxSearchRequest
+     */
+    'unread_only'?: boolean;
+    /**
+     * 
+     * @type {number}
+     * @memberof ProjectInboxSearchRequest
+     */
+    'limit'?: number | null;
+    /**
+     * 
+     * @type {Pagination}
+     * @memberof ProjectInboxSearchRequest
+     */
+    'pagination'?: Pagination | null;
+}
+/**
+ * 
+ * @export
+ * @interface ProjectInboxSearchResponse
+ */
+export interface ProjectInboxSearchResponse {
+    /**
+     * 
+     * @type {Array<ProjectInboxEntryResponse>}
+     * @memberof ProjectInboxSearchResponse
+     */
+    'items': Array<ProjectInboxEntryResponse>;
+    /**
+     * 
+     * @type {number}
+     * @memberof ProjectInboxSearchResponse
+     */
+    'total': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectInboxSearchResponse
+     */
+    'sorting_key_value'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectInboxSearchResponse
+     */
+    'scroll_id'?: string | null;
+}
+/**
+ * 
+ * @export
+ * @interface ProjectInboxUnreadCountResponse
+ */
+export interface ProjectInboxUnreadCountResponse {
+    /**
+     * 
+     * @type {number}
+     * @memberof ProjectInboxUnreadCountResponse
+     */
+    'count': number;
+}
+/**
+ * 
+ * @export
+ * @interface ProjectIssueCommentArtefactResponse
+ */
+export interface ProjectIssueCommentArtefactResponse {
+    /**
+     * Artefact ID
+     * @type {string}
+     * @memberof ProjectIssueCommentArtefactResponse
+     */
+    'id'?: string;
+    /**
+     * File name
+     * @type {string}
+     * @memberof ProjectIssueCommentArtefactResponse
+     */
+    'name'?: string;
+    /**
+     * Relative path in workspace
+     * @type {string}
+     * @memberof ProjectIssueCommentArtefactResponse
+     */
+    'relative_path'?: string;
+    /**
+     * S3 object key
+     * @type {string}
+     * @memberof ProjectIssueCommentArtefactResponse
+     */
+    's3_key'?: string;
+    /**
+     * MIME type
+     * @type {string}
+     * @memberof ProjectIssueCommentArtefactResponse
+     */
+    'mime_type'?: string;
+    /**
+     * File size in bytes
+     * @type {number}
+     * @memberof ProjectIssueCommentArtefactResponse
+     */
+    'size'?: number;
+    /**
+     * Last modified timestamp
+     * @type {string}
+     * @memberof ProjectIssueCommentArtefactResponse
+     */
+    'modified_at'?: string;
+    /**
+     * Direct download URL
+     * @type {string}
+     * @memberof ProjectIssueCommentArtefactResponse
+     */
+    'download_url'?: string;
+}
+/**
+ * 
+ * @export
+ * @interface ProjectIssueCommentCreate
+ */
+export interface ProjectIssueCommentCreate {
+    /**
+     * The comment body the user wants to attach to the issue.
+     * @type {string}
+     * @memberof ProjectIssueCommentCreate
+     */
+    'text': string;
+    /**
+     * If true, also move the issue back to \'open\' and record the comment id so the next task run focuses on this feedback.
+     * @type {boolean}
+     * @memberof ProjectIssueCommentCreate
+     */
+    'reopen'?: boolean;
+}
+/**
+ * 
+ * @export
+ * @interface ProjectIssueCommentResponse
+ */
+export interface ProjectIssueCommentResponse {
+    /**
+     * Comment ID
+     * @type {string}
+     * @memberof ProjectIssueCommentResponse
+     */
+    'comment_id': string;
+    /**
+     * Author name
+     * @type {string}
+     * @memberof ProjectIssueCommentResponse
+     */
+    'author': string;
+    /**
+     * Comment text
+     * @type {string}
+     * @memberof ProjectIssueCommentResponse
+     */
+    'text': string;
+    /**
+     * Created at
+     * @type {string}
+     * @memberof ProjectIssueCommentResponse
+     */
+    'created_at': string;
+    /**
+     * Artefacts attached to this comment
+     * @type {Array<ProjectIssueCommentArtefactResponse>}
+     * @memberof ProjectIssueCommentResponse
+     */
+    'artefacts'?: Array<ProjectIssueCommentArtefactResponse>;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueCommentResponse
+     */
+    'comment_type'?: string | null;
+    /**
+     * Structured metadata for specialized comment types.
+     * @type {{ [key: string]: any; }}
+     * @memberof ProjectIssueCommentResponse
+     */
+    'metadata'?: { [key: string]: any; };
+}
+/**
+ * 
+ * @export
+ * @interface ProjectIssueCreate
+ */
+export interface ProjectIssueCreate {
+    /**
+     * Issue title
+     * @type {string}
+     * @memberof ProjectIssueCreate
+     */
+    'title': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueCreate
+     */
+    'description'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueCreate
+     */
+    'status'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueCreate
+     */
+    'issue_type'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueCreate
+     */
+    'frequency'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueCreate
+     */
+    'next_run'?: string | null;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof ProjectIssueCreate
+     */
+    'tag_ids'?: Array<string> | null;
+}
+/**
+ * 
+ * @export
+ * @interface ProjectIssueResponse
+ */
+export interface ProjectIssueResponse {
+    /**
+     * Issue ID
+     * @type {string}
+     * @memberof ProjectIssueResponse
+     */
+    'id': string;
+    /**
+     * Project ID
+     * @type {string}
+     * @memberof ProjectIssueResponse
+     */
+    'project_id': string;
+    /**
+     * Workspace ID
+     * @type {string}
+     * @memberof ProjectIssueResponse
+     */
+    'workspace_id': string;
+    /**
+     * Issue title
+     * @type {string}
+     * @memberof ProjectIssueResponse
+     */
+    'title': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueResponse
+     */
+    'description'?: string | null;
+    /**
+     * Issue status
+     * @type {string}
+     * @memberof ProjectIssueResponse
+     */
+    'status': string;
+    /**
+     * Issue type
+     * @type {string}
+     * @memberof ProjectIssueResponse
+     */
+    'issue_type'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueResponse
+     */
+    'frequency'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueResponse
+     */
+    'next_run'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueResponse
+     */
+    'last_run'?: string | null;
+    /**
+     * Tag IDs
+     * @type {Array<string>}
+     * @memberof ProjectIssueResponse
+     */
+    'tag_ids'?: Array<string>;
+    /**
+     * Issue comments
+     * @type {Array<ProjectIssueCommentResponse>}
+     * @memberof ProjectIssueResponse
+     */
+    'comments'?: Array<ProjectIssueCommentResponse>;
+    /**
+     * Created at
+     * @type {string}
+     * @memberof ProjectIssueResponse
+     */
+    'created_at': string;
+    /**
+     * Updated at
+     * @type {string}
+     * @memberof ProjectIssueResponse
+     */
+    'updated_at': string;
+    /**
+     * Created by user ID
+     * @type {string}
+     * @memberof ProjectIssueResponse
+     */
+    'created_by': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueResponse
+     */
+    'run_user_comment_id'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueResponse
+     */
+    'session_id'?: string | null;
+}
+/**
+ * 
+ * @export
+ * @interface ProjectIssueSearchRequest
+ */
+export interface ProjectIssueSearchRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueSearchRequest
+     */
+    'query'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueSearchRequest
+     */
+    'status'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueSearchRequest
+     */
+    'issue_type'?: string | null;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof ProjectIssueSearchRequest
+     */
+    'tag_ids'?: Array<string> | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueSearchRequest
+     */
+    'session_id'?: string | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof ProjectIssueSearchRequest
+     */
+    'limit'?: number | null;
+    /**
+     * 
+     * @type {Pagination}
+     * @memberof ProjectIssueSearchRequest
+     */
+    'pagination'?: Pagination | null;
+}
+/**
+ * 
+ * @export
+ * @interface ProjectIssueSearchResponse
+ */
+export interface ProjectIssueSearchResponse {
+    /**
+     * List of issues
+     * @type {Array<ProjectIssueResponse>}
+     * @memberof ProjectIssueSearchResponse
+     */
+    'items': Array<ProjectIssueResponse>;
+    /**
+     * Total count
+     * @type {number}
+     * @memberof ProjectIssueSearchResponse
+     */
+    'total': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueSearchResponse
+     */
+    'sorting_key_value'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueSearchResponse
+     */
+    'scroll_id'?: string | null;
+}
+/**
+ * 
+ * @export
+ * @interface ProjectIssueTagCreate
+ */
+export interface ProjectIssueTagCreate {
+    /**
+     * Tag name
+     * @type {string}
+     * @memberof ProjectIssueTagCreate
+     */
+    'name': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueTagCreate
+     */
+    'description'?: string | null;
+    /**
+     * Tag color hex code
+     * @type {string}
+     * @memberof ProjectIssueTagCreate
+     */
+    'color'?: string;
+}
+/**
+ * 
+ * @export
+ * @interface ProjectIssueTagResponse
+ */
+export interface ProjectIssueTagResponse {
+    /**
+     * Tag ID
+     * @type {string}
+     * @memberof ProjectIssueTagResponse
+     */
+    'id': string;
+    /**
+     * Project ID
+     * @type {string}
+     * @memberof ProjectIssueTagResponse
+     */
+    'project_id': string;
+    /**
+     * Tag name
+     * @type {string}
+     * @memberof ProjectIssueTagResponse
+     */
+    'name': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueTagResponse
+     */
+    'description'?: string | null;
+    /**
+     * Tag color hex code
+     * @type {string}
+     * @memberof ProjectIssueTagResponse
+     */
+    'color': string;
+    /**
+     * Created at
+     * @type {string}
+     * @memberof ProjectIssueTagResponse
+     */
+    'created_at': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueTagResponse
+     */
+    'updated_at'?: string | null;
+}
+/**
+ * 
+ * @export
+ * @interface ProjectIssueTagSearchRequest
+ */
+export interface ProjectIssueTagSearchRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueTagSearchRequest
+     */
+    'name'?: string | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof ProjectIssueTagSearchRequest
+     */
+    'limit'?: number | null;
+    /**
+     * 
+     * @type {Pagination}
+     * @memberof ProjectIssueTagSearchRequest
+     */
+    'pagination'?: Pagination | null;
+}
+/**
+ * 
+ * @export
+ * @interface ProjectIssueTagUpdate
+ */
+export interface ProjectIssueTagUpdate {
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueTagUpdate
+     */
+    'name'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueTagUpdate
+     */
+    'description'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueTagUpdate
+     */
+    'color'?: string | null;
+}
+/**
+ * 
+ * @export
+ * @interface ProjectIssueUpdate
+ */
+export interface ProjectIssueUpdate {
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueUpdate
+     */
+    'title'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueUpdate
+     */
+    'description'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueUpdate
+     */
+    'status'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueUpdate
+     */
+    'issue_type'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueUpdate
+     */
+    'frequency'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueUpdate
+     */
+    'next_run'?: string | null;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof ProjectIssueUpdate
+     */
+    'tag_ids'?: Array<string> | null;
 }
 /**
  * 
@@ -10797,6 +14610,57 @@ export interface QuerySimilarityTaskRequest {
 
 
 /**
+ * Bounded range filter — emits an ES ``range`` query.
+ * @export
+ * @interface RangeFilter
+ */
+export interface RangeFilter {
+    /**
+     * 
+     * @type {string}
+     * @memberof RangeFilter
+     */
+    'op'?: RangeFilterOpEnum;
+    /**
+     * 
+     * @type {}
+     * @memberof RangeFilter
+     */
+    'gte'?:  | null;
+    /**
+     * 
+     * @type {}
+     * @memberof RangeFilter
+     */
+    'lte'?:  | null;
+}
+
+export const RangeFilterOpEnum = {
+    Range: 'range'
+} as const;
+
+export type RangeFilterOpEnum = typeof RangeFilterOpEnum[keyof typeof RangeFilterOpEnum];
+
+/**
+ * 
+ * @export
+ * @interface RequiredIntegration
+ */
+export interface RequiredIntegration {
+    /**
+     * 
+     * @type {string}
+     * @memberof RequiredIntegration
+     */
+    'slug': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof RequiredIntegration
+     */
+    'purpose'?: string;
+}
+/**
  * 
  * @export
  * @enum {string}
@@ -10807,12 +14671,73 @@ export const Role = {
     A: 'A',
     E: 'E',
     M: 'M',
-    G: 'G'
+    G: 'G',
+    T: 'T'
 } as const;
 
 export type Role = typeof Role[keyof typeof Role];
 
 
+/**
+ * 
+ * @export
+ * @interface ScheduleBulkDeleteRequest
+ */
+export interface ScheduleBulkDeleteRequest {
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof ScheduleBulkDeleteRequest
+     */
+    'items': Array<string>;
+}
+/**
+ * 
+ * @export
+ * @interface ScheduleBulkRunRequest
+ */
+export interface ScheduleBulkRunRequest {
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof ScheduleBulkRunRequest
+     */
+    'items': Array<string>;
+}
+/**
+ * 
+ * @export
+ * @interface ScheduleBulkUpdateItem
+ */
+export interface ScheduleBulkUpdateItem {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScheduleBulkUpdateItem
+     */
+    'schedule_id': string;
+    /**
+     * 
+     * @type {ScheduleFrequency}
+     * @memberof ScheduleBulkUpdateItem
+     */
+    'frequency'?: ScheduleFrequency | null;
+}
+
+
+/**
+ * 
+ * @export
+ * @interface ScheduleBulkUpdateRequest
+ */
+export interface ScheduleBulkUpdateRequest {
+    /**
+     * 
+     * @type {Array<ScheduleBulkUpdateItem>}
+     * @memberof ScheduleBulkUpdateRequest
+     */
+    'items': Array<ScheduleBulkUpdateItem>;
+}
 /**
  * 
  * @export
@@ -12296,6 +16221,18 @@ export interface SlackChannelResponse {
      * @memberof SlackChannelResponse
      */
     'channel_name': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof SlackChannelResponse
+     */
+    'channel_type': string;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof SlackChannelResponse
+     */
+    'is_private': boolean;
 }
 /**
  * 
@@ -12322,6 +16259,20 @@ export interface SlackWorkspaceResponse {
      */
     'integration_id': string;
 }
+/**
+ * 
+ * @export
+ * @enum {string}
+ */
+
+export const SmtpEncryption = {
+    Tls: 'tls',
+    Ssl: 'ssl'
+} as const;
+
+export type SmtpEncryption = typeof SmtpEncryption[keyof typeof SmtpEncryption];
+
+
 /**
  * Enum for sort direction options.
  * @export
@@ -12385,6 +16336,31 @@ export const SubscriptionPlan = {
 export type SubscriptionPlan = typeof SubscriptionPlan[keyof typeof SubscriptionPlan];
 
 
+/**
+ * 
+ * @export
+ * @interface SuggestionResponse
+ */
+export interface SuggestionResponse {
+    /**
+     * Suggestion index
+     * @type {string}
+     * @memberof SuggestionResponse
+     */
+    'id': string;
+    /**
+     * Suggested question text
+     * @type {string}
+     * @memberof SuggestionResponse
+     */
+    'question': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof SuggestionResponse
+     */
+    'icon'?: string | null;
+}
 /**
  * 
  * @export
@@ -12553,6 +16529,83 @@ export type TaskStatus = typeof TaskStatus[keyof typeof TaskStatus];
 
 
 /**
+ * 
+ * @export
+ * @interface TeamPreview
+ */
+export interface TeamPreview {
+    /**
+     * 
+     * @type {number}
+     * @memberof TeamPreview
+     */
+    'agent_count': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof TeamPreview
+     */
+    'supervisor_label'?: string;
+    /**
+     * 
+     * @type {Array<AvatarChip>}
+     * @memberof TeamPreview
+     */
+    'avatars': Array<AvatarChip>;
+}
+/**
+ * Exact-match filter — emits an ES ``term`` query.
+ * @export
+ * @interface TermFilter
+ */
+export interface TermFilter {
+    /**
+     * 
+     * @type {string}
+     * @memberof TermFilter
+     */
+    'op'?: TermFilterOpEnum;
+    /**
+     * 
+     * @type {any}
+     * @memberof TermFilter
+     */
+    'value': any;
+}
+
+export const TermFilterOpEnum = {
+    Term: 'term'
+} as const;
+
+export type TermFilterOpEnum = typeof TermFilterOpEnum[keyof typeof TermFilterOpEnum];
+
+/**
+ * Multi-value filter — emits an ES ``terms`` query.
+ * @export
+ * @interface TermsFilter
+ */
+export interface TermsFilter {
+    /**
+     * 
+     * @type {string}
+     * @memberof TermsFilter
+     */
+    'op'?: TermsFilterOpEnum;
+    /**
+     * Set of allowed values (any-of)
+     * @type {Array<any>}
+     * @memberof TermsFilter
+     */
+    'values': Array<any>;
+}
+
+export const TermsFilterOpEnum = {
+    Terms: 'terms'
+} as const;
+
+export type TermsFilterOpEnum = typeof TermsFilterOpEnum[keyof typeof TermsFilterOpEnum];
+
+/**
  * Single todo item in agent\'s todo list.
  * @export
  * @interface TodoItem
@@ -12651,6 +16704,12 @@ export interface TotalFeedback {
      * @memberof TotalFeedback
      */
     'tool_calling_count'?: number;
+    /**
+     * Average error messages per session
+     * @type {number}
+     * @memberof TotalFeedback
+     */
+    'avg_error_message'?: number;
 }
 /**
  * Enum for tracking click ID names
@@ -13711,6 +17770,12 @@ export interface UserResponse {
      * @memberof UserResponse
      */
     'sudoer'?: boolean;
+    /**
+     * 
+     * @type {OnboardingStateResponse}
+     * @memberof UserResponse
+     */
+    'onboarding'?: OnboardingStateResponse | null;
 }
 
 
@@ -14271,6 +18336,31 @@ export interface WordPressTagsResponse {
 /**
  * 
  * @export
+ * @interface WorkspaceAutoRechargeRequest
+ */
+export interface WorkspaceAutoRechargeRequest {
+    /**
+     * Whether auto-recharge is enabled for this workspace.
+     * @type {boolean}
+     * @memberof WorkspaceAutoRechargeRequest
+     */
+    'enabled': boolean;
+    /**
+     * 
+     * @type {number}
+     * @memberof WorkspaceAutoRechargeRequest
+     */
+    'threshold'?: number | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof WorkspaceAutoRechargeRequest
+     */
+    'amount'?: number | null;
+}
+/**
+ * 
+ * @export
  * @interface WorkspaceCreateRequest
  */
 export interface WorkspaceCreateRequest {
@@ -14343,6 +18433,24 @@ export interface WorkspaceResponse {
      * @memberof WorkspaceResponse
      */
     'credit_alert_threshold'?: number | null;
+    /**
+     * Whether auto-recharge is enabled for this workspace.
+     * @type {boolean}
+     * @memberof WorkspaceResponse
+     */
+    'auto_recharge_enabled'?: boolean;
+    /**
+     * 
+     * @type {number}
+     * @memberof WorkspaceResponse
+     */
+    'auto_recharge_threshold'?: number | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof WorkspaceResponse
+     */
+    'auto_recharge_amount'?: number | null;
 }
 /**
  * 
@@ -14380,6 +18488,12 @@ export interface WorkspaceRole {
      * @memberof WorkspaceRole
      */
     'role': string;
+    /**
+     * Whether the workspace owner has white label enabled
+     * @type {boolean}
+     * @memberof WorkspaceRole
+     */
+    'can_white_label'?: boolean;
 }
 /**
  * 
@@ -14855,6 +18969,536 @@ export interface ZendeskKBSectionResponse {
      */
     'html_url': string;
 }
+
+/**
+ * AIProjectsLibraryApi - axios parameter creator
+ * @export
+ */
+export const AIProjectsLibraryApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * 
+         * @summary Get Ai Projects Template
+         * @param {string} templateId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAiProjectsTemplate: async (templateId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'templateId' is not null or undefined
+            assertParamExists('getAiProjectsTemplate', 'templateId', templateId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('getAiProjectsTemplate', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/ai_projects_library/templates/{template_id}`
+                .replace(`{${"template_id"}}`, encodeURIComponent(String(templateId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary List Ai Projects Templates
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listAiProjectsTemplates: async (workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('listAiProjectsTemplates', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/ai_projects_library/templates`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * AIProjectsLibraryApi - functional programming interface
+ * @export
+ */
+export const AIProjectsLibraryApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = AIProjectsLibraryApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * 
+         * @summary Get Ai Projects Template
+         * @param {string} templateId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAiProjectsTemplate(templateId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AIProjectTemplateDetailResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAiProjectsTemplate(templateId, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AIProjectsLibraryApi.getAiProjectsTemplate']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary List Ai Projects Templates
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async listAiProjectsTemplates(workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<AIProjectTemplateCardResponse>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.listAiProjectsTemplates(workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AIProjectsLibraryApi.listAiProjectsTemplates']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * AIProjectsLibraryApi - factory interface
+ * @export
+ */
+export const AIProjectsLibraryApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = AIProjectsLibraryApiFp(configuration)
+    return {
+        /**
+         * 
+         * @summary Get Ai Projects Template
+         * @param {AIProjectsLibraryApiGetAiProjectsTemplateRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAiProjectsTemplate(requestParameters: AIProjectsLibraryApiGetAiProjectsTemplateRequest, options?: RawAxiosRequestConfig): AxiosPromise<AIProjectTemplateDetailResponse> {
+            return localVarFp.getAiProjectsTemplate(requestParameters.templateId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary List Ai Projects Templates
+         * @param {AIProjectsLibraryApiListAiProjectsTemplatesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listAiProjectsTemplates(requestParameters: AIProjectsLibraryApiListAiProjectsTemplatesRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<AIProjectTemplateCardResponse>> {
+            return localVarFp.listAiProjectsTemplates(requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * AIProjectsLibraryApi - interface
+ * @export
+ * @interface AIProjectsLibraryApi
+ */
+export interface AIProjectsLibraryApiInterface {
+    /**
+     * 
+     * @summary Get Ai Projects Template
+     * @param {AIProjectsLibraryApiGetAiProjectsTemplateRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AIProjectsLibraryApiInterface
+     */
+    getAiProjectsTemplate(requestParameters: AIProjectsLibraryApiGetAiProjectsTemplateRequest, options?: RawAxiosRequestConfig): AxiosPromise<AIProjectTemplateDetailResponse>;
+
+    /**
+     * 
+     * @summary List Ai Projects Templates
+     * @param {AIProjectsLibraryApiListAiProjectsTemplatesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AIProjectsLibraryApiInterface
+     */
+    listAiProjectsTemplates(requestParameters: AIProjectsLibraryApiListAiProjectsTemplatesRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<AIProjectTemplateCardResponse>>;
+
+}
+
+/**
+ * Request parameters for getAiProjectsTemplate operation in AIProjectsLibraryApi.
+ * @export
+ * @interface AIProjectsLibraryApiGetAiProjectsTemplateRequest
+ */
+export interface AIProjectsLibraryApiGetAiProjectsTemplateRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AIProjectsLibraryApiGetAiProjectsTemplate
+     */
+    readonly templateId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AIProjectsLibraryApiGetAiProjectsTemplate
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for listAiProjectsTemplates operation in AIProjectsLibraryApi.
+ * @export
+ * @interface AIProjectsLibraryApiListAiProjectsTemplatesRequest
+ */
+export interface AIProjectsLibraryApiListAiProjectsTemplatesRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AIProjectsLibraryApiListAiProjectsTemplates
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * AIProjectsLibraryApi - object-oriented interface
+ * @export
+ * @class AIProjectsLibraryApi
+ * @extends {BaseAPI}
+ */
+export class AIProjectsLibraryApi extends BaseAPI implements AIProjectsLibraryApiInterface {
+    /**
+     * 
+     * @summary Get Ai Projects Template
+     * @param {AIProjectsLibraryApiGetAiProjectsTemplateRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AIProjectsLibraryApi
+     */
+    public getAiProjectsTemplate(requestParameters: AIProjectsLibraryApiGetAiProjectsTemplateRequest, options?: RawAxiosRequestConfig) {
+        return AIProjectsLibraryApiFp(this.configuration).getAiProjectsTemplate(requestParameters.templateId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary List Ai Projects Templates
+     * @param {AIProjectsLibraryApiListAiProjectsTemplatesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AIProjectsLibraryApi
+     */
+    public listAiProjectsTemplates(requestParameters: AIProjectsLibraryApiListAiProjectsTemplatesRequest, options?: RawAxiosRequestConfig) {
+        return AIProjectsLibraryApiFp(this.configuration).listAiProjectsTemplates(requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+
+
+/**
+ * AIStudioLibraryApi - axios parameter creator
+ * @export
+ */
+export const AIStudioLibraryApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * 
+         * @summary Get Ai Studio Template
+         * @param {string} templateId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAiStudioTemplate: async (templateId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'templateId' is not null or undefined
+            assertParamExists('getAiStudioTemplate', 'templateId', templateId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('getAiStudioTemplate', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/ai_studio_library/templates/{template_id}`
+                .replace(`{${"template_id"}}`, encodeURIComponent(String(templateId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary List Ai Studio Templates
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listAiStudioTemplates: async (workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('listAiStudioTemplates', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/ai_studio_library/templates`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * AIStudioLibraryApi - functional programming interface
+ * @export
+ */
+export const AIStudioLibraryApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = AIStudioLibraryApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * 
+         * @summary Get Ai Studio Template
+         * @param {string} templateId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAiStudioTemplate(templateId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AIStudioFlowTemplateResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAiStudioTemplate(templateId, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AIStudioLibraryApi.getAiStudioTemplate']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary List Ai Studio Templates
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async listAiStudioTemplates(workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<AIStudioFlowTemplateResponse>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.listAiStudioTemplates(workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AIStudioLibraryApi.listAiStudioTemplates']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * AIStudioLibraryApi - factory interface
+ * @export
+ */
+export const AIStudioLibraryApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = AIStudioLibraryApiFp(configuration)
+    return {
+        /**
+         * 
+         * @summary Get Ai Studio Template
+         * @param {AIStudioLibraryApiGetAiStudioTemplateRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAiStudioTemplate(requestParameters: AIStudioLibraryApiGetAiStudioTemplateRequest, options?: RawAxiosRequestConfig): AxiosPromise<AIStudioFlowTemplateResponse> {
+            return localVarFp.getAiStudioTemplate(requestParameters.templateId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary List Ai Studio Templates
+         * @param {AIStudioLibraryApiListAiStudioTemplatesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listAiStudioTemplates(requestParameters: AIStudioLibraryApiListAiStudioTemplatesRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<AIStudioFlowTemplateResponse>> {
+            return localVarFp.listAiStudioTemplates(requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * AIStudioLibraryApi - interface
+ * @export
+ * @interface AIStudioLibraryApi
+ */
+export interface AIStudioLibraryApiInterface {
+    /**
+     * 
+     * @summary Get Ai Studio Template
+     * @param {AIStudioLibraryApiGetAiStudioTemplateRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AIStudioLibraryApiInterface
+     */
+    getAiStudioTemplate(requestParameters: AIStudioLibraryApiGetAiStudioTemplateRequest, options?: RawAxiosRequestConfig): AxiosPromise<AIStudioFlowTemplateResponse>;
+
+    /**
+     * 
+     * @summary List Ai Studio Templates
+     * @param {AIStudioLibraryApiListAiStudioTemplatesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AIStudioLibraryApiInterface
+     */
+    listAiStudioTemplates(requestParameters: AIStudioLibraryApiListAiStudioTemplatesRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<AIStudioFlowTemplateResponse>>;
+
+}
+
+/**
+ * Request parameters for getAiStudioTemplate operation in AIStudioLibraryApi.
+ * @export
+ * @interface AIStudioLibraryApiGetAiStudioTemplateRequest
+ */
+export interface AIStudioLibraryApiGetAiStudioTemplateRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AIStudioLibraryApiGetAiStudioTemplate
+     */
+    readonly templateId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AIStudioLibraryApiGetAiStudioTemplate
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for listAiStudioTemplates operation in AIStudioLibraryApi.
+ * @export
+ * @interface AIStudioLibraryApiListAiStudioTemplatesRequest
+ */
+export interface AIStudioLibraryApiListAiStudioTemplatesRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AIStudioLibraryApiListAiStudioTemplates
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * AIStudioLibraryApi - object-oriented interface
+ * @export
+ * @class AIStudioLibraryApi
+ * @extends {BaseAPI}
+ */
+export class AIStudioLibraryApi extends BaseAPI implements AIStudioLibraryApiInterface {
+    /**
+     * 
+     * @summary Get Ai Studio Template
+     * @param {AIStudioLibraryApiGetAiStudioTemplateRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AIStudioLibraryApi
+     */
+    public getAiStudioTemplate(requestParameters: AIStudioLibraryApiGetAiStudioTemplateRequest, options?: RawAxiosRequestConfig) {
+        return AIStudioLibraryApiFp(this.configuration).getAiStudioTemplate(requestParameters.templateId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary List Ai Studio Templates
+     * @param {AIStudioLibraryApiListAiStudioTemplatesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AIStudioLibraryApi
+     */
+    public listAiStudioTemplates(requestParameters: AIStudioLibraryApiListAiStudioTemplatesRequest, options?: RawAxiosRequestConfig) {
+        return AIStudioLibraryApiFp(this.configuration).listAiStudioTemplates(requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+
 
 /**
  * AgentGridsApi - axios parameter creator
@@ -15377,6 +20021,56 @@ export const AgentGridsApiAxiosParamCreator = function (configuration?: Configur
             };
         },
         /**
+         * Returns Flow Tables (Agent Grids) for the workspace, optionally filtered by a case-insensitive substring match on name or description. An empty body returns the full list.
+         * @summary Search Flow Tables
+         * @param {string} workspaceId 
+         * @param {AgentGridSearchListRequest} agentGridSearchListRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        searchAgentGrids: async (workspaceId: string, agentGridSearchListRequest: AgentGridSearchListRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('searchAgentGrids', 'workspaceId', workspaceId)
+            // verify required parameter 'agentGridSearchListRequest' is not null or undefined
+            assertParamExists('searchAgentGrids', 'agentGridSearchListRequest', agentGridSearchListRequest)
+            const localVarPath = `/v2/agent_grids/search`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(agentGridSearchListRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Search rows in the Flow Table using full-text search.
          * @summary Search rows
          * @param {string} agentGridId 
@@ -15586,6 +20280,20 @@ export const AgentGridsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Returns Flow Tables (Agent Grids) for the workspace, optionally filtered by a case-insensitive substring match on name or description. An empty body returns the full list.
+         * @summary Search Flow Tables
+         * @param {string} workspaceId 
+         * @param {AgentGridSearchListRequest} agentGridSearchListRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async searchAgentGrids(workspaceId: string, agentGridSearchListRequest: AgentGridSearchListRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<AgentGridResponse>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.searchAgentGrids(workspaceId, agentGridSearchListRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AgentGridsApi.searchAgentGrids']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Search rows in the Flow Table using full-text search.
          * @summary Search rows
          * @param {string} agentGridId 
@@ -15711,6 +20419,16 @@ export const AgentGridsApiFactory = function (configuration?: Configuration, bas
             return localVarFp.listAgentGrids(requestParameters.workspaceId, options).then((request) => request(axios, basePath));
         },
         /**
+         * Returns Flow Tables (Agent Grids) for the workspace, optionally filtered by a case-insensitive substring match on name or description. An empty body returns the full list.
+         * @summary Search Flow Tables
+         * @param {AgentGridsApiSearchAgentGridsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        searchAgentGrids(requestParameters: AgentGridsApiSearchAgentGridsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<AgentGridResponse>> {
+            return localVarFp.searchAgentGrids(requestParameters.workspaceId, requestParameters.agentGridSearchListRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Search rows in the Flow Table using full-text search.
          * @summary Search rows
          * @param {AgentGridsApiSearchRowsRequest} requestParameters Request parameters.
@@ -15828,6 +20546,16 @@ export interface AgentGridsApiInterface {
      * @memberof AgentGridsApiInterface
      */
     listAgentGrids(requestParameters: AgentGridsApiListAgentGridsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<AgentGridResponse>>;
+
+    /**
+     * Returns Flow Tables (Agent Grids) for the workspace, optionally filtered by a case-insensitive substring match on name or description. An empty body returns the full list.
+     * @summary Search Flow Tables
+     * @param {AgentGridsApiSearchAgentGridsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentGridsApiInterface
+     */
+    searchAgentGrids(requestParameters: AgentGridsApiSearchAgentGridsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<AgentGridResponse>>;
 
     /**
      * Search rows in the Flow Table using full-text search.
@@ -16087,6 +20815,27 @@ export interface AgentGridsApiListAgentGridsRequest {
 }
 
 /**
+ * Request parameters for searchAgentGrids operation in AgentGridsApi.
+ * @export
+ * @interface AgentGridsApiSearchAgentGridsRequest
+ */
+export interface AgentGridsApiSearchAgentGridsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentGridsApiSearchAgentGrids
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {AgentGridSearchListRequest}
+     * @memberof AgentGridsApiSearchAgentGrids
+     */
+    readonly agentGridSearchListRequest: AgentGridSearchListRequest
+}
+
+/**
  * Request parameters for searchRows operation in AgentGridsApi.
  * @export
  * @interface AgentGridsApiSearchRowsRequest
@@ -16242,6 +20991,18 @@ export class AgentGridsApi extends BaseAPI implements AgentGridsApiInterface {
     }
 
     /**
+     * Returns Flow Tables (Agent Grids) for the workspace, optionally filtered by a case-insensitive substring match on name or description. An empty body returns the full list.
+     * @summary Search Flow Tables
+     * @param {AgentGridsApiSearchAgentGridsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentGridsApi
+     */
+    public searchAgentGrids(requestParameters: AgentGridsApiSearchAgentGridsRequest, options?: RawAxiosRequestConfig) {
+        return AgentGridsApiFp(this.configuration).searchAgentGrids(requestParameters.workspaceId, requestParameters.agentGridSearchListRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Search rows in the Flow Table using full-text search.
      * @summary Search rows
      * @param {AgentGridsApiSearchRowsRequest} requestParameters Request parameters.
@@ -16251,6 +21012,1900 @@ export class AgentGridsApi extends BaseAPI implements AgentGridsApiInterface {
      */
     public searchRows(requestParameters: AgentGridsApiSearchRowsRequest, options?: RawAxiosRequestConfig) {
         return AgentGridsApiFp(this.configuration).searchRows(requestParameters.agentGridId, requestParameters.workspaceId, requestParameters.agentGridSearchRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+
+
+/**
+ * AgentTeamProjectsApi - axios parameter creator
+ * @export
+ */
+export const AgentTeamProjectsApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * 
+         * @summary Cancel Chat
+         * @param {string} projectId 
+         * @param {string} sessionId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        cancelChat: async (projectId: string, sessionId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'projectId' is not null or undefined
+            assertParamExists('cancelChat', 'projectId', projectId)
+            // verify required parameter 'sessionId' is not null or undefined
+            assertParamExists('cancelChat', 'sessionId', sessionId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('cancelChat', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/projects/{project_id}/chat/{session_id}/cancel`
+                .replace(`{${"project_id"}}`, encodeURIComponent(String(projectId)))
+                .replace(`{${"session_id"}}`, encodeURIComponent(String(sessionId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Create Project
+         * @param {string} workspaceId 
+         * @param {AgentTeamProjectCreate} agentTeamProjectCreate 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createProject: async (workspaceId: string, agentTeamProjectCreate: AgentTeamProjectCreate, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('createProject', 'workspaceId', workspaceId)
+            // verify required parameter 'agentTeamProjectCreate' is not null or undefined
+            assertParamExists('createProject', 'agentTeamProjectCreate', agentTeamProjectCreate)
+            const localVarPath = `/v2/projects/create`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(agentTeamProjectCreate, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Delete Agent Team Project
+         * @param {string} projectId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteAgentTeamProject: async (projectId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'projectId' is not null or undefined
+            assertParamExists('deleteAgentTeamProject', 'projectId', projectId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('deleteAgentTeamProject', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/projects/{project_id}`
+                .replace(`{${"project_id"}}`, encodeURIComponent(String(projectId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Generate Suggestions
+         * @param {string} projectId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        generateSuggestions: async (projectId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'projectId' is not null or undefined
+            assertParamExists('generateSuggestions', 'projectId', projectId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('generateSuggestions', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/projects/{project_id}/suggestions/generate`
+                .replace(`{${"project_id"}}`, encodeURIComponent(String(projectId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Generate Title
+         * @param {string} projectId 
+         * @param {string} sessionId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        generateTitle: async (projectId: string, sessionId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'projectId' is not null or undefined
+            assertParamExists('generateTitle', 'projectId', projectId)
+            // verify required parameter 'sessionId' is not null or undefined
+            assertParamExists('generateTitle', 'sessionId', sessionId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('generateTitle', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/projects/{project_id}/chat/{session_id}/generate-title`
+                .replace(`{${"project_id"}}`, encodeURIComponent(String(projectId)))
+                .replace(`{${"session_id"}}`, encodeURIComponent(String(sessionId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Get Project
+         * @param {string} projectId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProject: async (projectId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'projectId' is not null or undefined
+            assertParamExists('getProject', 'projectId', projectId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('getProject', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/projects/{project_id}`
+                .replace(`{${"project_id"}}`, encodeURIComponent(String(projectId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Get Suggestions
+         * @param {string} projectId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getSuggestions: async (projectId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'projectId' is not null or undefined
+            assertParamExists('getSuggestions', 'projectId', projectId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('getSuggestions', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/projects/{project_id}/suggestions`
+                .replace(`{${"project_id"}}`, encodeURIComponent(String(projectId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Respond to an HITL tool approval request from the dashboard UI.  Emits a ``task.hitl_resolved`` signal on the ``agent_team_comms`` stream so the stream step resumes and the router can re-spawn the agent. This is durable and works across process restarts / multiple nodes.
+         * @summary Hitl Respond
+         * @param {string} projectId 
+         * @param {string} sessionId 
+         * @param {string} workspaceId 
+         * @param {HITLRespondRequest} hITLRespondRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        hitlRespond: async (projectId: string, sessionId: string, workspaceId: string, hITLRespondRequest: HITLRespondRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'projectId' is not null or undefined
+            assertParamExists('hitlRespond', 'projectId', projectId)
+            // verify required parameter 'sessionId' is not null or undefined
+            assertParamExists('hitlRespond', 'sessionId', sessionId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('hitlRespond', 'workspaceId', workspaceId)
+            // verify required parameter 'hITLRespondRequest' is not null or undefined
+            assertParamExists('hitlRespond', 'hITLRespondRequest', hITLRespondRequest)
+            const localVarPath = `/v2/projects/{project_id}/chat/{session_id}/hitl-respond`
+                .replace(`{${"project_id"}}`, encodeURIComponent(String(projectId)))
+                .replace(`{${"session_id"}}`, encodeURIComponent(String(sessionId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(hITLRespondRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Poll Chat
+         * @param {string} projectId 
+         * @param {string} sessionId 
+         * @param {string} fromTimestamp 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        pollChat: async (projectId: string, sessionId: string, fromTimestamp: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'projectId' is not null or undefined
+            assertParamExists('pollChat', 'projectId', projectId)
+            // verify required parameter 'sessionId' is not null or undefined
+            assertParamExists('pollChat', 'sessionId', sessionId)
+            // verify required parameter 'fromTimestamp' is not null or undefined
+            assertParamExists('pollChat', 'fromTimestamp', fromTimestamp)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('pollChat', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/projects/{project_id}/chat/{session_id}/events/{from_timestamp}`
+                .replace(`{${"project_id"}}`, encodeURIComponent(String(projectId)))
+                .replace(`{${"session_id"}}`, encodeURIComponent(String(sessionId)))
+                .replace(`{${"from_timestamp"}}`, encodeURIComponent(String(fromTimestamp)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Poll Generate Agent Config
+         * @param {string} sessionId 
+         * @param {string} fromTimestamp 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        pollGenerateAgentConfig: async (sessionId: string, fromTimestamp: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'sessionId' is not null or undefined
+            assertParamExists('pollGenerateAgentConfig', 'sessionId', sessionId)
+            // verify required parameter 'fromTimestamp' is not null or undefined
+            assertParamExists('pollGenerateAgentConfig', 'fromTimestamp', fromTimestamp)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('pollGenerateAgentConfig', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/projects/generate-agent-config/{session_id}/events/{from_timestamp}`
+                .replace(`{${"session_id"}}`, encodeURIComponent(String(sessionId)))
+                .replace(`{${"from_timestamp"}}`, encodeURIComponent(String(fromTimestamp)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Search Projects
+         * @param {string} workspaceId 
+         * @param {AgentTeamProjectSearchRequest} agentTeamProjectSearchRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        searchProjects: async (workspaceId: string, agentTeamProjectSearchRequest: AgentTeamProjectSearchRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('searchProjects', 'workspaceId', workspaceId)
+            // verify required parameter 'agentTeamProjectSearchRequest' is not null or undefined
+            assertParamExists('searchProjects', 'agentTeamProjectSearchRequest', agentTeamProjectSearchRequest)
+            const localVarPath = `/v2/projects/`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(agentTeamProjectSearchRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Start Chat
+         * @param {string} projectId 
+         * @param {string} workspaceId 
+         * @param {AgentTeamProjectChatRequest} agentTeamProjectChatRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        startChat: async (projectId: string, workspaceId: string, agentTeamProjectChatRequest: AgentTeamProjectChatRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'projectId' is not null or undefined
+            assertParamExists('startChat', 'projectId', projectId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('startChat', 'workspaceId', workspaceId)
+            // verify required parameter 'agentTeamProjectChatRequest' is not null or undefined
+            assertParamExists('startChat', 'agentTeamProjectChatRequest', agentTeamProjectChatRequest)
+            const localVarPath = `/v2/projects/{project_id}/chat`
+                .replace(`{${"project_id"}}`, encodeURIComponent(String(projectId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(agentTeamProjectChatRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Start Generate Agent Config
+         * @param {string} workspaceId 
+         * @param {GenerateAgentConfigRequest} generateAgentConfigRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        startGenerateAgentConfig: async (workspaceId: string, generateAgentConfigRequest: GenerateAgentConfigRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('startGenerateAgentConfig', 'workspaceId', workspaceId)
+            // verify required parameter 'generateAgentConfigRequest' is not null or undefined
+            assertParamExists('startGenerateAgentConfig', 'generateAgentConfigRequest', generateAgentConfigRequest)
+            const localVarPath = `/v2/projects/generate-agent-config`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(generateAgentConfigRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Send a test message to the configured channel.
+         * @summary Test Channel Connection
+         * @param {string} workspaceId 
+         * @param {ChannelTestRequest} channelTestRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        testChannelConnection: async (workspaceId: string, channelTestRequest: ChannelTestRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('testChannelConnection', 'workspaceId', workspaceId)
+            // verify required parameter 'channelTestRequest' is not null or undefined
+            assertParamExists('testChannelConnection', 'channelTestRequest', channelTestRequest)
+            const localVarPath = `/v2/projects/channels/test`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(channelTestRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Update Project
+         * @param {string} projectId 
+         * @param {string} workspaceId 
+         * @param {AgentTeamProjectUpdate} agentTeamProjectUpdate 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateProject: async (projectId: string, workspaceId: string, agentTeamProjectUpdate: AgentTeamProjectUpdate, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'projectId' is not null or undefined
+            assertParamExists('updateProject', 'projectId', projectId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('updateProject', 'workspaceId', workspaceId)
+            // verify required parameter 'agentTeamProjectUpdate' is not null or undefined
+            assertParamExists('updateProject', 'agentTeamProjectUpdate', agentTeamProjectUpdate)
+            const localVarPath = `/v2/projects/{project_id}`
+                .replace(`{${"project_id"}}`, encodeURIComponent(String(projectId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(agentTeamProjectUpdate, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * AgentTeamProjectsApi - functional programming interface
+ * @export
+ */
+export const AgentTeamProjectsApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = AgentTeamProjectsApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * 
+         * @summary Cancel Chat
+         * @param {string} projectId 
+         * @param {string} sessionId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async cancelChat(projectId: string, sessionId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Completed>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.cancelChat(projectId, sessionId, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AgentTeamProjectsApi.cancelChat']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Create Project
+         * @param {string} workspaceId 
+         * @param {AgentTeamProjectCreate} agentTeamProjectCreate 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async createProject(workspaceId: string, agentTeamProjectCreate: AgentTeamProjectCreate, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AgentTeamProjectResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.createProject(workspaceId, agentTeamProjectCreate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AgentTeamProjectsApi.createProject']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Delete Agent Team Project
+         * @param {string} projectId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteAgentTeamProject(projectId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Completed>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteAgentTeamProject(projectId, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AgentTeamProjectsApi.deleteAgentTeamProject']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Generate Suggestions
+         * @param {string} projectId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async generateSuggestions(projectId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<SuggestionResponse>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.generateSuggestions(projectId, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AgentTeamProjectsApi.generateSuggestions']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Generate Title
+         * @param {string} projectId 
+         * @param {string} sessionId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async generateTitle(projectId: string, sessionId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FlowSessionViewResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.generateTitle(projectId, sessionId, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AgentTeamProjectsApi.generateTitle']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Get Project
+         * @param {string} projectId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getProject(projectId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AgentTeamProjectResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getProject(projectId, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AgentTeamProjectsApi.getProject']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Get Suggestions
+         * @param {string} projectId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getSuggestions(projectId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<SuggestionResponse>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getSuggestions(projectId, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AgentTeamProjectsApi.getSuggestions']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Respond to an HITL tool approval request from the dashboard UI.  Emits a ``task.hitl_resolved`` signal on the ``agent_team_comms`` stream so the stream step resumes and the router can re-spawn the agent. This is durable and works across process restarts / multiple nodes.
+         * @summary Hitl Respond
+         * @param {string} projectId 
+         * @param {string} sessionId 
+         * @param {string} workspaceId 
+         * @param {HITLRespondRequest} hITLRespondRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async hitlRespond(projectId: string, sessionId: string, workspaceId: string, hITLRespondRequest: HITLRespondRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Completed>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.hitlRespond(projectId, sessionId, workspaceId, hITLRespondRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AgentTeamProjectsApi.hitlRespond']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Poll Chat
+         * @param {string} projectId 
+         * @param {string} sessionId 
+         * @param {string} fromTimestamp 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async pollChat(projectId: string, sessionId: string, fromTimestamp: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<FlowSessionEvent>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.pollChat(projectId, sessionId, fromTimestamp, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AgentTeamProjectsApi.pollChat']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Poll Generate Agent Config
+         * @param {string} sessionId 
+         * @param {string} fromTimestamp 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async pollGenerateAgentConfig(sessionId: string, fromTimestamp: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<FlowSessionEvent>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.pollGenerateAgentConfig(sessionId, fromTimestamp, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AgentTeamProjectsApi.pollGenerateAgentConfig']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Search Projects
+         * @param {string} workspaceId 
+         * @param {AgentTeamProjectSearchRequest} agentTeamProjectSearchRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async searchProjects(workspaceId: string, agentTeamProjectSearchRequest: AgentTeamProjectSearchRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<AgentTeamProjectResponse>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.searchProjects(workspaceId, agentTeamProjectSearchRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AgentTeamProjectsApi.searchProjects']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Start Chat
+         * @param {string} projectId 
+         * @param {string} workspaceId 
+         * @param {AgentTeamProjectChatRequest} agentTeamProjectChatRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async startChat(projectId: string, workspaceId: string, agentTeamProjectChatRequest: AgentTeamProjectChatRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ChatStartResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.startChat(projectId, workspaceId, agentTeamProjectChatRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AgentTeamProjectsApi.startChat']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Start Generate Agent Config
+         * @param {string} workspaceId 
+         * @param {GenerateAgentConfigRequest} generateAgentConfigRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async startGenerateAgentConfig(workspaceId: string, generateAgentConfigRequest: GenerateAgentConfigRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GenerateAgentConfigStartResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.startGenerateAgentConfig(workspaceId, generateAgentConfigRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AgentTeamProjectsApi.startGenerateAgentConfig']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Send a test message to the configured channel.
+         * @summary Test Channel Connection
+         * @param {string} workspaceId 
+         * @param {ChannelTestRequest} channelTestRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async testChannelConnection(workspaceId: string, channelTestRequest: ChannelTestRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ChannelTestResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.testChannelConnection(workspaceId, channelTestRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AgentTeamProjectsApi.testChannelConnection']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Update Project
+         * @param {string} projectId 
+         * @param {string} workspaceId 
+         * @param {AgentTeamProjectUpdate} agentTeamProjectUpdate 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async updateProject(projectId: string, workspaceId: string, agentTeamProjectUpdate: AgentTeamProjectUpdate, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AgentTeamProjectResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateProject(projectId, workspaceId, agentTeamProjectUpdate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AgentTeamProjectsApi.updateProject']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * AgentTeamProjectsApi - factory interface
+ * @export
+ */
+export const AgentTeamProjectsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = AgentTeamProjectsApiFp(configuration)
+    return {
+        /**
+         * 
+         * @summary Cancel Chat
+         * @param {AgentTeamProjectsApiCancelChatRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        cancelChat(requestParameters: AgentTeamProjectsApiCancelChatRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed> {
+            return localVarFp.cancelChat(requestParameters.projectId, requestParameters.sessionId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Create Project
+         * @param {AgentTeamProjectsApiCreateProjectRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createProject(requestParameters: AgentTeamProjectsApiCreateProjectRequest, options?: RawAxiosRequestConfig): AxiosPromise<AgentTeamProjectResponse> {
+            return localVarFp.createProject(requestParameters.workspaceId, requestParameters.agentTeamProjectCreate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Delete Agent Team Project
+         * @param {AgentTeamProjectsApiDeleteAgentTeamProjectRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteAgentTeamProject(requestParameters: AgentTeamProjectsApiDeleteAgentTeamProjectRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed> {
+            return localVarFp.deleteAgentTeamProject(requestParameters.projectId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Generate Suggestions
+         * @param {AgentTeamProjectsApiGenerateSuggestionsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        generateSuggestions(requestParameters: AgentTeamProjectsApiGenerateSuggestionsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<SuggestionResponse>> {
+            return localVarFp.generateSuggestions(requestParameters.projectId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Generate Title
+         * @param {AgentTeamProjectsApiGenerateTitleRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        generateTitle(requestParameters: AgentTeamProjectsApiGenerateTitleRequest, options?: RawAxiosRequestConfig): AxiosPromise<FlowSessionViewResponse> {
+            return localVarFp.generateTitle(requestParameters.projectId, requestParameters.sessionId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Get Project
+         * @param {AgentTeamProjectsApiGetProjectRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProject(requestParameters: AgentTeamProjectsApiGetProjectRequest, options?: RawAxiosRequestConfig): AxiosPromise<AgentTeamProjectResponse> {
+            return localVarFp.getProject(requestParameters.projectId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Get Suggestions
+         * @param {AgentTeamProjectsApiGetSuggestionsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getSuggestions(requestParameters: AgentTeamProjectsApiGetSuggestionsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<SuggestionResponse>> {
+            return localVarFp.getSuggestions(requestParameters.projectId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Respond to an HITL tool approval request from the dashboard UI.  Emits a ``task.hitl_resolved`` signal on the ``agent_team_comms`` stream so the stream step resumes and the router can re-spawn the agent. This is durable and works across process restarts / multiple nodes.
+         * @summary Hitl Respond
+         * @param {AgentTeamProjectsApiHitlRespondRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        hitlRespond(requestParameters: AgentTeamProjectsApiHitlRespondRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed> {
+            return localVarFp.hitlRespond(requestParameters.projectId, requestParameters.sessionId, requestParameters.workspaceId, requestParameters.hITLRespondRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Poll Chat
+         * @param {AgentTeamProjectsApiPollChatRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        pollChat(requestParameters: AgentTeamProjectsApiPollChatRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<FlowSessionEvent>> {
+            return localVarFp.pollChat(requestParameters.projectId, requestParameters.sessionId, requestParameters.fromTimestamp, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Poll Generate Agent Config
+         * @param {AgentTeamProjectsApiPollGenerateAgentConfigRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        pollGenerateAgentConfig(requestParameters: AgentTeamProjectsApiPollGenerateAgentConfigRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<FlowSessionEvent>> {
+            return localVarFp.pollGenerateAgentConfig(requestParameters.sessionId, requestParameters.fromTimestamp, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Search Projects
+         * @param {AgentTeamProjectsApiSearchProjectsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        searchProjects(requestParameters: AgentTeamProjectsApiSearchProjectsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<AgentTeamProjectResponse>> {
+            return localVarFp.searchProjects(requestParameters.workspaceId, requestParameters.agentTeamProjectSearchRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Start Chat
+         * @param {AgentTeamProjectsApiStartChatRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        startChat(requestParameters: AgentTeamProjectsApiStartChatRequest, options?: RawAxiosRequestConfig): AxiosPromise<ChatStartResponse> {
+            return localVarFp.startChat(requestParameters.projectId, requestParameters.workspaceId, requestParameters.agentTeamProjectChatRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Start Generate Agent Config
+         * @param {AgentTeamProjectsApiStartGenerateAgentConfigRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        startGenerateAgentConfig(requestParameters: AgentTeamProjectsApiStartGenerateAgentConfigRequest, options?: RawAxiosRequestConfig): AxiosPromise<GenerateAgentConfigStartResponse> {
+            return localVarFp.startGenerateAgentConfig(requestParameters.workspaceId, requestParameters.generateAgentConfigRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Send a test message to the configured channel.
+         * @summary Test Channel Connection
+         * @param {AgentTeamProjectsApiTestChannelConnectionRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        testChannelConnection(requestParameters: AgentTeamProjectsApiTestChannelConnectionRequest, options?: RawAxiosRequestConfig): AxiosPromise<ChannelTestResponse> {
+            return localVarFp.testChannelConnection(requestParameters.workspaceId, requestParameters.channelTestRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Update Project
+         * @param {AgentTeamProjectsApiUpdateProjectRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateProject(requestParameters: AgentTeamProjectsApiUpdateProjectRequest, options?: RawAxiosRequestConfig): AxiosPromise<AgentTeamProjectResponse> {
+            return localVarFp.updateProject(requestParameters.projectId, requestParameters.workspaceId, requestParameters.agentTeamProjectUpdate, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * AgentTeamProjectsApi - interface
+ * @export
+ * @interface AgentTeamProjectsApi
+ */
+export interface AgentTeamProjectsApiInterface {
+    /**
+     * 
+     * @summary Cancel Chat
+     * @param {AgentTeamProjectsApiCancelChatRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentTeamProjectsApiInterface
+     */
+    cancelChat(requestParameters: AgentTeamProjectsApiCancelChatRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed>;
+
+    /**
+     * 
+     * @summary Create Project
+     * @param {AgentTeamProjectsApiCreateProjectRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentTeamProjectsApiInterface
+     */
+    createProject(requestParameters: AgentTeamProjectsApiCreateProjectRequest, options?: RawAxiosRequestConfig): AxiosPromise<AgentTeamProjectResponse>;
+
+    /**
+     * 
+     * @summary Delete Agent Team Project
+     * @param {AgentTeamProjectsApiDeleteAgentTeamProjectRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentTeamProjectsApiInterface
+     */
+    deleteAgentTeamProject(requestParameters: AgentTeamProjectsApiDeleteAgentTeamProjectRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed>;
+
+    /**
+     * 
+     * @summary Generate Suggestions
+     * @param {AgentTeamProjectsApiGenerateSuggestionsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentTeamProjectsApiInterface
+     */
+    generateSuggestions(requestParameters: AgentTeamProjectsApiGenerateSuggestionsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<SuggestionResponse>>;
+
+    /**
+     * 
+     * @summary Generate Title
+     * @param {AgentTeamProjectsApiGenerateTitleRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentTeamProjectsApiInterface
+     */
+    generateTitle(requestParameters: AgentTeamProjectsApiGenerateTitleRequest, options?: RawAxiosRequestConfig): AxiosPromise<FlowSessionViewResponse>;
+
+    /**
+     * 
+     * @summary Get Project
+     * @param {AgentTeamProjectsApiGetProjectRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentTeamProjectsApiInterface
+     */
+    getProject(requestParameters: AgentTeamProjectsApiGetProjectRequest, options?: RawAxiosRequestConfig): AxiosPromise<AgentTeamProjectResponse>;
+
+    /**
+     * 
+     * @summary Get Suggestions
+     * @param {AgentTeamProjectsApiGetSuggestionsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentTeamProjectsApiInterface
+     */
+    getSuggestions(requestParameters: AgentTeamProjectsApiGetSuggestionsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<SuggestionResponse>>;
+
+    /**
+     * Respond to an HITL tool approval request from the dashboard UI.  Emits a ``task.hitl_resolved`` signal on the ``agent_team_comms`` stream so the stream step resumes and the router can re-spawn the agent. This is durable and works across process restarts / multiple nodes.
+     * @summary Hitl Respond
+     * @param {AgentTeamProjectsApiHitlRespondRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentTeamProjectsApiInterface
+     */
+    hitlRespond(requestParameters: AgentTeamProjectsApiHitlRespondRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed>;
+
+    /**
+     * 
+     * @summary Poll Chat
+     * @param {AgentTeamProjectsApiPollChatRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentTeamProjectsApiInterface
+     */
+    pollChat(requestParameters: AgentTeamProjectsApiPollChatRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<FlowSessionEvent>>;
+
+    /**
+     * 
+     * @summary Poll Generate Agent Config
+     * @param {AgentTeamProjectsApiPollGenerateAgentConfigRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentTeamProjectsApiInterface
+     */
+    pollGenerateAgentConfig(requestParameters: AgentTeamProjectsApiPollGenerateAgentConfigRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<FlowSessionEvent>>;
+
+    /**
+     * 
+     * @summary Search Projects
+     * @param {AgentTeamProjectsApiSearchProjectsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentTeamProjectsApiInterface
+     */
+    searchProjects(requestParameters: AgentTeamProjectsApiSearchProjectsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<AgentTeamProjectResponse>>;
+
+    /**
+     * 
+     * @summary Start Chat
+     * @param {AgentTeamProjectsApiStartChatRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentTeamProjectsApiInterface
+     */
+    startChat(requestParameters: AgentTeamProjectsApiStartChatRequest, options?: RawAxiosRequestConfig): AxiosPromise<ChatStartResponse>;
+
+    /**
+     * 
+     * @summary Start Generate Agent Config
+     * @param {AgentTeamProjectsApiStartGenerateAgentConfigRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentTeamProjectsApiInterface
+     */
+    startGenerateAgentConfig(requestParameters: AgentTeamProjectsApiStartGenerateAgentConfigRequest, options?: RawAxiosRequestConfig): AxiosPromise<GenerateAgentConfigStartResponse>;
+
+    /**
+     * Send a test message to the configured channel.
+     * @summary Test Channel Connection
+     * @param {AgentTeamProjectsApiTestChannelConnectionRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentTeamProjectsApiInterface
+     */
+    testChannelConnection(requestParameters: AgentTeamProjectsApiTestChannelConnectionRequest, options?: RawAxiosRequestConfig): AxiosPromise<ChannelTestResponse>;
+
+    /**
+     * 
+     * @summary Update Project
+     * @param {AgentTeamProjectsApiUpdateProjectRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentTeamProjectsApiInterface
+     */
+    updateProject(requestParameters: AgentTeamProjectsApiUpdateProjectRequest, options?: RawAxiosRequestConfig): AxiosPromise<AgentTeamProjectResponse>;
+
+}
+
+/**
+ * Request parameters for cancelChat operation in AgentTeamProjectsApi.
+ * @export
+ * @interface AgentTeamProjectsApiCancelChatRequest
+ */
+export interface AgentTeamProjectsApiCancelChatRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiCancelChat
+     */
+    readonly projectId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiCancelChat
+     */
+    readonly sessionId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiCancelChat
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for createProject operation in AgentTeamProjectsApi.
+ * @export
+ * @interface AgentTeamProjectsApiCreateProjectRequest
+ */
+export interface AgentTeamProjectsApiCreateProjectRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiCreateProject
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {AgentTeamProjectCreate}
+     * @memberof AgentTeamProjectsApiCreateProject
+     */
+    readonly agentTeamProjectCreate: AgentTeamProjectCreate
+}
+
+/**
+ * Request parameters for deleteAgentTeamProject operation in AgentTeamProjectsApi.
+ * @export
+ * @interface AgentTeamProjectsApiDeleteAgentTeamProjectRequest
+ */
+export interface AgentTeamProjectsApiDeleteAgentTeamProjectRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiDeleteAgentTeamProject
+     */
+    readonly projectId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiDeleteAgentTeamProject
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for generateSuggestions operation in AgentTeamProjectsApi.
+ * @export
+ * @interface AgentTeamProjectsApiGenerateSuggestionsRequest
+ */
+export interface AgentTeamProjectsApiGenerateSuggestionsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiGenerateSuggestions
+     */
+    readonly projectId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiGenerateSuggestions
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for generateTitle operation in AgentTeamProjectsApi.
+ * @export
+ * @interface AgentTeamProjectsApiGenerateTitleRequest
+ */
+export interface AgentTeamProjectsApiGenerateTitleRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiGenerateTitle
+     */
+    readonly projectId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiGenerateTitle
+     */
+    readonly sessionId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiGenerateTitle
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for getProject operation in AgentTeamProjectsApi.
+ * @export
+ * @interface AgentTeamProjectsApiGetProjectRequest
+ */
+export interface AgentTeamProjectsApiGetProjectRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiGetProject
+     */
+    readonly projectId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiGetProject
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for getSuggestions operation in AgentTeamProjectsApi.
+ * @export
+ * @interface AgentTeamProjectsApiGetSuggestionsRequest
+ */
+export interface AgentTeamProjectsApiGetSuggestionsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiGetSuggestions
+     */
+    readonly projectId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiGetSuggestions
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for hitlRespond operation in AgentTeamProjectsApi.
+ * @export
+ * @interface AgentTeamProjectsApiHitlRespondRequest
+ */
+export interface AgentTeamProjectsApiHitlRespondRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiHitlRespond
+     */
+    readonly projectId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiHitlRespond
+     */
+    readonly sessionId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiHitlRespond
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {HITLRespondRequest}
+     * @memberof AgentTeamProjectsApiHitlRespond
+     */
+    readonly hITLRespondRequest: HITLRespondRequest
+}
+
+/**
+ * Request parameters for pollChat operation in AgentTeamProjectsApi.
+ * @export
+ * @interface AgentTeamProjectsApiPollChatRequest
+ */
+export interface AgentTeamProjectsApiPollChatRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiPollChat
+     */
+    readonly projectId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiPollChat
+     */
+    readonly sessionId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiPollChat
+     */
+    readonly fromTimestamp: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiPollChat
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for pollGenerateAgentConfig operation in AgentTeamProjectsApi.
+ * @export
+ * @interface AgentTeamProjectsApiPollGenerateAgentConfigRequest
+ */
+export interface AgentTeamProjectsApiPollGenerateAgentConfigRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiPollGenerateAgentConfig
+     */
+    readonly sessionId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiPollGenerateAgentConfig
+     */
+    readonly fromTimestamp: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiPollGenerateAgentConfig
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for searchProjects operation in AgentTeamProjectsApi.
+ * @export
+ * @interface AgentTeamProjectsApiSearchProjectsRequest
+ */
+export interface AgentTeamProjectsApiSearchProjectsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiSearchProjects
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {AgentTeamProjectSearchRequest}
+     * @memberof AgentTeamProjectsApiSearchProjects
+     */
+    readonly agentTeamProjectSearchRequest: AgentTeamProjectSearchRequest
+}
+
+/**
+ * Request parameters for startChat operation in AgentTeamProjectsApi.
+ * @export
+ * @interface AgentTeamProjectsApiStartChatRequest
+ */
+export interface AgentTeamProjectsApiStartChatRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiStartChat
+     */
+    readonly projectId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiStartChat
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {AgentTeamProjectChatRequest}
+     * @memberof AgentTeamProjectsApiStartChat
+     */
+    readonly agentTeamProjectChatRequest: AgentTeamProjectChatRequest
+}
+
+/**
+ * Request parameters for startGenerateAgentConfig operation in AgentTeamProjectsApi.
+ * @export
+ * @interface AgentTeamProjectsApiStartGenerateAgentConfigRequest
+ */
+export interface AgentTeamProjectsApiStartGenerateAgentConfigRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiStartGenerateAgentConfig
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {GenerateAgentConfigRequest}
+     * @memberof AgentTeamProjectsApiStartGenerateAgentConfig
+     */
+    readonly generateAgentConfigRequest: GenerateAgentConfigRequest
+}
+
+/**
+ * Request parameters for testChannelConnection operation in AgentTeamProjectsApi.
+ * @export
+ * @interface AgentTeamProjectsApiTestChannelConnectionRequest
+ */
+export interface AgentTeamProjectsApiTestChannelConnectionRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiTestChannelConnection
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {ChannelTestRequest}
+     * @memberof AgentTeamProjectsApiTestChannelConnection
+     */
+    readonly channelTestRequest: ChannelTestRequest
+}
+
+/**
+ * Request parameters for updateProject operation in AgentTeamProjectsApi.
+ * @export
+ * @interface AgentTeamProjectsApiUpdateProjectRequest
+ */
+export interface AgentTeamProjectsApiUpdateProjectRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiUpdateProject
+     */
+    readonly projectId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentTeamProjectsApiUpdateProject
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {AgentTeamProjectUpdate}
+     * @memberof AgentTeamProjectsApiUpdateProject
+     */
+    readonly agentTeamProjectUpdate: AgentTeamProjectUpdate
+}
+
+/**
+ * AgentTeamProjectsApi - object-oriented interface
+ * @export
+ * @class AgentTeamProjectsApi
+ * @extends {BaseAPI}
+ */
+export class AgentTeamProjectsApi extends BaseAPI implements AgentTeamProjectsApiInterface {
+    /**
+     * 
+     * @summary Cancel Chat
+     * @param {AgentTeamProjectsApiCancelChatRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentTeamProjectsApi
+     */
+    public cancelChat(requestParameters: AgentTeamProjectsApiCancelChatRequest, options?: RawAxiosRequestConfig) {
+        return AgentTeamProjectsApiFp(this.configuration).cancelChat(requestParameters.projectId, requestParameters.sessionId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Create Project
+     * @param {AgentTeamProjectsApiCreateProjectRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentTeamProjectsApi
+     */
+    public createProject(requestParameters: AgentTeamProjectsApiCreateProjectRequest, options?: RawAxiosRequestConfig) {
+        return AgentTeamProjectsApiFp(this.configuration).createProject(requestParameters.workspaceId, requestParameters.agentTeamProjectCreate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Delete Agent Team Project
+     * @param {AgentTeamProjectsApiDeleteAgentTeamProjectRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentTeamProjectsApi
+     */
+    public deleteAgentTeamProject(requestParameters: AgentTeamProjectsApiDeleteAgentTeamProjectRequest, options?: RawAxiosRequestConfig) {
+        return AgentTeamProjectsApiFp(this.configuration).deleteAgentTeamProject(requestParameters.projectId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Generate Suggestions
+     * @param {AgentTeamProjectsApiGenerateSuggestionsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentTeamProjectsApi
+     */
+    public generateSuggestions(requestParameters: AgentTeamProjectsApiGenerateSuggestionsRequest, options?: RawAxiosRequestConfig) {
+        return AgentTeamProjectsApiFp(this.configuration).generateSuggestions(requestParameters.projectId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Generate Title
+     * @param {AgentTeamProjectsApiGenerateTitleRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentTeamProjectsApi
+     */
+    public generateTitle(requestParameters: AgentTeamProjectsApiGenerateTitleRequest, options?: RawAxiosRequestConfig) {
+        return AgentTeamProjectsApiFp(this.configuration).generateTitle(requestParameters.projectId, requestParameters.sessionId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Get Project
+     * @param {AgentTeamProjectsApiGetProjectRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentTeamProjectsApi
+     */
+    public getProject(requestParameters: AgentTeamProjectsApiGetProjectRequest, options?: RawAxiosRequestConfig) {
+        return AgentTeamProjectsApiFp(this.configuration).getProject(requestParameters.projectId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Get Suggestions
+     * @param {AgentTeamProjectsApiGetSuggestionsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentTeamProjectsApi
+     */
+    public getSuggestions(requestParameters: AgentTeamProjectsApiGetSuggestionsRequest, options?: RawAxiosRequestConfig) {
+        return AgentTeamProjectsApiFp(this.configuration).getSuggestions(requestParameters.projectId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Respond to an HITL tool approval request from the dashboard UI.  Emits a ``task.hitl_resolved`` signal on the ``agent_team_comms`` stream so the stream step resumes and the router can re-spawn the agent. This is durable and works across process restarts / multiple nodes.
+     * @summary Hitl Respond
+     * @param {AgentTeamProjectsApiHitlRespondRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentTeamProjectsApi
+     */
+    public hitlRespond(requestParameters: AgentTeamProjectsApiHitlRespondRequest, options?: RawAxiosRequestConfig) {
+        return AgentTeamProjectsApiFp(this.configuration).hitlRespond(requestParameters.projectId, requestParameters.sessionId, requestParameters.workspaceId, requestParameters.hITLRespondRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Poll Chat
+     * @param {AgentTeamProjectsApiPollChatRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentTeamProjectsApi
+     */
+    public pollChat(requestParameters: AgentTeamProjectsApiPollChatRequest, options?: RawAxiosRequestConfig) {
+        return AgentTeamProjectsApiFp(this.configuration).pollChat(requestParameters.projectId, requestParameters.sessionId, requestParameters.fromTimestamp, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Poll Generate Agent Config
+     * @param {AgentTeamProjectsApiPollGenerateAgentConfigRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentTeamProjectsApi
+     */
+    public pollGenerateAgentConfig(requestParameters: AgentTeamProjectsApiPollGenerateAgentConfigRequest, options?: RawAxiosRequestConfig) {
+        return AgentTeamProjectsApiFp(this.configuration).pollGenerateAgentConfig(requestParameters.sessionId, requestParameters.fromTimestamp, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Search Projects
+     * @param {AgentTeamProjectsApiSearchProjectsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentTeamProjectsApi
+     */
+    public searchProjects(requestParameters: AgentTeamProjectsApiSearchProjectsRequest, options?: RawAxiosRequestConfig) {
+        return AgentTeamProjectsApiFp(this.configuration).searchProjects(requestParameters.workspaceId, requestParameters.agentTeamProjectSearchRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Start Chat
+     * @param {AgentTeamProjectsApiStartChatRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentTeamProjectsApi
+     */
+    public startChat(requestParameters: AgentTeamProjectsApiStartChatRequest, options?: RawAxiosRequestConfig) {
+        return AgentTeamProjectsApiFp(this.configuration).startChat(requestParameters.projectId, requestParameters.workspaceId, requestParameters.agentTeamProjectChatRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Start Generate Agent Config
+     * @param {AgentTeamProjectsApiStartGenerateAgentConfigRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentTeamProjectsApi
+     */
+    public startGenerateAgentConfig(requestParameters: AgentTeamProjectsApiStartGenerateAgentConfigRequest, options?: RawAxiosRequestConfig) {
+        return AgentTeamProjectsApiFp(this.configuration).startGenerateAgentConfig(requestParameters.workspaceId, requestParameters.generateAgentConfigRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Send a test message to the configured channel.
+     * @summary Test Channel Connection
+     * @param {AgentTeamProjectsApiTestChannelConnectionRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentTeamProjectsApi
+     */
+    public testChannelConnection(requestParameters: AgentTeamProjectsApiTestChannelConnectionRequest, options?: RawAxiosRequestConfig) {
+        return AgentTeamProjectsApiFp(this.configuration).testChannelConnection(requestParameters.workspaceId, requestParameters.channelTestRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Update Project
+     * @param {AgentTeamProjectsApiUpdateProjectRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentTeamProjectsApi
+     */
+    public updateProject(requestParameters: AgentTeamProjectsApiUpdateProjectRequest, options?: RawAxiosRequestConfig) {
+        return AgentTeamProjectsApiFp(this.configuration).updateProject(requestParameters.projectId, requestParameters.workspaceId, requestParameters.agentTeamProjectUpdate, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
@@ -16523,6 +23178,100 @@ export const ApiKeysApiAxiosParamCreator = function (configuration?: Configurati
     return {
         /**
          * 
+         * @summary Bulk Delete Api Keys
+         * @param {string} workspaceId 
+         * @param {ApiKeyBulkDeleteRequest} apiKeyBulkDeleteRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkDeleteApiKeys: async (workspaceId: string, apiKeyBulkDeleteRequest: ApiKeyBulkDeleteRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('bulkDeleteApiKeys', 'workspaceId', workspaceId)
+            // verify required parameter 'apiKeyBulkDeleteRequest' is not null or undefined
+            assertParamExists('bulkDeleteApiKeys', 'apiKeyBulkDeleteRequest', apiKeyBulkDeleteRequest)
+            const localVarPath = `/v2/api_keys/delete`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(apiKeyBulkDeleteRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Bulk Update Api Keys
+         * @param {string} workspaceId 
+         * @param {ApiKeyBulkUpdateRequest} apiKeyBulkUpdateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkUpdateApiKeys: async (workspaceId: string, apiKeyBulkUpdateRequest: ApiKeyBulkUpdateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('bulkUpdateApiKeys', 'workspaceId', workspaceId)
+            // verify required parameter 'apiKeyBulkUpdateRequest' is not null or undefined
+            assertParamExists('bulkUpdateApiKeys', 'apiKeyBulkUpdateRequest', apiKeyBulkUpdateRequest)
+            const localVarPath = `/v2/api_keys/update`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(apiKeyBulkUpdateRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary Create Api Key
          * @param {string} workspaceId 
          * @param {ApiKeyCreateRequest} apiKeyCreateRequest 
@@ -16723,6 +23472,34 @@ export const ApiKeysApiFp = function(configuration?: Configuration) {
     return {
         /**
          * 
+         * @summary Bulk Delete Api Keys
+         * @param {string} workspaceId 
+         * @param {ApiKeyBulkDeleteRequest} apiKeyBulkDeleteRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async bulkDeleteApiKeys(workspaceId: string, apiKeyBulkDeleteRequest: ApiKeyBulkDeleteRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Completed>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.bulkDeleteApiKeys(workspaceId, apiKeyBulkDeleteRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ApiKeysApi.bulkDeleteApiKeys']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Bulk Update Api Keys
+         * @param {string} workspaceId 
+         * @param {ApiKeyBulkUpdateRequest} apiKeyBulkUpdateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async bulkUpdateApiKeys(workspaceId: string, apiKeyBulkUpdateRequest: ApiKeyBulkUpdateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Completed>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.bulkUpdateApiKeys(workspaceId, apiKeyBulkUpdateRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ApiKeysApi.bulkUpdateApiKeys']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @summary Create Api Key
          * @param {string} workspaceId 
          * @param {ApiKeyCreateRequest} apiKeyCreateRequest 
@@ -16790,6 +23567,26 @@ export const ApiKeysApiFactory = function (configuration?: Configuration, basePa
     return {
         /**
          * 
+         * @summary Bulk Delete Api Keys
+         * @param {ApiKeysApiBulkDeleteApiKeysRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkDeleteApiKeys(requestParameters: ApiKeysApiBulkDeleteApiKeysRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed> {
+            return localVarFp.bulkDeleteApiKeys(requestParameters.workspaceId, requestParameters.apiKeyBulkDeleteRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Bulk Update Api Keys
+         * @param {ApiKeysApiBulkUpdateApiKeysRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkUpdateApiKeys(requestParameters: ApiKeysApiBulkUpdateApiKeysRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed> {
+            return localVarFp.bulkUpdateApiKeys(requestParameters.workspaceId, requestParameters.apiKeyBulkUpdateRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary Create Api Key
          * @param {ApiKeysApiCreateApiKeyRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -16839,6 +23636,26 @@ export const ApiKeysApiFactory = function (configuration?: Configuration, basePa
 export interface ApiKeysApiInterface {
     /**
      * 
+     * @summary Bulk Delete Api Keys
+     * @param {ApiKeysApiBulkDeleteApiKeysRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ApiKeysApiInterface
+     */
+    bulkDeleteApiKeys(requestParameters: ApiKeysApiBulkDeleteApiKeysRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed>;
+
+    /**
+     * 
+     * @summary Bulk Update Api Keys
+     * @param {ApiKeysApiBulkUpdateApiKeysRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ApiKeysApiInterface
+     */
+    bulkUpdateApiKeys(requestParameters: ApiKeysApiBulkUpdateApiKeysRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed>;
+
+    /**
+     * 
      * @summary Create Api Key
      * @param {ApiKeysApiCreateApiKeyRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -16877,6 +23694,48 @@ export interface ApiKeysApiInterface {
      */
     updateApiKey(requestParameters: ApiKeysApiUpdateApiKeyRequest, options?: RawAxiosRequestConfig): AxiosPromise<ApiKeyResponse>;
 
+}
+
+/**
+ * Request parameters for bulkDeleteApiKeys operation in ApiKeysApi.
+ * @export
+ * @interface ApiKeysApiBulkDeleteApiKeysRequest
+ */
+export interface ApiKeysApiBulkDeleteApiKeysRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ApiKeysApiBulkDeleteApiKeys
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {ApiKeyBulkDeleteRequest}
+     * @memberof ApiKeysApiBulkDeleteApiKeys
+     */
+    readonly apiKeyBulkDeleteRequest: ApiKeyBulkDeleteRequest
+}
+
+/**
+ * Request parameters for bulkUpdateApiKeys operation in ApiKeysApi.
+ * @export
+ * @interface ApiKeysApiBulkUpdateApiKeysRequest
+ */
+export interface ApiKeysApiBulkUpdateApiKeysRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ApiKeysApiBulkUpdateApiKeys
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {ApiKeyBulkUpdateRequest}
+     * @memberof ApiKeysApiBulkUpdateApiKeys
+     */
+    readonly apiKeyBulkUpdateRequest: ApiKeyBulkUpdateRequest
 }
 
 /**
@@ -16979,6 +23838,30 @@ export interface ApiKeysApiUpdateApiKeyRequest {
 export class ApiKeysApi extends BaseAPI implements ApiKeysApiInterface {
     /**
      * 
+     * @summary Bulk Delete Api Keys
+     * @param {ApiKeysApiBulkDeleteApiKeysRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ApiKeysApi
+     */
+    public bulkDeleteApiKeys(requestParameters: ApiKeysApiBulkDeleteApiKeysRequest, options?: RawAxiosRequestConfig) {
+        return ApiKeysApiFp(this.configuration).bulkDeleteApiKeys(requestParameters.workspaceId, requestParameters.apiKeyBulkDeleteRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Bulk Update Api Keys
+     * @param {ApiKeysApiBulkUpdateApiKeysRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ApiKeysApi
+     */
+    public bulkUpdateApiKeys(requestParameters: ApiKeysApiBulkUpdateApiKeysRequest, options?: RawAxiosRequestConfig) {
+        return ApiKeysApiFp(this.configuration).bulkUpdateApiKeys(requestParameters.workspaceId, requestParameters.apiKeyBulkUpdateRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @summary Create Api Key
      * @param {ApiKeysApiCreateApiKeyRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -17023,6 +23906,501 @@ export class ApiKeysApi extends BaseAPI implements ApiKeysApiInterface {
      */
     public updateApiKey(requestParameters: ApiKeysApiUpdateApiKeyRequest, options?: RawAxiosRequestConfig) {
         return ApiKeysApiFp(this.configuration).updateApiKey(requestParameters.apiKeyId, requestParameters.workspaceId, requestParameters.apiKeyUpdateRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+
+
+/**
+ * AsanaApi - axios parameter creator
+ * @export
+ */
+export const AsanaApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * 
+         * @summary Get Asana Project Tasks
+         * @param {string} integrationId 
+         * @param {string} projectGid 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAsanaProjectTasks: async (integrationId: string, projectGid: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'integrationId' is not null or undefined
+            assertParamExists('getAsanaProjectTasks', 'integrationId', integrationId)
+            // verify required parameter 'projectGid' is not null or undefined
+            assertParamExists('getAsanaProjectTasks', 'projectGid', projectGid)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('getAsanaProjectTasks', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/integrations/asana/{integration_id}/projects/{project_gid}/tasks`
+                .replace(`{${"integration_id"}}`, encodeURIComponent(String(integrationId)))
+                .replace(`{${"project_gid"}}`, encodeURIComponent(String(projectGid)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Get Asana Projects
+         * @param {string} integrationId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAsanaProjects: async (integrationId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'integrationId' is not null or undefined
+            assertParamExists('getAsanaProjects', 'integrationId', integrationId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('getAsanaProjects', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/integrations/asana/{integration_id}/projects`
+                .replace(`{${"integration_id"}}`, encodeURIComponent(String(integrationId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Get Asana Users
+         * @param {string} integrationId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAsanaUsers: async (integrationId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'integrationId' is not null or undefined
+            assertParamExists('getAsanaUsers', 'integrationId', integrationId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('getAsanaUsers', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/integrations/asana/{integration_id}/users`
+                .replace(`{${"integration_id"}}`, encodeURIComponent(String(integrationId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Get Asana Workspaces
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAsanaWorkspaces: async (workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('getAsanaWorkspaces', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/integrations/asana/`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * AsanaApi - functional programming interface
+ * @export
+ */
+export const AsanaApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = AsanaApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * 
+         * @summary Get Asana Project Tasks
+         * @param {string} integrationId 
+         * @param {string} projectGid 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAsanaProjectTasks(integrationId: string, projectGid: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<AsanaTaskResponse>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAsanaProjectTasks(integrationId, projectGid, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AsanaApi.getAsanaProjectTasks']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Get Asana Projects
+         * @param {string} integrationId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAsanaProjects(integrationId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<AsanaProjectResponse>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAsanaProjects(integrationId, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AsanaApi.getAsanaProjects']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Get Asana Users
+         * @param {string} integrationId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAsanaUsers(integrationId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<AsanaUserResponse>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAsanaUsers(integrationId, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AsanaApi.getAsanaUsers']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Get Asana Workspaces
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAsanaWorkspaces(workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<AsanaWorkspaceResponse>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAsanaWorkspaces(workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AsanaApi.getAsanaWorkspaces']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * AsanaApi - factory interface
+ * @export
+ */
+export const AsanaApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = AsanaApiFp(configuration)
+    return {
+        /**
+         * 
+         * @summary Get Asana Project Tasks
+         * @param {AsanaApiGetAsanaProjectTasksRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAsanaProjectTasks(requestParameters: AsanaApiGetAsanaProjectTasksRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<AsanaTaskResponse>> {
+            return localVarFp.getAsanaProjectTasks(requestParameters.integrationId, requestParameters.projectGid, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Get Asana Projects
+         * @param {AsanaApiGetAsanaProjectsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAsanaProjects(requestParameters: AsanaApiGetAsanaProjectsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<AsanaProjectResponse>> {
+            return localVarFp.getAsanaProjects(requestParameters.integrationId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Get Asana Users
+         * @param {AsanaApiGetAsanaUsersRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAsanaUsers(requestParameters: AsanaApiGetAsanaUsersRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<AsanaUserResponse>> {
+            return localVarFp.getAsanaUsers(requestParameters.integrationId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Get Asana Workspaces
+         * @param {AsanaApiGetAsanaWorkspacesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAsanaWorkspaces(requestParameters: AsanaApiGetAsanaWorkspacesRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<AsanaWorkspaceResponse>> {
+            return localVarFp.getAsanaWorkspaces(requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * AsanaApi - interface
+ * @export
+ * @interface AsanaApi
+ */
+export interface AsanaApiInterface {
+    /**
+     * 
+     * @summary Get Asana Project Tasks
+     * @param {AsanaApiGetAsanaProjectTasksRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AsanaApiInterface
+     */
+    getAsanaProjectTasks(requestParameters: AsanaApiGetAsanaProjectTasksRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<AsanaTaskResponse>>;
+
+    /**
+     * 
+     * @summary Get Asana Projects
+     * @param {AsanaApiGetAsanaProjectsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AsanaApiInterface
+     */
+    getAsanaProjects(requestParameters: AsanaApiGetAsanaProjectsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<AsanaProjectResponse>>;
+
+    /**
+     * 
+     * @summary Get Asana Users
+     * @param {AsanaApiGetAsanaUsersRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AsanaApiInterface
+     */
+    getAsanaUsers(requestParameters: AsanaApiGetAsanaUsersRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<AsanaUserResponse>>;
+
+    /**
+     * 
+     * @summary Get Asana Workspaces
+     * @param {AsanaApiGetAsanaWorkspacesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AsanaApiInterface
+     */
+    getAsanaWorkspaces(requestParameters: AsanaApiGetAsanaWorkspacesRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<AsanaWorkspaceResponse>>;
+
+}
+
+/**
+ * Request parameters for getAsanaProjectTasks operation in AsanaApi.
+ * @export
+ * @interface AsanaApiGetAsanaProjectTasksRequest
+ */
+export interface AsanaApiGetAsanaProjectTasksRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AsanaApiGetAsanaProjectTasks
+     */
+    readonly integrationId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AsanaApiGetAsanaProjectTasks
+     */
+    readonly projectGid: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AsanaApiGetAsanaProjectTasks
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for getAsanaProjects operation in AsanaApi.
+ * @export
+ * @interface AsanaApiGetAsanaProjectsRequest
+ */
+export interface AsanaApiGetAsanaProjectsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AsanaApiGetAsanaProjects
+     */
+    readonly integrationId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AsanaApiGetAsanaProjects
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for getAsanaUsers operation in AsanaApi.
+ * @export
+ * @interface AsanaApiGetAsanaUsersRequest
+ */
+export interface AsanaApiGetAsanaUsersRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AsanaApiGetAsanaUsers
+     */
+    readonly integrationId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AsanaApiGetAsanaUsers
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for getAsanaWorkspaces operation in AsanaApi.
+ * @export
+ * @interface AsanaApiGetAsanaWorkspacesRequest
+ */
+export interface AsanaApiGetAsanaWorkspacesRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AsanaApiGetAsanaWorkspaces
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * AsanaApi - object-oriented interface
+ * @export
+ * @class AsanaApi
+ * @extends {BaseAPI}
+ */
+export class AsanaApi extends BaseAPI implements AsanaApiInterface {
+    /**
+     * 
+     * @summary Get Asana Project Tasks
+     * @param {AsanaApiGetAsanaProjectTasksRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AsanaApi
+     */
+    public getAsanaProjectTasks(requestParameters: AsanaApiGetAsanaProjectTasksRequest, options?: RawAxiosRequestConfig) {
+        return AsanaApiFp(this.configuration).getAsanaProjectTasks(requestParameters.integrationId, requestParameters.projectGid, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Get Asana Projects
+     * @param {AsanaApiGetAsanaProjectsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AsanaApi
+     */
+    public getAsanaProjects(requestParameters: AsanaApiGetAsanaProjectsRequest, options?: RawAxiosRequestConfig) {
+        return AsanaApiFp(this.configuration).getAsanaProjects(requestParameters.integrationId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Get Asana Users
+     * @param {AsanaApiGetAsanaUsersRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AsanaApi
+     */
+    public getAsanaUsers(requestParameters: AsanaApiGetAsanaUsersRequest, options?: RawAxiosRequestConfig) {
+        return AsanaApiFp(this.configuration).getAsanaUsers(requestParameters.integrationId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Get Asana Workspaces
+     * @param {AsanaApiGetAsanaWorkspacesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AsanaApi
+     */
+    public getAsanaWorkspaces(requestParameters: AsanaApiGetAsanaWorkspacesRequest, options?: RawAxiosRequestConfig) {
+        return AsanaApiFp(this.configuration).getAsanaWorkspaces(requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
@@ -17943,6 +25321,106 @@ export const ChatbotsApiAxiosParamCreator = function (configuration?: Configurat
     return {
         /**
          * 
+         * @summary Bulk Delete Chatbots
+         * @param {string} workspaceId 
+         * @param {ChatbotBulkDeleteRequest} chatbotBulkDeleteRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkDeleteChatbots: async (workspaceId: string, chatbotBulkDeleteRequest: ChatbotBulkDeleteRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('bulkDeleteChatbots', 'workspaceId', workspaceId)
+            // verify required parameter 'chatbotBulkDeleteRequest' is not null or undefined
+            assertParamExists('bulkDeleteChatbots', 'chatbotBulkDeleteRequest', chatbotBulkDeleteRequest)
+            const localVarPath = `/v2/chatbots/delete`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(chatbotBulkDeleteRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Bulk Update Chatbots
+         * @param {string} workspaceId 
+         * @param {ChatbotBulkUpdateRequest} chatbotBulkUpdateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkUpdateChatbots: async (workspaceId: string, chatbotBulkUpdateRequest: ChatbotBulkUpdateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('bulkUpdateChatbots', 'workspaceId', workspaceId)
+            // verify required parameter 'chatbotBulkUpdateRequest' is not null or undefined
+            assertParamExists('bulkUpdateChatbots', 'chatbotBulkUpdateRequest', chatbotBulkUpdateRequest)
+            const localVarPath = `/v2/chatbots/update`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(chatbotBulkUpdateRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary Create Chatbot
          * @param {string} workspaceId 
          * @param {ChatbotCreateRequest} chatbotCreateRequest 
@@ -18196,6 +25674,34 @@ export const ChatbotsApiFp = function(configuration?: Configuration) {
     return {
         /**
          * 
+         * @summary Bulk Delete Chatbots
+         * @param {string} workspaceId 
+         * @param {ChatbotBulkDeleteRequest} chatbotBulkDeleteRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async bulkDeleteChatbots(workspaceId: string, chatbotBulkDeleteRequest: ChatbotBulkDeleteRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Completed>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.bulkDeleteChatbots(workspaceId, chatbotBulkDeleteRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ChatbotsApi.bulkDeleteChatbots']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Bulk Update Chatbots
+         * @param {string} workspaceId 
+         * @param {ChatbotBulkUpdateRequest} chatbotBulkUpdateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async bulkUpdateChatbots(workspaceId: string, chatbotBulkUpdateRequest: ChatbotBulkUpdateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Completed>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.bulkUpdateChatbots(workspaceId, chatbotBulkUpdateRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ChatbotsApi.bulkUpdateChatbots']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @summary Create Chatbot
          * @param {string} workspaceId 
          * @param {ChatbotCreateRequest} chatbotCreateRequest 
@@ -18277,6 +25783,26 @@ export const ChatbotsApiFactory = function (configuration?: Configuration, baseP
     return {
         /**
          * 
+         * @summary Bulk Delete Chatbots
+         * @param {ChatbotsApiBulkDeleteChatbotsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkDeleteChatbots(requestParameters: ChatbotsApiBulkDeleteChatbotsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed> {
+            return localVarFp.bulkDeleteChatbots(requestParameters.workspaceId, requestParameters.chatbotBulkDeleteRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Bulk Update Chatbots
+         * @param {ChatbotsApiBulkUpdateChatbotsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkUpdateChatbots(requestParameters: ChatbotsApiBulkUpdateChatbotsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed> {
+            return localVarFp.bulkUpdateChatbots(requestParameters.workspaceId, requestParameters.chatbotBulkUpdateRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary Create Chatbot
          * @param {ChatbotsApiCreateChatbotRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -18336,6 +25862,26 @@ export const ChatbotsApiFactory = function (configuration?: Configuration, baseP
 export interface ChatbotsApiInterface {
     /**
      * 
+     * @summary Bulk Delete Chatbots
+     * @param {ChatbotsApiBulkDeleteChatbotsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ChatbotsApiInterface
+     */
+    bulkDeleteChatbots(requestParameters: ChatbotsApiBulkDeleteChatbotsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed>;
+
+    /**
+     * 
+     * @summary Bulk Update Chatbots
+     * @param {ChatbotsApiBulkUpdateChatbotsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ChatbotsApiInterface
+     */
+    bulkUpdateChatbots(requestParameters: ChatbotsApiBulkUpdateChatbotsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed>;
+
+    /**
+     * 
      * @summary Create Chatbot
      * @param {ChatbotsApiCreateChatbotRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -18384,6 +25930,48 @@ export interface ChatbotsApiInterface {
      */
     updateChatbot(requestParameters: ChatbotsApiUpdateChatbotRequest, options?: RawAxiosRequestConfig): AxiosPromise<ChatbotResponse>;
 
+}
+
+/**
+ * Request parameters for bulkDeleteChatbots operation in ChatbotsApi.
+ * @export
+ * @interface ChatbotsApiBulkDeleteChatbotsRequest
+ */
+export interface ChatbotsApiBulkDeleteChatbotsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ChatbotsApiBulkDeleteChatbots
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {ChatbotBulkDeleteRequest}
+     * @memberof ChatbotsApiBulkDeleteChatbots
+     */
+    readonly chatbotBulkDeleteRequest: ChatbotBulkDeleteRequest
+}
+
+/**
+ * Request parameters for bulkUpdateChatbots operation in ChatbotsApi.
+ * @export
+ * @interface ChatbotsApiBulkUpdateChatbotsRequest
+ */
+export interface ChatbotsApiBulkUpdateChatbotsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ChatbotsApiBulkUpdateChatbots
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {ChatbotBulkUpdateRequest}
+     * @memberof ChatbotsApiBulkUpdateChatbots
+     */
+    readonly chatbotBulkUpdateRequest: ChatbotBulkUpdateRequest
 }
 
 /**
@@ -18505,6 +26093,30 @@ export interface ChatbotsApiUpdateChatbotRequest {
  * @extends {BaseAPI}
  */
 export class ChatbotsApi extends BaseAPI implements ChatbotsApiInterface {
+    /**
+     * 
+     * @summary Bulk Delete Chatbots
+     * @param {ChatbotsApiBulkDeleteChatbotsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ChatbotsApi
+     */
+    public bulkDeleteChatbots(requestParameters: ChatbotsApiBulkDeleteChatbotsRequest, options?: RawAxiosRequestConfig) {
+        return ChatbotsApiFp(this.configuration).bulkDeleteChatbots(requestParameters.workspaceId, requestParameters.chatbotBulkDeleteRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Bulk Update Chatbots
+     * @param {ChatbotsApiBulkUpdateChatbotsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ChatbotsApi
+     */
+    public bulkUpdateChatbots(requestParameters: ChatbotsApiBulkUpdateChatbotsRequest, options?: RawAxiosRequestConfig) {
+        return ChatbotsApiFp(this.configuration).bulkUpdateChatbots(requestParameters.workspaceId, requestParameters.chatbotBulkUpdateRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * 
      * @summary Create Chatbot
@@ -19407,11 +27019,917 @@ export class CreditsApi extends BaseAPI implements CreditsApiInterface {
 
 
 /**
+ * CustomModelsApi - axios parameter creator
+ * @export
+ */
+export const CustomModelsApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * 
+         * @summary Bulk Delete Custom Models
+         * @param {string} workspaceId 
+         * @param {CustomModelBulkDeleteRequest} customModelBulkDeleteRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkDeleteCustomModels: async (workspaceId: string, customModelBulkDeleteRequest: CustomModelBulkDeleteRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('bulkDeleteCustomModels', 'workspaceId', workspaceId)
+            // verify required parameter 'customModelBulkDeleteRequest' is not null or undefined
+            assertParamExists('bulkDeleteCustomModels', 'customModelBulkDeleteRequest', customModelBulkDeleteRequest)
+            const localVarPath = `/v2/custom-models/delete`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(customModelBulkDeleteRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Create Custom Model
+         * @param {string} workspaceId 
+         * @param {CustomModelCreateRequest} customModelCreateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createCustomModel: async (workspaceId: string, customModelCreateRequest: CustomModelCreateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('createCustomModel', 'workspaceId', workspaceId)
+            // verify required parameter 'customModelCreateRequest' is not null or undefined
+            assertParamExists('createCustomModel', 'customModelCreateRequest', customModelCreateRequest)
+            const localVarPath = `/v2/custom-models/create`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(customModelCreateRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Delete Custom Model
+         * @param {string} customModelId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteCustomModel: async (customModelId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'customModelId' is not null or undefined
+            assertParamExists('deleteCustomModel', 'customModelId', customModelId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('deleteCustomModel', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/custom-models/{custom_model_id}`
+                .replace(`{${"custom_model_id"}}`, encodeURIComponent(String(customModelId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Get Available Models
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAvailableModels: async (workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('getAvailableModels', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/custom-models/available`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary List Ollama Models
+         * @param {string} workspaceId 
+         * @param {OllamaListModelsRequest} ollamaListModelsRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listOllamaModels: async (workspaceId: string, ollamaListModelsRequest: OllamaListModelsRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('listOllamaModels', 'workspaceId', workspaceId)
+            // verify required parameter 'ollamaListModelsRequest' is not null or undefined
+            assertParamExists('listOllamaModels', 'ollamaListModelsRequest', ollamaListModelsRequest)
+            const localVarPath = `/v2/custom-models/list-ollama-models`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(ollamaListModelsRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Search Custom Models
+         * @param {string} workspaceId 
+         * @param {CustomModelSearchRequest} customModelSearchRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        searchCustomModels: async (workspaceId: string, customModelSearchRequest: CustomModelSearchRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('searchCustomModels', 'workspaceId', workspaceId)
+            // verify required parameter 'customModelSearchRequest' is not null or undefined
+            assertParamExists('searchCustomModels', 'customModelSearchRequest', customModelSearchRequest)
+            const localVarPath = `/v2/custom-models/search`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(customModelSearchRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Update Custom Model
+         * @param {string} customModelId 
+         * @param {string} workspaceId 
+         * @param {CustomModelUpdateRequest} customModelUpdateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateCustomModel: async (customModelId: string, workspaceId: string, customModelUpdateRequest: CustomModelUpdateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'customModelId' is not null or undefined
+            assertParamExists('updateCustomModel', 'customModelId', customModelId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('updateCustomModel', 'workspaceId', workspaceId)
+            // verify required parameter 'customModelUpdateRequest' is not null or undefined
+            assertParamExists('updateCustomModel', 'customModelUpdateRequest', customModelUpdateRequest)
+            const localVarPath = `/v2/custom-models/{custom_model_id}`
+                .replace(`{${"custom_model_id"}}`, encodeURIComponent(String(customModelId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(customModelUpdateRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * CustomModelsApi - functional programming interface
+ * @export
+ */
+export const CustomModelsApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = CustomModelsApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * 
+         * @summary Bulk Delete Custom Models
+         * @param {string} workspaceId 
+         * @param {CustomModelBulkDeleteRequest} customModelBulkDeleteRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async bulkDeleteCustomModels(workspaceId: string, customModelBulkDeleteRequest: CustomModelBulkDeleteRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Completed>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.bulkDeleteCustomModels(workspaceId, customModelBulkDeleteRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CustomModelsApi.bulkDeleteCustomModels']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Create Custom Model
+         * @param {string} workspaceId 
+         * @param {CustomModelCreateRequest} customModelCreateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async createCustomModel(workspaceId: string, customModelCreateRequest: CustomModelCreateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CustomModelResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.createCustomModel(workspaceId, customModelCreateRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CustomModelsApi.createCustomModel']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Delete Custom Model
+         * @param {string} customModelId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteCustomModel(customModelId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Completed>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteCustomModel(customModelId, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CustomModelsApi.deleteCustomModel']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Get Available Models
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAvailableModels(workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AvailableModelsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAvailableModels(workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CustomModelsApi.getAvailableModels']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary List Ollama Models
+         * @param {string} workspaceId 
+         * @param {OllamaListModelsRequest} ollamaListModelsRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async listOllamaModels(workspaceId: string, ollamaListModelsRequest: OllamaListModelsRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<OllamaListModelsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.listOllamaModels(workspaceId, ollamaListModelsRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CustomModelsApi.listOllamaModels']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Search Custom Models
+         * @param {string} workspaceId 
+         * @param {CustomModelSearchRequest} customModelSearchRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async searchCustomModels(workspaceId: string, customModelSearchRequest: CustomModelSearchRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<CustomModelResponse>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.searchCustomModels(workspaceId, customModelSearchRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CustomModelsApi.searchCustomModels']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Update Custom Model
+         * @param {string} customModelId 
+         * @param {string} workspaceId 
+         * @param {CustomModelUpdateRequest} customModelUpdateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async updateCustomModel(customModelId: string, workspaceId: string, customModelUpdateRequest: CustomModelUpdateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CustomModelResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateCustomModel(customModelId, workspaceId, customModelUpdateRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CustomModelsApi.updateCustomModel']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * CustomModelsApi - factory interface
+ * @export
+ */
+export const CustomModelsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = CustomModelsApiFp(configuration)
+    return {
+        /**
+         * 
+         * @summary Bulk Delete Custom Models
+         * @param {CustomModelsApiBulkDeleteCustomModelsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkDeleteCustomModels(requestParameters: CustomModelsApiBulkDeleteCustomModelsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed> {
+            return localVarFp.bulkDeleteCustomModels(requestParameters.workspaceId, requestParameters.customModelBulkDeleteRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Create Custom Model
+         * @param {CustomModelsApiCreateCustomModelRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createCustomModel(requestParameters: CustomModelsApiCreateCustomModelRequest, options?: RawAxiosRequestConfig): AxiosPromise<CustomModelResponse> {
+            return localVarFp.createCustomModel(requestParameters.workspaceId, requestParameters.customModelCreateRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Delete Custom Model
+         * @param {CustomModelsApiDeleteCustomModelRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteCustomModel(requestParameters: CustomModelsApiDeleteCustomModelRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed> {
+            return localVarFp.deleteCustomModel(requestParameters.customModelId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Get Available Models
+         * @param {CustomModelsApiGetAvailableModelsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAvailableModels(requestParameters: CustomModelsApiGetAvailableModelsRequest, options?: RawAxiosRequestConfig): AxiosPromise<AvailableModelsResponse> {
+            return localVarFp.getAvailableModels(requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary List Ollama Models
+         * @param {CustomModelsApiListOllamaModelsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listOllamaModels(requestParameters: CustomModelsApiListOllamaModelsRequest, options?: RawAxiosRequestConfig): AxiosPromise<OllamaListModelsResponse> {
+            return localVarFp.listOllamaModels(requestParameters.workspaceId, requestParameters.ollamaListModelsRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Search Custom Models
+         * @param {CustomModelsApiSearchCustomModelsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        searchCustomModels(requestParameters: CustomModelsApiSearchCustomModelsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<CustomModelResponse>> {
+            return localVarFp.searchCustomModels(requestParameters.workspaceId, requestParameters.customModelSearchRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Update Custom Model
+         * @param {CustomModelsApiUpdateCustomModelRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateCustomModel(requestParameters: CustomModelsApiUpdateCustomModelRequest, options?: RawAxiosRequestConfig): AxiosPromise<CustomModelResponse> {
+            return localVarFp.updateCustomModel(requestParameters.customModelId, requestParameters.workspaceId, requestParameters.customModelUpdateRequest, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * CustomModelsApi - interface
+ * @export
+ * @interface CustomModelsApi
+ */
+export interface CustomModelsApiInterface {
+    /**
+     * 
+     * @summary Bulk Delete Custom Models
+     * @param {CustomModelsApiBulkDeleteCustomModelsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CustomModelsApiInterface
+     */
+    bulkDeleteCustomModels(requestParameters: CustomModelsApiBulkDeleteCustomModelsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed>;
+
+    /**
+     * 
+     * @summary Create Custom Model
+     * @param {CustomModelsApiCreateCustomModelRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CustomModelsApiInterface
+     */
+    createCustomModel(requestParameters: CustomModelsApiCreateCustomModelRequest, options?: RawAxiosRequestConfig): AxiosPromise<CustomModelResponse>;
+
+    /**
+     * 
+     * @summary Delete Custom Model
+     * @param {CustomModelsApiDeleteCustomModelRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CustomModelsApiInterface
+     */
+    deleteCustomModel(requestParameters: CustomModelsApiDeleteCustomModelRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed>;
+
+    /**
+     * 
+     * @summary Get Available Models
+     * @param {CustomModelsApiGetAvailableModelsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CustomModelsApiInterface
+     */
+    getAvailableModels(requestParameters: CustomModelsApiGetAvailableModelsRequest, options?: RawAxiosRequestConfig): AxiosPromise<AvailableModelsResponse>;
+
+    /**
+     * 
+     * @summary List Ollama Models
+     * @param {CustomModelsApiListOllamaModelsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CustomModelsApiInterface
+     */
+    listOllamaModels(requestParameters: CustomModelsApiListOllamaModelsRequest, options?: RawAxiosRequestConfig): AxiosPromise<OllamaListModelsResponse>;
+
+    /**
+     * 
+     * @summary Search Custom Models
+     * @param {CustomModelsApiSearchCustomModelsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CustomModelsApiInterface
+     */
+    searchCustomModels(requestParameters: CustomModelsApiSearchCustomModelsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<CustomModelResponse>>;
+
+    /**
+     * 
+     * @summary Update Custom Model
+     * @param {CustomModelsApiUpdateCustomModelRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CustomModelsApiInterface
+     */
+    updateCustomModel(requestParameters: CustomModelsApiUpdateCustomModelRequest, options?: RawAxiosRequestConfig): AxiosPromise<CustomModelResponse>;
+
+}
+
+/**
+ * Request parameters for bulkDeleteCustomModels operation in CustomModelsApi.
+ * @export
+ * @interface CustomModelsApiBulkDeleteCustomModelsRequest
+ */
+export interface CustomModelsApiBulkDeleteCustomModelsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomModelsApiBulkDeleteCustomModels
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {CustomModelBulkDeleteRequest}
+     * @memberof CustomModelsApiBulkDeleteCustomModels
+     */
+    readonly customModelBulkDeleteRequest: CustomModelBulkDeleteRequest
+}
+
+/**
+ * Request parameters for createCustomModel operation in CustomModelsApi.
+ * @export
+ * @interface CustomModelsApiCreateCustomModelRequest
+ */
+export interface CustomModelsApiCreateCustomModelRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomModelsApiCreateCustomModel
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {CustomModelCreateRequest}
+     * @memberof CustomModelsApiCreateCustomModel
+     */
+    readonly customModelCreateRequest: CustomModelCreateRequest
+}
+
+/**
+ * Request parameters for deleteCustomModel operation in CustomModelsApi.
+ * @export
+ * @interface CustomModelsApiDeleteCustomModelRequest
+ */
+export interface CustomModelsApiDeleteCustomModelRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomModelsApiDeleteCustomModel
+     */
+    readonly customModelId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomModelsApiDeleteCustomModel
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for getAvailableModels operation in CustomModelsApi.
+ * @export
+ * @interface CustomModelsApiGetAvailableModelsRequest
+ */
+export interface CustomModelsApiGetAvailableModelsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomModelsApiGetAvailableModels
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for listOllamaModels operation in CustomModelsApi.
+ * @export
+ * @interface CustomModelsApiListOllamaModelsRequest
+ */
+export interface CustomModelsApiListOllamaModelsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomModelsApiListOllamaModels
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {OllamaListModelsRequest}
+     * @memberof CustomModelsApiListOllamaModels
+     */
+    readonly ollamaListModelsRequest: OllamaListModelsRequest
+}
+
+/**
+ * Request parameters for searchCustomModels operation in CustomModelsApi.
+ * @export
+ * @interface CustomModelsApiSearchCustomModelsRequest
+ */
+export interface CustomModelsApiSearchCustomModelsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomModelsApiSearchCustomModels
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {CustomModelSearchRequest}
+     * @memberof CustomModelsApiSearchCustomModels
+     */
+    readonly customModelSearchRequest: CustomModelSearchRequest
+}
+
+/**
+ * Request parameters for updateCustomModel operation in CustomModelsApi.
+ * @export
+ * @interface CustomModelsApiUpdateCustomModelRequest
+ */
+export interface CustomModelsApiUpdateCustomModelRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomModelsApiUpdateCustomModel
+     */
+    readonly customModelId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomModelsApiUpdateCustomModel
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {CustomModelUpdateRequest}
+     * @memberof CustomModelsApiUpdateCustomModel
+     */
+    readonly customModelUpdateRequest: CustomModelUpdateRequest
+}
+
+/**
+ * CustomModelsApi - object-oriented interface
+ * @export
+ * @class CustomModelsApi
+ * @extends {BaseAPI}
+ */
+export class CustomModelsApi extends BaseAPI implements CustomModelsApiInterface {
+    /**
+     * 
+     * @summary Bulk Delete Custom Models
+     * @param {CustomModelsApiBulkDeleteCustomModelsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CustomModelsApi
+     */
+    public bulkDeleteCustomModels(requestParameters: CustomModelsApiBulkDeleteCustomModelsRequest, options?: RawAxiosRequestConfig) {
+        return CustomModelsApiFp(this.configuration).bulkDeleteCustomModels(requestParameters.workspaceId, requestParameters.customModelBulkDeleteRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Create Custom Model
+     * @param {CustomModelsApiCreateCustomModelRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CustomModelsApi
+     */
+    public createCustomModel(requestParameters: CustomModelsApiCreateCustomModelRequest, options?: RawAxiosRequestConfig) {
+        return CustomModelsApiFp(this.configuration).createCustomModel(requestParameters.workspaceId, requestParameters.customModelCreateRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Delete Custom Model
+     * @param {CustomModelsApiDeleteCustomModelRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CustomModelsApi
+     */
+    public deleteCustomModel(requestParameters: CustomModelsApiDeleteCustomModelRequest, options?: RawAxiosRequestConfig) {
+        return CustomModelsApiFp(this.configuration).deleteCustomModel(requestParameters.customModelId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Get Available Models
+     * @param {CustomModelsApiGetAvailableModelsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CustomModelsApi
+     */
+    public getAvailableModels(requestParameters: CustomModelsApiGetAvailableModelsRequest, options?: RawAxiosRequestConfig) {
+        return CustomModelsApiFp(this.configuration).getAvailableModels(requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary List Ollama Models
+     * @param {CustomModelsApiListOllamaModelsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CustomModelsApi
+     */
+    public listOllamaModels(requestParameters: CustomModelsApiListOllamaModelsRequest, options?: RawAxiosRequestConfig) {
+        return CustomModelsApiFp(this.configuration).listOllamaModels(requestParameters.workspaceId, requestParameters.ollamaListModelsRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Search Custom Models
+     * @param {CustomModelsApiSearchCustomModelsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CustomModelsApi
+     */
+    public searchCustomModels(requestParameters: CustomModelsApiSearchCustomModelsRequest, options?: RawAxiosRequestConfig) {
+        return CustomModelsApiFp(this.configuration).searchCustomModels(requestParameters.workspaceId, requestParameters.customModelSearchRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Update Custom Model
+     * @param {CustomModelsApiUpdateCustomModelRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CustomModelsApi
+     */
+    public updateCustomModel(requestParameters: CustomModelsApiUpdateCustomModelRequest, options?: RawAxiosRequestConfig) {
+        return CustomModelsApiFp(this.configuration).updateCustomModel(requestParameters.customModelId, requestParameters.workspaceId, requestParameters.customModelUpdateRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+
+
+/**
  * DefaultApi - axios parameter creator
  * @export
  */
 export const DefaultApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
+        /**
+         * Delete all white-label branding settings for the workspace.
+         * @summary Delete Branding
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteBranding: async (workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('deleteBranding', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/settings/branding`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
         /**
          * Get dashboard branding settings for the workspace.
          * @summary Get Branding
@@ -19457,15 +27975,15 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * Get branding by slug (public, no auth required).
+         * Get branding by custom domain (public, no auth required).
          * @summary Get Public Branding
-         * @param {string} slug 
+         * @param {string} domain 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getPublicBranding: async (slug: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'slug' is not null or undefined
-            assertParamExists('getPublicBranding', 'slug', slug)
+        getPublicBranding: async (domain: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'domain' is not null or undefined
+            assertParamExists('getPublicBranding', 'domain', domain)
             const localVarPath = `/v2/settings/branding/public`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -19478,8 +27996,8 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-            if (slug !== undefined) {
-                localVarQueryParameter['slug'] = slug;
+            if (domain !== undefined) {
+                localVarQueryParameter['domain'] = domain;
             }
 
 
@@ -19554,6 +28072,19 @@ export const DefaultApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = DefaultApiAxiosParamCreator(configuration)
     return {
         /**
+         * Delete all white-label branding settings for the workspace.
+         * @summary Delete Branding
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteBranding(workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteBranding(workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DefaultApi.deleteBranding']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Get dashboard branding settings for the workspace.
          * @summary Get Branding
          * @param {string} workspaceId 
@@ -19567,14 +28098,14 @@ export const DefaultApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Get branding by slug (public, no auth required).
+         * Get branding by custom domain (public, no auth required).
          * @summary Get Public Branding
-         * @param {string} slug 
+         * @param {string} domain 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getPublicBranding(slug: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BrandingResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getPublicBranding(slug, options);
+        async getPublicBranding(domain: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BrandingResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getPublicBranding(domain, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.getPublicBranding']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -19604,6 +28135,16 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
     const localVarFp = DefaultApiFp(configuration)
     return {
         /**
+         * Delete all white-label branding settings for the workspace.
+         * @summary Delete Branding
+         * @param {DefaultApiDeleteBrandingRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteBranding(requestParameters: DefaultApiDeleteBrandingRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.deleteBranding(requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Get dashboard branding settings for the workspace.
          * @summary Get Branding
          * @param {DefaultApiGetBrandingRequest} requestParameters Request parameters.
@@ -19614,14 +28155,14 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getBranding(requestParameters.workspaceId, options).then((request) => request(axios, basePath));
         },
         /**
-         * Get branding by slug (public, no auth required).
+         * Get branding by custom domain (public, no auth required).
          * @summary Get Public Branding
          * @param {DefaultApiGetPublicBrandingRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         getPublicBranding(requestParameters: DefaultApiGetPublicBrandingRequest, options?: RawAxiosRequestConfig): AxiosPromise<BrandingResponse> {
-            return localVarFp.getPublicBranding(requestParameters.slug, options).then((request) => request(axios, basePath));
+            return localVarFp.getPublicBranding(requestParameters.domain, options).then((request) => request(axios, basePath));
         },
         /**
          * Update dashboard branding settings. Requires white-label addon.
@@ -19643,6 +28184,16 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
  */
 export interface DefaultApiInterface {
     /**
+     * Delete all white-label branding settings for the workspace.
+     * @summary Delete Branding
+     * @param {DefaultApiDeleteBrandingRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DefaultApiInterface
+     */
+    deleteBranding(requestParameters: DefaultApiDeleteBrandingRequest, options?: RawAxiosRequestConfig): AxiosPromise<void>;
+
+    /**
      * Get dashboard branding settings for the workspace.
      * @summary Get Branding
      * @param {DefaultApiGetBrandingRequest} requestParameters Request parameters.
@@ -19653,7 +28204,7 @@ export interface DefaultApiInterface {
     getBranding(requestParameters: DefaultApiGetBrandingRequest, options?: RawAxiosRequestConfig): AxiosPromise<BrandingResponse>;
 
     /**
-     * Get branding by slug (public, no auth required).
+     * Get branding by custom domain (public, no auth required).
      * @summary Get Public Branding
      * @param {DefaultApiGetPublicBrandingRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -19672,6 +28223,20 @@ export interface DefaultApiInterface {
      */
     updateBranding(requestParameters: DefaultApiUpdateBrandingRequest, options?: RawAxiosRequestConfig): AxiosPromise<BrandingResponse>;
 
+}
+
+/**
+ * Request parameters for deleteBranding operation in DefaultApi.
+ * @export
+ * @interface DefaultApiDeleteBrandingRequest
+ */
+export interface DefaultApiDeleteBrandingRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof DefaultApiDeleteBranding
+     */
+    readonly workspaceId: string
 }
 
 /**
@@ -19699,7 +28264,7 @@ export interface DefaultApiGetPublicBrandingRequest {
      * @type {string}
      * @memberof DefaultApiGetPublicBranding
      */
-    readonly slug: string
+    readonly domain: string
 }
 
 /**
@@ -19731,6 +28296,18 @@ export interface DefaultApiUpdateBrandingRequest {
  */
 export class DefaultApi extends BaseAPI implements DefaultApiInterface {
     /**
+     * Delete all white-label branding settings for the workspace.
+     * @summary Delete Branding
+     * @param {DefaultApiDeleteBrandingRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DefaultApi
+     */
+    public deleteBranding(requestParameters: DefaultApiDeleteBrandingRequest, options?: RawAxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).deleteBranding(requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Get dashboard branding settings for the workspace.
      * @summary Get Branding
      * @param {DefaultApiGetBrandingRequest} requestParameters Request parameters.
@@ -19743,7 +28320,7 @@ export class DefaultApi extends BaseAPI implements DefaultApiInterface {
     }
 
     /**
-     * Get branding by slug (public, no auth required).
+     * Get branding by custom domain (public, no auth required).
      * @summary Get Public Branding
      * @param {DefaultApiGetPublicBrandingRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -19751,7 +28328,7 @@ export class DefaultApi extends BaseAPI implements DefaultApiInterface {
      * @memberof DefaultApi
      */
     public getPublicBranding(requestParameters: DefaultApiGetPublicBrandingRequest, options?: RawAxiosRequestConfig) {
-        return DefaultApiFp(this.configuration).getPublicBranding(requestParameters.slug, options).then((request) => request(this.axios, this.basePath));
+        return DefaultApiFp(this.configuration).getPublicBranding(requestParameters.domain, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -19775,6 +28352,256 @@ export class DefaultApi extends BaseAPI implements DefaultApiInterface {
  */
 export const DocumentsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
+        /**
+         * 
+         * @summary Bulk Delete Document Categories
+         * @param {string} workspaceId 
+         * @param {DocumentCategoryBulkDeleteRequest} documentCategoryBulkDeleteRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkDeleteDocumentCategories: async (workspaceId: string, documentCategoryBulkDeleteRequest: DocumentCategoryBulkDeleteRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('bulkDeleteDocumentCategories', 'workspaceId', workspaceId)
+            // verify required parameter 'documentCategoryBulkDeleteRequest' is not null or undefined
+            assertParamExists('bulkDeleteDocumentCategories', 'documentCategoryBulkDeleteRequest', documentCategoryBulkDeleteRequest)
+            const localVarPath = `/v2/documents/categories/delete`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(documentCategoryBulkDeleteRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Bulk Delete Documents
+         * @param {string} workspaceId 
+         * @param {DocumentBulkDeleteRequest} documentBulkDeleteRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkDeleteDocuments: async (workspaceId: string, documentBulkDeleteRequest: DocumentBulkDeleteRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('bulkDeleteDocuments', 'workspaceId', workspaceId)
+            // verify required parameter 'documentBulkDeleteRequest' is not null or undefined
+            assertParamExists('bulkDeleteDocuments', 'documentBulkDeleteRequest', documentBulkDeleteRequest)
+            const localVarPath = `/v2/documents/delete`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(documentBulkDeleteRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Bulk Delete Faqs
+         * @param {string} workspaceId 
+         * @param {FaqBulkDeleteRequest} faqBulkDeleteRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkDeleteFaqs: async (workspaceId: string, faqBulkDeleteRequest: FaqBulkDeleteRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('bulkDeleteFaqs', 'workspaceId', workspaceId)
+            // verify required parameter 'faqBulkDeleteRequest' is not null or undefined
+            assertParamExists('bulkDeleteFaqs', 'faqBulkDeleteRequest', faqBulkDeleteRequest)
+            const localVarPath = `/v2/documents/faqs/delete`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(faqBulkDeleteRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Bulk Update Documents
+         * @param {string} workspaceId 
+         * @param {DocumentBulkUpdateRequest} documentBulkUpdateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkUpdateDocuments: async (workspaceId: string, documentBulkUpdateRequest: DocumentBulkUpdateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('bulkUpdateDocuments', 'workspaceId', workspaceId)
+            // verify required parameter 'documentBulkUpdateRequest' is not null or undefined
+            assertParamExists('bulkUpdateDocuments', 'documentBulkUpdateRequest', documentBulkUpdateRequest)
+            const localVarPath = `/v2/documents/update`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(documentBulkUpdateRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Bulk Update Faqs
+         * @param {string} workspaceId 
+         * @param {FaqBulkUpdateRequest} faqBulkUpdateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkUpdateFaqs: async (workspaceId: string, faqBulkUpdateRequest: FaqBulkUpdateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('bulkUpdateFaqs', 'workspaceId', workspaceId)
+            // verify required parameter 'faqBulkUpdateRequest' is not null or undefined
+            assertParamExists('bulkUpdateFaqs', 'faqBulkUpdateRequest', faqBulkUpdateRequest)
+            const localVarPath = `/v2/documents/faqs/update`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(faqBulkUpdateRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
         /**
          * 
          * @summary Create Document Category
@@ -20607,6 +29434,76 @@ export const DocumentsApiFp = function(configuration?: Configuration) {
     return {
         /**
          * 
+         * @summary Bulk Delete Document Categories
+         * @param {string} workspaceId 
+         * @param {DocumentCategoryBulkDeleteRequest} documentCategoryBulkDeleteRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async bulkDeleteDocumentCategories(workspaceId: string, documentCategoryBulkDeleteRequest: DocumentCategoryBulkDeleteRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Completed>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.bulkDeleteDocumentCategories(workspaceId, documentCategoryBulkDeleteRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DocumentsApi.bulkDeleteDocumentCategories']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Bulk Delete Documents
+         * @param {string} workspaceId 
+         * @param {DocumentBulkDeleteRequest} documentBulkDeleteRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async bulkDeleteDocuments(workspaceId: string, documentBulkDeleteRequest: DocumentBulkDeleteRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Completed>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.bulkDeleteDocuments(workspaceId, documentBulkDeleteRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DocumentsApi.bulkDeleteDocuments']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Bulk Delete Faqs
+         * @param {string} workspaceId 
+         * @param {FaqBulkDeleteRequest} faqBulkDeleteRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async bulkDeleteFaqs(workspaceId: string, faqBulkDeleteRequest: FaqBulkDeleteRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Completed>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.bulkDeleteFaqs(workspaceId, faqBulkDeleteRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DocumentsApi.bulkDeleteFaqs']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Bulk Update Documents
+         * @param {string} workspaceId 
+         * @param {DocumentBulkUpdateRequest} documentBulkUpdateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async bulkUpdateDocuments(workspaceId: string, documentBulkUpdateRequest: DocumentBulkUpdateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Completed>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.bulkUpdateDocuments(workspaceId, documentBulkUpdateRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DocumentsApi.bulkUpdateDocuments']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Bulk Update Faqs
+         * @param {string} workspaceId 
+         * @param {FaqBulkUpdateRequest} faqBulkUpdateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async bulkUpdateFaqs(workspaceId: string, faqBulkUpdateRequest: FaqBulkUpdateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Completed>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.bulkUpdateFaqs(workspaceId, faqBulkUpdateRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DocumentsApi.bulkUpdateFaqs']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @summary Create Document Category
          * @param {string} workspaceId 
          * @param {DocumentCategoryCreateRequest} documentCategoryCreateRequest 
@@ -20846,6 +29743,56 @@ export const DocumentsApiFactory = function (configuration?: Configuration, base
     return {
         /**
          * 
+         * @summary Bulk Delete Document Categories
+         * @param {DocumentsApiBulkDeleteDocumentCategoriesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkDeleteDocumentCategories(requestParameters: DocumentsApiBulkDeleteDocumentCategoriesRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed> {
+            return localVarFp.bulkDeleteDocumentCategories(requestParameters.workspaceId, requestParameters.documentCategoryBulkDeleteRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Bulk Delete Documents
+         * @param {DocumentsApiBulkDeleteDocumentsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkDeleteDocuments(requestParameters: DocumentsApiBulkDeleteDocumentsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed> {
+            return localVarFp.bulkDeleteDocuments(requestParameters.workspaceId, requestParameters.documentBulkDeleteRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Bulk Delete Faqs
+         * @param {DocumentsApiBulkDeleteFaqsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkDeleteFaqs(requestParameters: DocumentsApiBulkDeleteFaqsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed> {
+            return localVarFp.bulkDeleteFaqs(requestParameters.workspaceId, requestParameters.faqBulkDeleteRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Bulk Update Documents
+         * @param {DocumentsApiBulkUpdateDocumentsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkUpdateDocuments(requestParameters: DocumentsApiBulkUpdateDocumentsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed> {
+            return localVarFp.bulkUpdateDocuments(requestParameters.workspaceId, requestParameters.documentBulkUpdateRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Bulk Update Faqs
+         * @param {DocumentsApiBulkUpdateFaqsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkUpdateFaqs(requestParameters: DocumentsApiBulkUpdateFaqsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed> {
+            return localVarFp.bulkUpdateFaqs(requestParameters.workspaceId, requestParameters.faqBulkUpdateRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary Create Document Category
          * @param {DocumentsApiCreateDocumentCategoryRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -21015,6 +29962,56 @@ export const DocumentsApiFactory = function (configuration?: Configuration, base
 export interface DocumentsApiInterface {
     /**
      * 
+     * @summary Bulk Delete Document Categories
+     * @param {DocumentsApiBulkDeleteDocumentCategoriesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DocumentsApiInterface
+     */
+    bulkDeleteDocumentCategories(requestParameters: DocumentsApiBulkDeleteDocumentCategoriesRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed>;
+
+    /**
+     * 
+     * @summary Bulk Delete Documents
+     * @param {DocumentsApiBulkDeleteDocumentsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DocumentsApiInterface
+     */
+    bulkDeleteDocuments(requestParameters: DocumentsApiBulkDeleteDocumentsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed>;
+
+    /**
+     * 
+     * @summary Bulk Delete Faqs
+     * @param {DocumentsApiBulkDeleteFaqsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DocumentsApiInterface
+     */
+    bulkDeleteFaqs(requestParameters: DocumentsApiBulkDeleteFaqsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed>;
+
+    /**
+     * 
+     * @summary Bulk Update Documents
+     * @param {DocumentsApiBulkUpdateDocumentsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DocumentsApiInterface
+     */
+    bulkUpdateDocuments(requestParameters: DocumentsApiBulkUpdateDocumentsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed>;
+
+    /**
+     * 
+     * @summary Bulk Update Faqs
+     * @param {DocumentsApiBulkUpdateFaqsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DocumentsApiInterface
+     */
+    bulkUpdateFaqs(requestParameters: DocumentsApiBulkUpdateFaqsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed>;
+
+    /**
+     * 
      * @summary Create Document Category
      * @param {DocumentsApiCreateDocumentCategoryRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -21173,6 +30170,111 @@ export interface DocumentsApiInterface {
      */
     uploadMemoryDocument(requestParameters: DocumentsApiUploadMemoryDocumentRequest, options?: RawAxiosRequestConfig): AxiosPromise<DocumentResponse>;
 
+}
+
+/**
+ * Request parameters for bulkDeleteDocumentCategories operation in DocumentsApi.
+ * @export
+ * @interface DocumentsApiBulkDeleteDocumentCategoriesRequest
+ */
+export interface DocumentsApiBulkDeleteDocumentCategoriesRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof DocumentsApiBulkDeleteDocumentCategories
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {DocumentCategoryBulkDeleteRequest}
+     * @memberof DocumentsApiBulkDeleteDocumentCategories
+     */
+    readonly documentCategoryBulkDeleteRequest: DocumentCategoryBulkDeleteRequest
+}
+
+/**
+ * Request parameters for bulkDeleteDocuments operation in DocumentsApi.
+ * @export
+ * @interface DocumentsApiBulkDeleteDocumentsRequest
+ */
+export interface DocumentsApiBulkDeleteDocumentsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof DocumentsApiBulkDeleteDocuments
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {DocumentBulkDeleteRequest}
+     * @memberof DocumentsApiBulkDeleteDocuments
+     */
+    readonly documentBulkDeleteRequest: DocumentBulkDeleteRequest
+}
+
+/**
+ * Request parameters for bulkDeleteFaqs operation in DocumentsApi.
+ * @export
+ * @interface DocumentsApiBulkDeleteFaqsRequest
+ */
+export interface DocumentsApiBulkDeleteFaqsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof DocumentsApiBulkDeleteFaqs
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {FaqBulkDeleteRequest}
+     * @memberof DocumentsApiBulkDeleteFaqs
+     */
+    readonly faqBulkDeleteRequest: FaqBulkDeleteRequest
+}
+
+/**
+ * Request parameters for bulkUpdateDocuments operation in DocumentsApi.
+ * @export
+ * @interface DocumentsApiBulkUpdateDocumentsRequest
+ */
+export interface DocumentsApiBulkUpdateDocumentsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof DocumentsApiBulkUpdateDocuments
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {DocumentBulkUpdateRequest}
+     * @memberof DocumentsApiBulkUpdateDocuments
+     */
+    readonly documentBulkUpdateRequest: DocumentBulkUpdateRequest
+}
+
+/**
+ * Request parameters for bulkUpdateFaqs operation in DocumentsApi.
+ * @export
+ * @interface DocumentsApiBulkUpdateFaqsRequest
+ */
+export interface DocumentsApiBulkUpdateFaqsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof DocumentsApiBulkUpdateFaqs
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {FaqBulkUpdateRequest}
+     * @memberof DocumentsApiBulkUpdateFaqs
+     */
+    readonly faqBulkUpdateRequest: FaqBulkUpdateRequest
 }
 
 /**
@@ -21553,6 +30655,66 @@ export interface DocumentsApiUploadMemoryDocumentRequest {
  * @extends {BaseAPI}
  */
 export class DocumentsApi extends BaseAPI implements DocumentsApiInterface {
+    /**
+     * 
+     * @summary Bulk Delete Document Categories
+     * @param {DocumentsApiBulkDeleteDocumentCategoriesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DocumentsApi
+     */
+    public bulkDeleteDocumentCategories(requestParameters: DocumentsApiBulkDeleteDocumentCategoriesRequest, options?: RawAxiosRequestConfig) {
+        return DocumentsApiFp(this.configuration).bulkDeleteDocumentCategories(requestParameters.workspaceId, requestParameters.documentCategoryBulkDeleteRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Bulk Delete Documents
+     * @param {DocumentsApiBulkDeleteDocumentsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DocumentsApi
+     */
+    public bulkDeleteDocuments(requestParameters: DocumentsApiBulkDeleteDocumentsRequest, options?: RawAxiosRequestConfig) {
+        return DocumentsApiFp(this.configuration).bulkDeleteDocuments(requestParameters.workspaceId, requestParameters.documentBulkDeleteRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Bulk Delete Faqs
+     * @param {DocumentsApiBulkDeleteFaqsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DocumentsApi
+     */
+    public bulkDeleteFaqs(requestParameters: DocumentsApiBulkDeleteFaqsRequest, options?: RawAxiosRequestConfig) {
+        return DocumentsApiFp(this.configuration).bulkDeleteFaqs(requestParameters.workspaceId, requestParameters.faqBulkDeleteRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Bulk Update Documents
+     * @param {DocumentsApiBulkUpdateDocumentsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DocumentsApi
+     */
+    public bulkUpdateDocuments(requestParameters: DocumentsApiBulkUpdateDocumentsRequest, options?: RawAxiosRequestConfig) {
+        return DocumentsApiFp(this.configuration).bulkUpdateDocuments(requestParameters.workspaceId, requestParameters.documentBulkUpdateRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Bulk Update Faqs
+     * @param {DocumentsApiBulkUpdateFaqsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DocumentsApi
+     */
+    public bulkUpdateFaqs(requestParameters: DocumentsApiBulkUpdateFaqsRequest, options?: RawAxiosRequestConfig) {
+        return DocumentsApiFp(this.configuration).bulkUpdateFaqs(requestParameters.workspaceId, requestParameters.faqBulkUpdateRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * 
      * @summary Create Document Category
@@ -24510,7 +33672,7 @@ export const FlowBatchApiAxiosParamCreator = function (configuration?: Configura
             };
         },
         /**
-         * Get batch run details with cursor-based paginated rows.  Use ``rows_cursor`` (the ``next_cursor`` from a previous response) to fetch subsequent pages.  ``rows_status`` filters rows by their execution status.
+         * Get batch run details with paginated rows.
          * @summary Get Batch Run
          * @param {string} flowId 
          * @param {string} batchRunId 
@@ -24577,7 +33739,7 @@ export const FlowBatchApiAxiosParamCreator = function (configuration?: Configura
             };
         },
         /**
-         * Get batch run details with cursor-based paginated rows.  Use ``rows_cursor`` (the ``next_cursor`` from a previous response) to fetch subsequent pages.  ``rows_status`` filters rows by their execution status.
+         * Get batch run details with paginated rows.
          * @summary Get Batch Run
          * @param {string} flowId 
          * @param {string} batchRunId 
@@ -24998,6 +34160,122 @@ export const FlowBatchApiAxiosParamCreator = function (configuration?: Configura
             };
         },
         /**
+         * Search batch run details with paginated rows using POST request.
+         * @summary Search Batch Run
+         * @param {string} flowId 
+         * @param {string} batchRunId 
+         * @param {string} workspaceId 
+         * @param {FlowBatchSearchRequest} flowBatchSearchRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        searchBatchRun: async (flowId: string, batchRunId: string, workspaceId: string, flowBatchSearchRequest: FlowBatchSearchRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'flowId' is not null or undefined
+            assertParamExists('searchBatchRun', 'flowId', flowId)
+            // verify required parameter 'batchRunId' is not null or undefined
+            assertParamExists('searchBatchRun', 'batchRunId', batchRunId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('searchBatchRun', 'workspaceId', workspaceId)
+            // verify required parameter 'flowBatchSearchRequest' is not null or undefined
+            assertParamExists('searchBatchRun', 'flowBatchSearchRequest', flowBatchSearchRequest)
+            const localVarPath = `/v2/flows/{flow_id}/batch/{batch_run_id}/search`
+                .replace(`{${"flow_id"}}`, encodeURIComponent(String(flowId)))
+                .replace(`{${"batch_run_id"}}`, encodeURIComponent(String(batchRunId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(flowBatchSearchRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Search batch run details with paginated rows using POST request.
+         * @summary Search Batch Run
+         * @param {string} flowId 
+         * @param {string} batchRunId 
+         * @param {string} workspaceId 
+         * @param {FlowBatchSearchRequest} flowBatchSearchRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        searchBatchRun_13: async (flowId: string, batchRunId: string, workspaceId: string, flowBatchSearchRequest: FlowBatchSearchRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'flowId' is not null or undefined
+            assertParamExists('searchBatchRun_13', 'flowId', flowId)
+            // verify required parameter 'batchRunId' is not null or undefined
+            assertParamExists('searchBatchRun_13', 'batchRunId', batchRunId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('searchBatchRun_13', 'workspaceId', workspaceId)
+            // verify required parameter 'flowBatchSearchRequest' is not null or undefined
+            assertParamExists('searchBatchRun_13', 'flowBatchSearchRequest', flowBatchSearchRequest)
+            const localVarPath = `/v2/flows/{flow_id}/batch/{batch_run_id}/search`
+                .replace(`{${"flow_id"}}`, encodeURIComponent(String(flowId)))
+                .replace(`{${"batch_run_id"}}`, encodeURIComponent(String(batchRunId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(flowBatchSearchRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Start an async batch ZIP export. Returns a task ID for polling.
          * @summary Start Export Zip
          * @param {string} flowId 
@@ -25058,13 +34336,13 @@ export const FlowBatchApiAxiosParamCreator = function (configuration?: Configura
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        startExportZip_13: async (flowId: string, batchRunId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        startExportZip_14: async (flowId: string, batchRunId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'flowId' is not null or undefined
-            assertParamExists('startExportZip_13', 'flowId', flowId)
+            assertParamExists('startExportZip_14', 'flowId', flowId)
             // verify required parameter 'batchRunId' is not null or undefined
-            assertParamExists('startExportZip_13', 'batchRunId', batchRunId)
+            assertParamExists('startExportZip_14', 'batchRunId', batchRunId)
             // verify required parameter 'workspaceId' is not null or undefined
-            assertParamExists('startExportZip_13', 'workspaceId', workspaceId)
+            assertParamExists('startExportZip_14', 'workspaceId', workspaceId)
             const localVarPath = `/v2/flows/{flow_id}/batch/{batch_run_id}/export-zip`
                 .replace(`{${"flow_id"}}`, encodeURIComponent(String(flowId)))
                 .replace(`{${"batch_run_id"}}`, encodeURIComponent(String(batchRunId)));
@@ -25162,13 +34440,13 @@ export const FlowBatchApiAxiosParamCreator = function (configuration?: Configura
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        stopAllRows_14: async (flowId: string, batchRunId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        stopAllRows_15: async (flowId: string, batchRunId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'flowId' is not null or undefined
-            assertParamExists('stopAllRows_14', 'flowId', flowId)
+            assertParamExists('stopAllRows_15', 'flowId', flowId)
             // verify required parameter 'batchRunId' is not null or undefined
-            assertParamExists('stopAllRows_14', 'batchRunId', batchRunId)
+            assertParamExists('stopAllRows_15', 'batchRunId', batchRunId)
             // verify required parameter 'workspaceId' is not null or undefined
-            assertParamExists('stopAllRows_14', 'workspaceId', workspaceId)
+            assertParamExists('stopAllRows_15', 'workspaceId', workspaceId)
             const localVarPath = `/v2/flows/{flow_id}/batch/{batch_run_id}/stop-all`
                 .replace(`{${"flow_id"}}`, encodeURIComponent(String(flowId)))
                 .replace(`{${"batch_run_id"}}`, encodeURIComponent(String(batchRunId)));
@@ -25271,15 +34549,15 @@ export const FlowBatchApiAxiosParamCreator = function (configuration?: Configura
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        stopRow_15: async (flowId: string, batchRunId: string, rowId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        stopRow_16: async (flowId: string, batchRunId: string, rowId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'flowId' is not null or undefined
-            assertParamExists('stopRow_15', 'flowId', flowId)
+            assertParamExists('stopRow_16', 'flowId', flowId)
             // verify required parameter 'batchRunId' is not null or undefined
-            assertParamExists('stopRow_15', 'batchRunId', batchRunId)
+            assertParamExists('stopRow_16', 'batchRunId', batchRunId)
             // verify required parameter 'rowId' is not null or undefined
-            assertParamExists('stopRow_15', 'rowId', rowId)
+            assertParamExists('stopRow_16', 'rowId', rowId)
             // verify required parameter 'workspaceId' is not null or undefined
-            assertParamExists('stopRow_15', 'workspaceId', workspaceId)
+            assertParamExists('stopRow_16', 'workspaceId', workspaceId)
             const localVarPath = `/v2/flows/{flow_id}/batch/{batch_run_id}/rows/{row_id}/stop`
                 .replace(`{${"flow_id"}}`, encodeURIComponent(String(flowId)))
                 .replace(`{${"batch_run_id"}}`, encodeURIComponent(String(batchRunId)))
@@ -25385,15 +34663,15 @@ export const FlowBatchApiAxiosParamCreator = function (configuration?: Configura
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateBatchRun_16: async (flowId: string, batchRunId: string, workspaceId: string, flowBatchRunUpdateRequest: FlowBatchRunUpdateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        updateBatchRun_17: async (flowId: string, batchRunId: string, workspaceId: string, flowBatchRunUpdateRequest: FlowBatchRunUpdateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'flowId' is not null or undefined
-            assertParamExists('updateBatchRun_16', 'flowId', flowId)
+            assertParamExists('updateBatchRun_17', 'flowId', flowId)
             // verify required parameter 'batchRunId' is not null or undefined
-            assertParamExists('updateBatchRun_16', 'batchRunId', batchRunId)
+            assertParamExists('updateBatchRun_17', 'batchRunId', batchRunId)
             // verify required parameter 'workspaceId' is not null or undefined
-            assertParamExists('updateBatchRun_16', 'workspaceId', workspaceId)
+            assertParamExists('updateBatchRun_17', 'workspaceId', workspaceId)
             // verify required parameter 'flowBatchRunUpdateRequest' is not null or undefined
-            assertParamExists('updateBatchRun_16', 'flowBatchRunUpdateRequest', flowBatchRunUpdateRequest)
+            assertParamExists('updateBatchRun_17', 'flowBatchRunUpdateRequest', flowBatchRunUpdateRequest)
             const localVarPath = `/v2/flows/{flow_id}/batch/{batch_run_id}`
                 .replace(`{${"flow_id"}}`, encodeURIComponent(String(flowId)))
                 .replace(`{${"batch_run_id"}}`, encodeURIComponent(String(batchRunId)));
@@ -25506,17 +34784,17 @@ export const FlowBatchApiAxiosParamCreator = function (configuration?: Configura
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateRow_17: async (flowId: string, batchRunId: string, rowId: string, workspaceId: string, flowBatchRowUpdateRequest: FlowBatchRowUpdateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        updateRow_18: async (flowId: string, batchRunId: string, rowId: string, workspaceId: string, flowBatchRowUpdateRequest: FlowBatchRowUpdateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'flowId' is not null or undefined
-            assertParamExists('updateRow_17', 'flowId', flowId)
+            assertParamExists('updateRow_18', 'flowId', flowId)
             // verify required parameter 'batchRunId' is not null or undefined
-            assertParamExists('updateRow_17', 'batchRunId', batchRunId)
+            assertParamExists('updateRow_18', 'batchRunId', batchRunId)
             // verify required parameter 'rowId' is not null or undefined
-            assertParamExists('updateRow_17', 'rowId', rowId)
+            assertParamExists('updateRow_18', 'rowId', rowId)
             // verify required parameter 'workspaceId' is not null or undefined
-            assertParamExists('updateRow_17', 'workspaceId', workspaceId)
+            assertParamExists('updateRow_18', 'workspaceId', workspaceId)
             // verify required parameter 'flowBatchRowUpdateRequest' is not null or undefined
-            assertParamExists('updateRow_17', 'flowBatchRowUpdateRequest', flowBatchRowUpdateRequest)
+            assertParamExists('updateRow_18', 'flowBatchRowUpdateRequest', flowBatchRowUpdateRequest)
             const localVarPath = `/v2/flows/{flow_id}/batch/{batch_run_id}/rows/{row_id}`
                 .replace(`{${"flow_id"}}`, encodeURIComponent(String(flowId)))
                 .replace(`{${"batch_run_id"}}`, encodeURIComponent(String(batchRunId)))
@@ -25818,7 +35096,7 @@ export const FlowBatchApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Get batch run details with cursor-based paginated rows.  Use ``rows_cursor`` (the ``next_cursor`` from a previous response) to fetch subsequent pages.  ``rows_status`` filters rows by their execution status.
+         * Get batch run details with paginated rows.
          * @summary Get Batch Run
          * @param {string} flowId 
          * @param {string} batchRunId 
@@ -25836,7 +35114,7 @@ export const FlowBatchApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Get batch run details with cursor-based paginated rows.  Use ``rows_cursor`` (the ``next_cursor`` from a previous response) to fetch subsequent pages.  ``rows_status`` filters rows by their execution status.
+         * Get batch run details with paginated rows.
          * @summary Get Batch Run
          * @param {string} flowId 
          * @param {string} batchRunId 
@@ -25950,6 +35228,38 @@ export const FlowBatchApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Search batch run details with paginated rows using POST request.
+         * @summary Search Batch Run
+         * @param {string} flowId 
+         * @param {string} batchRunId 
+         * @param {string} workspaceId 
+         * @param {FlowBatchSearchRequest} flowBatchSearchRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async searchBatchRun(flowId: string, batchRunId: string, workspaceId: string, flowBatchSearchRequest: FlowBatchSearchRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FlowBatchRunDetailResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.searchBatchRun(flowId, batchRunId, workspaceId, flowBatchSearchRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FlowBatchApi.searchBatchRun']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Search batch run details with paginated rows using POST request.
+         * @summary Search Batch Run
+         * @param {string} flowId 
+         * @param {string} batchRunId 
+         * @param {string} workspaceId 
+         * @param {FlowBatchSearchRequest} flowBatchSearchRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async searchBatchRun_13(flowId: string, batchRunId: string, workspaceId: string, flowBatchSearchRequest: FlowBatchSearchRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FlowBatchRunDetailResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.searchBatchRun_13(flowId, batchRunId, workspaceId, flowBatchSearchRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FlowBatchApi.searchBatchRun_13']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Start an async batch ZIP export. Returns a task ID for polling.
          * @summary Start Export Zip
          * @param {string} flowId 
@@ -25973,10 +35283,10 @@ export const FlowBatchApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async startExportZip_13(flowId: string, batchRunId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TaskResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.startExportZip_13(flowId, batchRunId, workspaceId, options);
+        async startExportZip_14(flowId: string, batchRunId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TaskResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.startExportZip_14(flowId, batchRunId, workspaceId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['FlowBatchApi.startExportZip_13']?.[localVarOperationServerIndex]?.url;
+            const localVarOperationServerBasePath = operationServerMap['FlowBatchApi.startExportZip_14']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -26003,10 +35313,10 @@ export const FlowBatchApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async stopAllRows_14(flowId: string, batchRunId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Completed>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.stopAllRows_14(flowId, batchRunId, workspaceId, options);
+        async stopAllRows_15(flowId: string, batchRunId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Completed>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.stopAllRows_15(flowId, batchRunId, workspaceId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['FlowBatchApi.stopAllRows_14']?.[localVarOperationServerIndex]?.url;
+            const localVarOperationServerBasePath = operationServerMap['FlowBatchApi.stopAllRows_15']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -26035,10 +35345,10 @@ export const FlowBatchApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async stopRow_15(flowId: string, batchRunId: string, rowId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FlowBatchRowResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.stopRow_15(flowId, batchRunId, rowId, workspaceId, options);
+        async stopRow_16(flowId: string, batchRunId: string, rowId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FlowBatchRowResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.stopRow_16(flowId, batchRunId, rowId, workspaceId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['FlowBatchApi.stopRow_15']?.[localVarOperationServerIndex]?.url;
+            const localVarOperationServerBasePath = operationServerMap['FlowBatchApi.stopRow_16']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -26067,10 +35377,10 @@ export const FlowBatchApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async updateBatchRun_16(flowId: string, batchRunId: string, workspaceId: string, flowBatchRunUpdateRequest: FlowBatchRunUpdateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FlowBatchRunResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.updateBatchRun_16(flowId, batchRunId, workspaceId, flowBatchRunUpdateRequest, options);
+        async updateBatchRun_17(flowId: string, batchRunId: string, workspaceId: string, flowBatchRunUpdateRequest: FlowBatchRunUpdateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FlowBatchRunResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateBatchRun_17(flowId, batchRunId, workspaceId, flowBatchRunUpdateRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['FlowBatchApi.updateBatchRun_16']?.[localVarOperationServerIndex]?.url;
+            const localVarOperationServerBasePath = operationServerMap['FlowBatchApi.updateBatchRun_17']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -26101,10 +35411,10 @@ export const FlowBatchApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async updateRow_17(flowId: string, batchRunId: string, rowId: string, workspaceId: string, flowBatchRowUpdateRequest: FlowBatchRowUpdateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FlowBatchRowResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.updateRow_17(flowId, batchRunId, rowId, workspaceId, flowBatchRowUpdateRequest, options);
+        async updateRow_18(flowId: string, batchRunId: string, rowId: string, workspaceId: string, flowBatchRowUpdateRequest: FlowBatchRowUpdateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FlowBatchRowResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateRow_18(flowId, batchRunId, rowId, workspaceId, flowBatchRowUpdateRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['FlowBatchApi.updateRow_17']?.[localVarOperationServerIndex]?.url;
+            const localVarOperationServerBasePath = operationServerMap['FlowBatchApi.updateRow_18']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
@@ -26278,7 +35588,7 @@ export const FlowBatchApiFactory = function (configuration?: Configuration, base
             return localVarFp.exportCsv_8(requestParameters.flowId, requestParameters.batchRunId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
         },
         /**
-         * Get batch run details with cursor-based paginated rows.  Use ``rows_cursor`` (the ``next_cursor`` from a previous response) to fetch subsequent pages.  ``rows_status`` filters rows by their execution status.
+         * Get batch run details with paginated rows.
          * @summary Get Batch Run
          * @param {FlowBatchApiGetBatchRunRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -26288,7 +35598,7 @@ export const FlowBatchApiFactory = function (configuration?: Configuration, base
             return localVarFp.getBatchRun(requestParameters.flowId, requestParameters.batchRunId, requestParameters.workspaceId, requestParameters.rowsLimit, requestParameters.rowsCursor, requestParameters.rowsStatus, options).then((request) => request(axios, basePath));
         },
         /**
-         * Get batch run details with cursor-based paginated rows.  Use ``rows_cursor`` (the ``next_cursor`` from a previous response) to fetch subsequent pages.  ``rows_status`` filters rows by their execution status.
+         * Get batch run details with paginated rows.
          * @summary Get Batch Run
          * @param {FlowBatchApiGetBatchRun0Request} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -26358,6 +35668,26 @@ export const FlowBatchApiFactory = function (configuration?: Configuration, base
             return localVarFp.listBatchRuns_12(requestParameters.flowId, requestParameters.workspaceId, requestParameters.limit, requestParameters.offset, options).then((request) => request(axios, basePath));
         },
         /**
+         * Search batch run details with paginated rows using POST request.
+         * @summary Search Batch Run
+         * @param {FlowBatchApiSearchBatchRunRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        searchBatchRun(requestParameters: FlowBatchApiSearchBatchRunRequest, options?: RawAxiosRequestConfig): AxiosPromise<FlowBatchRunDetailResponse> {
+            return localVarFp.searchBatchRun(requestParameters.flowId, requestParameters.batchRunId, requestParameters.workspaceId, requestParameters.flowBatchSearchRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Search batch run details with paginated rows using POST request.
+         * @summary Search Batch Run
+         * @param {FlowBatchApiSearchBatchRun0Request} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        searchBatchRun_13(requestParameters: FlowBatchApiSearchBatchRun0Request, options?: RawAxiosRequestConfig): AxiosPromise<FlowBatchRunDetailResponse> {
+            return localVarFp.searchBatchRun_13(requestParameters.flowId, requestParameters.batchRunId, requestParameters.workspaceId, requestParameters.flowBatchSearchRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Start an async batch ZIP export. Returns a task ID for polling.
          * @summary Start Export Zip
          * @param {FlowBatchApiStartExportZipRequest} requestParameters Request parameters.
@@ -26374,8 +35704,8 @@ export const FlowBatchApiFactory = function (configuration?: Configuration, base
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        startExportZip_13(requestParameters: FlowBatchApiStartExportZip0Request, options?: RawAxiosRequestConfig): AxiosPromise<TaskResponse> {
-            return localVarFp.startExportZip_13(requestParameters.flowId, requestParameters.batchRunId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        startExportZip_14(requestParameters: FlowBatchApiStartExportZip0Request, options?: RawAxiosRequestConfig): AxiosPromise<TaskResponse> {
+            return localVarFp.startExportZip_14(requestParameters.flowId, requestParameters.batchRunId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
         },
         /**
          * Stop all running rows in a batch run, resetting them to pending.
@@ -26394,8 +35724,8 @@ export const FlowBatchApiFactory = function (configuration?: Configuration, base
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        stopAllRows_14(requestParameters: FlowBatchApiStopAllRows0Request, options?: RawAxiosRequestConfig): AxiosPromise<Completed> {
-            return localVarFp.stopAllRows_14(requestParameters.flowId, requestParameters.batchRunId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        stopAllRows_15(requestParameters: FlowBatchApiStopAllRows0Request, options?: RawAxiosRequestConfig): AxiosPromise<Completed> {
+            return localVarFp.stopAllRows_15(requestParameters.flowId, requestParameters.batchRunId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
         },
         /**
          * Stop a running row and reset it to pending status.
@@ -26414,8 +35744,8 @@ export const FlowBatchApiFactory = function (configuration?: Configuration, base
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        stopRow_15(requestParameters: FlowBatchApiStopRow0Request, options?: RawAxiosRequestConfig): AxiosPromise<FlowBatchRowResponse> {
-            return localVarFp.stopRow_15(requestParameters.flowId, requestParameters.batchRunId, requestParameters.rowId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        stopRow_16(requestParameters: FlowBatchApiStopRow0Request, options?: RawAxiosRequestConfig): AxiosPromise<FlowBatchRowResponse> {
+            return localVarFp.stopRow_16(requestParameters.flowId, requestParameters.batchRunId, requestParameters.rowId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
         },
         /**
          * Update batch run metadata.
@@ -26434,8 +35764,8 @@ export const FlowBatchApiFactory = function (configuration?: Configuration, base
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateBatchRun_16(requestParameters: FlowBatchApiUpdateBatchRun0Request, options?: RawAxiosRequestConfig): AxiosPromise<FlowBatchRunResponse> {
-            return localVarFp.updateBatchRun_16(requestParameters.flowId, requestParameters.batchRunId, requestParameters.workspaceId, requestParameters.flowBatchRunUpdateRequest, options).then((request) => request(axios, basePath));
+        updateBatchRun_17(requestParameters: FlowBatchApiUpdateBatchRun0Request, options?: RawAxiosRequestConfig): AxiosPromise<FlowBatchRunResponse> {
+            return localVarFp.updateBatchRun_17(requestParameters.flowId, requestParameters.batchRunId, requestParameters.workspaceId, requestParameters.flowBatchRunUpdateRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * Update a row\'s input data.
@@ -26454,8 +35784,8 @@ export const FlowBatchApiFactory = function (configuration?: Configuration, base
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateRow_17(requestParameters: FlowBatchApiUpdateRow0Request, options?: RawAxiosRequestConfig): AxiosPromise<FlowBatchRowResponse> {
-            return localVarFp.updateRow_17(requestParameters.flowId, requestParameters.batchRunId, requestParameters.rowId, requestParameters.workspaceId, requestParameters.flowBatchRowUpdateRequest, options).then((request) => request(axios, basePath));
+        updateRow_18(requestParameters: FlowBatchApiUpdateRow0Request, options?: RawAxiosRequestConfig): AxiosPromise<FlowBatchRowResponse> {
+            return localVarFp.updateRow_18(requestParameters.flowId, requestParameters.batchRunId, requestParameters.rowId, requestParameters.workspaceId, requestParameters.flowBatchRowUpdateRequest, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -26627,7 +35957,7 @@ export interface FlowBatchApiInterface {
     exportCsv_8(requestParameters: FlowBatchApiExportCsv0Request, options?: RawAxiosRequestConfig): AxiosPromise<any>;
 
     /**
-     * Get batch run details with cursor-based paginated rows.  Use ``rows_cursor`` (the ``next_cursor`` from a previous response) to fetch subsequent pages.  ``rows_status`` filters rows by their execution status.
+     * Get batch run details with paginated rows.
      * @summary Get Batch Run
      * @param {FlowBatchApiGetBatchRunRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -26637,7 +35967,7 @@ export interface FlowBatchApiInterface {
     getBatchRun(requestParameters: FlowBatchApiGetBatchRunRequest, options?: RawAxiosRequestConfig): AxiosPromise<FlowBatchRunDetailResponse>;
 
     /**
-     * Get batch run details with cursor-based paginated rows.  Use ``rows_cursor`` (the ``next_cursor`` from a previous response) to fetch subsequent pages.  ``rows_status`` filters rows by their execution status.
+     * Get batch run details with paginated rows.
      * @summary Get Batch Run
      * @param {FlowBatchApiGetBatchRun0Request} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -26707,6 +36037,26 @@ export interface FlowBatchApiInterface {
     listBatchRuns_12(requestParameters: FlowBatchApiListBatchRuns0Request, options?: RawAxiosRequestConfig): AxiosPromise<Array<FlowBatchRunResponse>>;
 
     /**
+     * Search batch run details with paginated rows using POST request.
+     * @summary Search Batch Run
+     * @param {FlowBatchApiSearchBatchRunRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof FlowBatchApiInterface
+     */
+    searchBatchRun(requestParameters: FlowBatchApiSearchBatchRunRequest, options?: RawAxiosRequestConfig): AxiosPromise<FlowBatchRunDetailResponse>;
+
+    /**
+     * Search batch run details with paginated rows using POST request.
+     * @summary Search Batch Run
+     * @param {FlowBatchApiSearchBatchRun0Request} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof FlowBatchApiInterface
+     */
+    searchBatchRun_13(requestParameters: FlowBatchApiSearchBatchRun0Request, options?: RawAxiosRequestConfig): AxiosPromise<FlowBatchRunDetailResponse>;
+
+    /**
      * Start an async batch ZIP export. Returns a task ID for polling.
      * @summary Start Export Zip
      * @param {FlowBatchApiStartExportZipRequest} requestParameters Request parameters.
@@ -26724,7 +36074,7 @@ export interface FlowBatchApiInterface {
      * @throws {RequiredError}
      * @memberof FlowBatchApiInterface
      */
-    startExportZip_13(requestParameters: FlowBatchApiStartExportZip0Request, options?: RawAxiosRequestConfig): AxiosPromise<TaskResponse>;
+    startExportZip_14(requestParameters: FlowBatchApiStartExportZip0Request, options?: RawAxiosRequestConfig): AxiosPromise<TaskResponse>;
 
     /**
      * Stop all running rows in a batch run, resetting them to pending.
@@ -26744,7 +36094,7 @@ export interface FlowBatchApiInterface {
      * @throws {RequiredError}
      * @memberof FlowBatchApiInterface
      */
-    stopAllRows_14(requestParameters: FlowBatchApiStopAllRows0Request, options?: RawAxiosRequestConfig): AxiosPromise<Completed>;
+    stopAllRows_15(requestParameters: FlowBatchApiStopAllRows0Request, options?: RawAxiosRequestConfig): AxiosPromise<Completed>;
 
     /**
      * Stop a running row and reset it to pending status.
@@ -26764,7 +36114,7 @@ export interface FlowBatchApiInterface {
      * @throws {RequiredError}
      * @memberof FlowBatchApiInterface
      */
-    stopRow_15(requestParameters: FlowBatchApiStopRow0Request, options?: RawAxiosRequestConfig): AxiosPromise<FlowBatchRowResponse>;
+    stopRow_16(requestParameters: FlowBatchApiStopRow0Request, options?: RawAxiosRequestConfig): AxiosPromise<FlowBatchRowResponse>;
 
     /**
      * Update batch run metadata.
@@ -26784,7 +36134,7 @@ export interface FlowBatchApiInterface {
      * @throws {RequiredError}
      * @memberof FlowBatchApiInterface
      */
-    updateBatchRun_16(requestParameters: FlowBatchApiUpdateBatchRun0Request, options?: RawAxiosRequestConfig): AxiosPromise<FlowBatchRunResponse>;
+    updateBatchRun_17(requestParameters: FlowBatchApiUpdateBatchRun0Request, options?: RawAxiosRequestConfig): AxiosPromise<FlowBatchRunResponse>;
 
     /**
      * Update a row\'s input data.
@@ -26804,7 +36154,7 @@ export interface FlowBatchApiInterface {
      * @throws {RequiredError}
      * @memberof FlowBatchApiInterface
      */
-    updateRow_17(requestParameters: FlowBatchApiUpdateRow0Request, options?: RawAxiosRequestConfig): AxiosPromise<FlowBatchRowResponse>;
+    updateRow_18(requestParameters: FlowBatchApiUpdateRow0Request, options?: RawAxiosRequestConfig): AxiosPromise<FlowBatchRowResponse>;
 
 }
 
@@ -27635,6 +36985,76 @@ export interface FlowBatchApiListBatchRuns0Request {
 }
 
 /**
+ * Request parameters for searchBatchRun operation in FlowBatchApi.
+ * @export
+ * @interface FlowBatchApiSearchBatchRunRequest
+ */
+export interface FlowBatchApiSearchBatchRunRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof FlowBatchApiSearchBatchRun
+     */
+    readonly flowId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof FlowBatchApiSearchBatchRun
+     */
+    readonly batchRunId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof FlowBatchApiSearchBatchRun
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {FlowBatchSearchRequest}
+     * @memberof FlowBatchApiSearchBatchRun
+     */
+    readonly flowBatchSearchRequest: FlowBatchSearchRequest
+}
+
+/**
+ * Request parameters for searchBatchRun_13 operation in FlowBatchApi.
+ * @export
+ * @interface FlowBatchApiSearchBatchRun0Request
+ */
+export interface FlowBatchApiSearchBatchRun0Request {
+    /**
+     * 
+     * @type {string}
+     * @memberof FlowBatchApiSearchBatchRun0
+     */
+    readonly flowId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof FlowBatchApiSearchBatchRun0
+     */
+    readonly batchRunId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof FlowBatchApiSearchBatchRun0
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {FlowBatchSearchRequest}
+     * @memberof FlowBatchApiSearchBatchRun0
+     */
+    readonly flowBatchSearchRequest: FlowBatchSearchRequest
+}
+
+/**
  * Request parameters for startExportZip operation in FlowBatchApi.
  * @export
  * @interface FlowBatchApiStartExportZipRequest
@@ -27663,7 +37083,7 @@ export interface FlowBatchApiStartExportZipRequest {
 }
 
 /**
- * Request parameters for startExportZip_13 operation in FlowBatchApi.
+ * Request parameters for startExportZip_14 operation in FlowBatchApi.
  * @export
  * @interface FlowBatchApiStartExportZip0Request
  */
@@ -27719,7 +37139,7 @@ export interface FlowBatchApiStopAllRowsRequest {
 }
 
 /**
- * Request parameters for stopAllRows_14 operation in FlowBatchApi.
+ * Request parameters for stopAllRows_15 operation in FlowBatchApi.
  * @export
  * @interface FlowBatchApiStopAllRows0Request
  */
@@ -27782,7 +37202,7 @@ export interface FlowBatchApiStopRowRequest {
 }
 
 /**
- * Request parameters for stopRow_15 operation in FlowBatchApi.
+ * Request parameters for stopRow_16 operation in FlowBatchApi.
  * @export
  * @interface FlowBatchApiStopRow0Request
  */
@@ -27852,7 +37272,7 @@ export interface FlowBatchApiUpdateBatchRunRequest {
 }
 
 /**
- * Request parameters for updateBatchRun_16 operation in FlowBatchApi.
+ * Request parameters for updateBatchRun_17 operation in FlowBatchApi.
  * @export
  * @interface FlowBatchApiUpdateBatchRun0Request
  */
@@ -27929,7 +37349,7 @@ export interface FlowBatchApiUpdateRowRequest {
 }
 
 /**
- * Request parameters for updateRow_17 operation in FlowBatchApi.
+ * Request parameters for updateRow_18 operation in FlowBatchApi.
  * @export
  * @interface FlowBatchApiUpdateRow0Request
  */
@@ -28170,7 +37590,7 @@ export class FlowBatchApi extends BaseAPI implements FlowBatchApiInterface {
     }
 
     /**
-     * Get batch run details with cursor-based paginated rows.  Use ``rows_cursor`` (the ``next_cursor`` from a previous response) to fetch subsequent pages.  ``rows_status`` filters rows by their execution status.
+     * Get batch run details with paginated rows.
      * @summary Get Batch Run
      * @param {FlowBatchApiGetBatchRunRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -28182,7 +37602,7 @@ export class FlowBatchApi extends BaseAPI implements FlowBatchApiInterface {
     }
 
     /**
-     * Get batch run details with cursor-based paginated rows.  Use ``rows_cursor`` (the ``next_cursor`` from a previous response) to fetch subsequent pages.  ``rows_status`` filters rows by their execution status.
+     * Get batch run details with paginated rows.
      * @summary Get Batch Run
      * @param {FlowBatchApiGetBatchRun0Request} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -28266,6 +37686,30 @@ export class FlowBatchApi extends BaseAPI implements FlowBatchApiInterface {
     }
 
     /**
+     * Search batch run details with paginated rows using POST request.
+     * @summary Search Batch Run
+     * @param {FlowBatchApiSearchBatchRunRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof FlowBatchApi
+     */
+    public searchBatchRun(requestParameters: FlowBatchApiSearchBatchRunRequest, options?: RawAxiosRequestConfig) {
+        return FlowBatchApiFp(this.configuration).searchBatchRun(requestParameters.flowId, requestParameters.batchRunId, requestParameters.workspaceId, requestParameters.flowBatchSearchRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Search batch run details with paginated rows using POST request.
+     * @summary Search Batch Run
+     * @param {FlowBatchApiSearchBatchRun0Request} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof FlowBatchApi
+     */
+    public searchBatchRun_13(requestParameters: FlowBatchApiSearchBatchRun0Request, options?: RawAxiosRequestConfig) {
+        return FlowBatchApiFp(this.configuration).searchBatchRun_13(requestParameters.flowId, requestParameters.batchRunId, requestParameters.workspaceId, requestParameters.flowBatchSearchRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Start an async batch ZIP export. Returns a task ID for polling.
      * @summary Start Export Zip
      * @param {FlowBatchApiStartExportZipRequest} requestParameters Request parameters.
@@ -28285,8 +37729,8 @@ export class FlowBatchApi extends BaseAPI implements FlowBatchApiInterface {
      * @throws {RequiredError}
      * @memberof FlowBatchApi
      */
-    public startExportZip_13(requestParameters: FlowBatchApiStartExportZip0Request, options?: RawAxiosRequestConfig) {
-        return FlowBatchApiFp(this.configuration).startExportZip_13(requestParameters.flowId, requestParameters.batchRunId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    public startExportZip_14(requestParameters: FlowBatchApiStartExportZip0Request, options?: RawAxiosRequestConfig) {
+        return FlowBatchApiFp(this.configuration).startExportZip_14(requestParameters.flowId, requestParameters.batchRunId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -28309,8 +37753,8 @@ export class FlowBatchApi extends BaseAPI implements FlowBatchApiInterface {
      * @throws {RequiredError}
      * @memberof FlowBatchApi
      */
-    public stopAllRows_14(requestParameters: FlowBatchApiStopAllRows0Request, options?: RawAxiosRequestConfig) {
-        return FlowBatchApiFp(this.configuration).stopAllRows_14(requestParameters.flowId, requestParameters.batchRunId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    public stopAllRows_15(requestParameters: FlowBatchApiStopAllRows0Request, options?: RawAxiosRequestConfig) {
+        return FlowBatchApiFp(this.configuration).stopAllRows_15(requestParameters.flowId, requestParameters.batchRunId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -28333,8 +37777,8 @@ export class FlowBatchApi extends BaseAPI implements FlowBatchApiInterface {
      * @throws {RequiredError}
      * @memberof FlowBatchApi
      */
-    public stopRow_15(requestParameters: FlowBatchApiStopRow0Request, options?: RawAxiosRequestConfig) {
-        return FlowBatchApiFp(this.configuration).stopRow_15(requestParameters.flowId, requestParameters.batchRunId, requestParameters.rowId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    public stopRow_16(requestParameters: FlowBatchApiStopRow0Request, options?: RawAxiosRequestConfig) {
+        return FlowBatchApiFp(this.configuration).stopRow_16(requestParameters.flowId, requestParameters.batchRunId, requestParameters.rowId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -28357,8 +37801,8 @@ export class FlowBatchApi extends BaseAPI implements FlowBatchApiInterface {
      * @throws {RequiredError}
      * @memberof FlowBatchApi
      */
-    public updateBatchRun_16(requestParameters: FlowBatchApiUpdateBatchRun0Request, options?: RawAxiosRequestConfig) {
-        return FlowBatchApiFp(this.configuration).updateBatchRun_16(requestParameters.flowId, requestParameters.batchRunId, requestParameters.workspaceId, requestParameters.flowBatchRunUpdateRequest, options).then((request) => request(this.axios, this.basePath));
+    public updateBatchRun_17(requestParameters: FlowBatchApiUpdateBatchRun0Request, options?: RawAxiosRequestConfig) {
+        return FlowBatchApiFp(this.configuration).updateBatchRun_17(requestParameters.flowId, requestParameters.batchRunId, requestParameters.workspaceId, requestParameters.flowBatchRunUpdateRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -28381,8 +37825,8 @@ export class FlowBatchApi extends BaseAPI implements FlowBatchApiInterface {
      * @throws {RequiredError}
      * @memberof FlowBatchApi
      */
-    public updateRow_17(requestParameters: FlowBatchApiUpdateRow0Request, options?: RawAxiosRequestConfig) {
-        return FlowBatchApiFp(this.configuration).updateRow_17(requestParameters.flowId, requestParameters.batchRunId, requestParameters.rowId, requestParameters.workspaceId, requestParameters.flowBatchRowUpdateRequest, options).then((request) => request(this.axios, this.basePath));
+    public updateRow_18(requestParameters: FlowBatchApiUpdateRow0Request, options?: RawAxiosRequestConfig) {
+        return FlowBatchApiFp(this.configuration).updateRow_18(requestParameters.flowId, requestParameters.batchRunId, requestParameters.rowId, requestParameters.workspaceId, requestParameters.flowBatchRowUpdateRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
@@ -30306,6 +39750,106 @@ export const FlowsApiAxiosParamCreator = function (configuration?: Configuration
     return {
         /**
          * 
+         * @summary Bulk Delete Flows
+         * @param {string} workspaceId 
+         * @param {FlowBulkDeleteRequest} flowBulkDeleteRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkDeleteFlows: async (workspaceId: string, flowBulkDeleteRequest: FlowBulkDeleteRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('bulkDeleteFlows', 'workspaceId', workspaceId)
+            // verify required parameter 'flowBulkDeleteRequest' is not null or undefined
+            assertParamExists('bulkDeleteFlows', 'flowBulkDeleteRequest', flowBulkDeleteRequest)
+            const localVarPath = `/v2/flows/delete`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(flowBulkDeleteRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Bulk Update Flows
+         * @param {string} workspaceId 
+         * @param {FlowBulkUpdateRequest} flowBulkUpdateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkUpdateFlows: async (workspaceId: string, flowBulkUpdateRequest: FlowBulkUpdateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('bulkUpdateFlows', 'workspaceId', workspaceId)
+            // verify required parameter 'flowBulkUpdateRequest' is not null or undefined
+            assertParamExists('bulkUpdateFlows', 'flowBulkUpdateRequest', flowBulkUpdateRequest)
+            const localVarPath = `/v2/flows/update`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(flowBulkUpdateRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary Cancel Flow Session
          * @param {string} sessionId 
          * @param {*} [options] Override http request option.
@@ -30898,6 +40442,46 @@ export const FlowsApiAxiosParamCreator = function (configuration?: Configuration
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Fire Chat Hook
+         * @param {string} sessionId 
+         * @param {FlowSessionHookRequest} flowSessionHookRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        fireChatHook: async (sessionId: string, flowSessionHookRequest: FlowSessionHookRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'sessionId' is not null or undefined
+            assertParamExists('fireChatHook', 'sessionId', sessionId)
+            // verify required parameter 'flowSessionHookRequest' is not null or undefined
+            assertParamExists('fireChatHook', 'flowSessionHookRequest', flowSessionHookRequest)
+            const localVarPath = `/v2/flows/sessions/{session_id}/hook`
+                .replace(`{${"session_id"}}`, encodeURIComponent(String(sessionId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(flowSessionHookRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -32003,6 +41587,46 @@ export const FlowsApiAxiosParamCreator = function (configuration?: Configuration
         },
         /**
          * 
+         * @summary Update Session Variables
+         * @param {string} sessionId 
+         * @param {FlowSessionVariablesRequest} flowSessionVariablesRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateSessionVariables: async (sessionId: string, flowSessionVariablesRequest: FlowSessionVariablesRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'sessionId' is not null or undefined
+            assertParamExists('updateSessionVariables', 'sessionId', sessionId)
+            // verify required parameter 'flowSessionVariablesRequest' is not null or undefined
+            assertParamExists('updateSessionVariables', 'flowSessionVariablesRequest', flowSessionVariablesRequest)
+            const localVarPath = `/v2/flows/sessions/{session_id}/variables`
+                .replace(`{${"session_id"}}`, encodeURIComponent(String(sessionId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(flowSessionVariablesRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary Upload Attachments
          * @param {string} sessionId 
          * @param {string} file 
@@ -32056,6 +41680,34 @@ export const FlowsApiAxiosParamCreator = function (configuration?: Configuration
 export const FlowsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = FlowsApiAxiosParamCreator(configuration)
     return {
+        /**
+         * 
+         * @summary Bulk Delete Flows
+         * @param {string} workspaceId 
+         * @param {FlowBulkDeleteRequest} flowBulkDeleteRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async bulkDeleteFlows(workspaceId: string, flowBulkDeleteRequest: FlowBulkDeleteRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Completed>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.bulkDeleteFlows(workspaceId, flowBulkDeleteRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FlowsApi.bulkDeleteFlows']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Bulk Update Flows
+         * @param {string} workspaceId 
+         * @param {FlowBulkUpdateRequest} flowBulkUpdateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async bulkUpdateFlows(workspaceId: string, flowBulkUpdateRequest: FlowBulkUpdateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Completed>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.bulkUpdateFlows(workspaceId, flowBulkUpdateRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FlowsApi.bulkUpdateFlows']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
         /**
          * 
          * @summary Cancel Flow Session
@@ -32241,6 +41893,20 @@ export const FlowsApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @summary Fire Chat Hook
+         * @param {string} sessionId 
+         * @param {FlowSessionHookRequest} flowSessionHookRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async fireChatHook(sessionId: string, flowSessionHookRequest: FlowSessionHookRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FlowSessionInvocationResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.fireChatHook(sessionId, flowSessionHookRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FlowsApi.fireChatHook']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @summary Generate Commit Message
          * @param {string} flowId 
          * @param {string} workspaceId 
@@ -32301,7 +41967,7 @@ export const FlowsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getAttachments(sessionId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<FlowSessionAttachmentResponse>>> {
+        async getAttachments(sessionId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<InhouseAttachment>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getAttachments(sessionId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['FlowsApi.getAttachments']?.[localVarOperationServerIndex]?.url;
@@ -32569,13 +42235,27 @@ export const FlowsApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @summary Update Session Variables
+         * @param {string} sessionId 
+         * @param {FlowSessionVariablesRequest} flowSessionVariablesRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async updateSessionVariables(sessionId: string, flowSessionVariablesRequest: FlowSessionVariablesRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FlowSessionVariablesResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateSessionVariables(sessionId, flowSessionVariablesRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FlowsApi.updateSessionVariables']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @summary Upload Attachments
          * @param {string} sessionId 
          * @param {string} file 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async uploadAttachments(sessionId: string, file: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FlowSessionAttachmentResponse>> {
+        async uploadAttachments(sessionId: string, file: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<InhouseAttachment>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.uploadAttachments(sessionId, file, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['FlowsApi.uploadAttachments']?.[localVarOperationServerIndex]?.url;
@@ -32591,6 +42271,26 @@ export const FlowsApiFp = function(configuration?: Configuration) {
 export const FlowsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = FlowsApiFp(configuration)
     return {
+        /**
+         * 
+         * @summary Bulk Delete Flows
+         * @param {FlowsApiBulkDeleteFlowsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkDeleteFlows(requestParameters: FlowsApiBulkDeleteFlowsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed> {
+            return localVarFp.bulkDeleteFlows(requestParameters.workspaceId, requestParameters.flowBulkDeleteRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Bulk Update Flows
+         * @param {FlowsApiBulkUpdateFlowsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkUpdateFlows(requestParameters: FlowsApiBulkUpdateFlowsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed> {
+            return localVarFp.bulkUpdateFlows(requestParameters.workspaceId, requestParameters.flowBulkUpdateRequest, options).then((request) => request(axios, basePath));
+        },
         /**
          * 
          * @summary Cancel Flow Session
@@ -32723,6 +42423,16 @@ export const FlowsApiFactory = function (configuration?: Configuration, basePath
         },
         /**
          * 
+         * @summary Fire Chat Hook
+         * @param {FlowsApiFireChatHookRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        fireChatHook(requestParameters: FlowsApiFireChatHookRequest, options?: RawAxiosRequestConfig): AxiosPromise<FlowSessionInvocationResponse> {
+            return localVarFp.fireChatHook(requestParameters.sessionId, requestParameters.flowSessionHookRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary Generate Commit Message
          * @param {FlowsApiGenerateCommitMessageRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -32767,7 +42477,7 @@ export const FlowsApiFactory = function (configuration?: Configuration, basePath
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getAttachments(requestParameters: FlowsApiGetAttachmentsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<FlowSessionAttachmentResponse>> {
+        getAttachments(requestParameters: FlowsApiGetAttachmentsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<InhouseAttachment>> {
             return localVarFp.getAttachments(requestParameters.sessionId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -32952,12 +42662,22 @@ export const FlowsApiFactory = function (configuration?: Configuration, basePath
         },
         /**
          * 
+         * @summary Update Session Variables
+         * @param {FlowsApiUpdateSessionVariablesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateSessionVariables(requestParameters: FlowsApiUpdateSessionVariablesRequest, options?: RawAxiosRequestConfig): AxiosPromise<FlowSessionVariablesResponse> {
+            return localVarFp.updateSessionVariables(requestParameters.sessionId, requestParameters.flowSessionVariablesRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary Upload Attachments
          * @param {FlowsApiUploadAttachmentsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        uploadAttachments(requestParameters: FlowsApiUploadAttachmentsRequest, options?: RawAxiosRequestConfig): AxiosPromise<FlowSessionAttachmentResponse> {
+        uploadAttachments(requestParameters: FlowsApiUploadAttachmentsRequest, options?: RawAxiosRequestConfig): AxiosPromise<InhouseAttachment> {
             return localVarFp.uploadAttachments(requestParameters.sessionId, requestParameters.file, options).then((request) => request(axios, basePath));
         },
     };
@@ -32969,6 +42689,26 @@ export const FlowsApiFactory = function (configuration?: Configuration, basePath
  * @interface FlowsApi
  */
 export interface FlowsApiInterface {
+    /**
+     * 
+     * @summary Bulk Delete Flows
+     * @param {FlowsApiBulkDeleteFlowsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof FlowsApiInterface
+     */
+    bulkDeleteFlows(requestParameters: FlowsApiBulkDeleteFlowsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed>;
+
+    /**
+     * 
+     * @summary Bulk Update Flows
+     * @param {FlowsApiBulkUpdateFlowsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof FlowsApiInterface
+     */
+    bulkUpdateFlows(requestParameters: FlowsApiBulkUpdateFlowsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed>;
+
     /**
      * 
      * @summary Cancel Flow Session
@@ -33101,6 +42841,16 @@ export interface FlowsApiInterface {
 
     /**
      * 
+     * @summary Fire Chat Hook
+     * @param {FlowsApiFireChatHookRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof FlowsApiInterface
+     */
+    fireChatHook(requestParameters: FlowsApiFireChatHookRequest, options?: RawAxiosRequestConfig): AxiosPromise<FlowSessionInvocationResponse>;
+
+    /**
+     * 
      * @summary Generate Commit Message
      * @param {FlowsApiGenerateCommitMessageRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -33146,7 +42896,7 @@ export interface FlowsApiInterface {
      * @throws {RequiredError}
      * @memberof FlowsApiInterface
      */
-    getAttachments(requestParameters: FlowsApiGetAttachmentsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<FlowSessionAttachmentResponse>>;
+    getAttachments(requestParameters: FlowsApiGetAttachmentsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<InhouseAttachment>>;
 
     /**
      * 
@@ -33330,14 +43080,66 @@ export interface FlowsApiInterface {
 
     /**
      * 
+     * @summary Update Session Variables
+     * @param {FlowsApiUpdateSessionVariablesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof FlowsApiInterface
+     */
+    updateSessionVariables(requestParameters: FlowsApiUpdateSessionVariablesRequest, options?: RawAxiosRequestConfig): AxiosPromise<FlowSessionVariablesResponse>;
+
+    /**
+     * 
      * @summary Upload Attachments
      * @param {FlowsApiUploadAttachmentsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof FlowsApiInterface
      */
-    uploadAttachments(requestParameters: FlowsApiUploadAttachmentsRequest, options?: RawAxiosRequestConfig): AxiosPromise<FlowSessionAttachmentResponse>;
+    uploadAttachments(requestParameters: FlowsApiUploadAttachmentsRequest, options?: RawAxiosRequestConfig): AxiosPromise<InhouseAttachment>;
 
+}
+
+/**
+ * Request parameters for bulkDeleteFlows operation in FlowsApi.
+ * @export
+ * @interface FlowsApiBulkDeleteFlowsRequest
+ */
+export interface FlowsApiBulkDeleteFlowsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof FlowsApiBulkDeleteFlows
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {FlowBulkDeleteRequest}
+     * @memberof FlowsApiBulkDeleteFlows
+     */
+    readonly flowBulkDeleteRequest: FlowBulkDeleteRequest
+}
+
+/**
+ * Request parameters for bulkUpdateFlows operation in FlowsApi.
+ * @export
+ * @interface FlowsApiBulkUpdateFlowsRequest
+ */
+export interface FlowsApiBulkUpdateFlowsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof FlowsApiBulkUpdateFlows
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {FlowBulkUpdateRequest}
+     * @memberof FlowsApiBulkUpdateFlows
+     */
+    readonly flowBulkUpdateRequest: FlowBulkUpdateRequest
 }
 
 /**
@@ -33618,6 +43420,27 @@ export interface FlowsApiExecuteFlowCronRequest {
      * @memberof FlowsApiExecuteFlowCron
      */
     readonly workspaceId: string
+}
+
+/**
+ * Request parameters for fireChatHook operation in FlowsApi.
+ * @export
+ * @interface FlowsApiFireChatHookRequest
+ */
+export interface FlowsApiFireChatHookRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof FlowsApiFireChatHook
+     */
+    readonly sessionId: string
+
+    /**
+     * 
+     * @type {FlowSessionHookRequest}
+     * @memberof FlowsApiFireChatHook
+     */
+    readonly flowSessionHookRequest: FlowSessionHookRequest
 }
 
 /**
@@ -34139,6 +43962,27 @@ export interface FlowsApiUpdateFlowCronRequest {
 }
 
 /**
+ * Request parameters for updateSessionVariables operation in FlowsApi.
+ * @export
+ * @interface FlowsApiUpdateSessionVariablesRequest
+ */
+export interface FlowsApiUpdateSessionVariablesRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof FlowsApiUpdateSessionVariables
+     */
+    readonly sessionId: string
+
+    /**
+     * 
+     * @type {FlowSessionVariablesRequest}
+     * @memberof FlowsApiUpdateSessionVariables
+     */
+    readonly flowSessionVariablesRequest: FlowSessionVariablesRequest
+}
+
+/**
  * Request parameters for uploadAttachments operation in FlowsApi.
  * @export
  * @interface FlowsApiUploadAttachmentsRequest
@@ -34166,6 +44010,30 @@ export interface FlowsApiUploadAttachmentsRequest {
  * @extends {BaseAPI}
  */
 export class FlowsApi extends BaseAPI implements FlowsApiInterface {
+    /**
+     * 
+     * @summary Bulk Delete Flows
+     * @param {FlowsApiBulkDeleteFlowsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof FlowsApi
+     */
+    public bulkDeleteFlows(requestParameters: FlowsApiBulkDeleteFlowsRequest, options?: RawAxiosRequestConfig) {
+        return FlowsApiFp(this.configuration).bulkDeleteFlows(requestParameters.workspaceId, requestParameters.flowBulkDeleteRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Bulk Update Flows
+     * @param {FlowsApiBulkUpdateFlowsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof FlowsApi
+     */
+    public bulkUpdateFlows(requestParameters: FlowsApiBulkUpdateFlowsRequest, options?: RawAxiosRequestConfig) {
+        return FlowsApiFp(this.configuration).bulkUpdateFlows(requestParameters.workspaceId, requestParameters.flowBulkUpdateRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * 
      * @summary Cancel Flow Session
@@ -34320,6 +44188,18 @@ export class FlowsApi extends BaseAPI implements FlowsApiInterface {
      */
     public executeFlowCron(requestParameters: FlowsApiExecuteFlowCronRequest, options?: RawAxiosRequestConfig) {
         return FlowsApiFp(this.configuration).executeFlowCron(requestParameters.cronId, requestParameters.flowId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Fire Chat Hook
+     * @param {FlowsApiFireChatHookRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof FlowsApi
+     */
+    public fireChatHook(requestParameters: FlowsApiFireChatHookRequest, options?: RawAxiosRequestConfig) {
+        return FlowsApiFp(this.configuration).fireChatHook(requestParameters.sessionId, requestParameters.flowSessionHookRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -34599,6 +44479,18 @@ export class FlowsApi extends BaseAPI implements FlowsApiInterface {
 
     /**
      * 
+     * @summary Update Session Variables
+     * @param {FlowsApiUpdateSessionVariablesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof FlowsApi
+     */
+    public updateSessionVariables(requestParameters: FlowsApiUpdateSessionVariablesRequest, options?: RawAxiosRequestConfig) {
+        return FlowsApiFp(this.configuration).updateSessionVariables(requestParameters.sessionId, requestParameters.flowSessionVariablesRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @summary Upload Attachments
      * @param {FlowsApiUploadAttachmentsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -34607,6 +44499,146 @@ export class FlowsApi extends BaseAPI implements FlowsApiInterface {
      */
     public uploadAttachments(requestParameters: FlowsApiUploadAttachmentsRequest, options?: RawAxiosRequestConfig) {
         return FlowsApiFp(this.configuration).uploadAttachments(requestParameters.sessionId, requestParameters.file, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+
+
+/**
+ * GatewayApi - axios parameter creator
+ * @export
+ */
+export const GatewayApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * Resolves a temporary token issued by an AI agent when a required integration is missing.  Returns the workspace and slug so the frontend can redirect to the integration setup page.
+         * @summary Resolve an integration gateway token
+         * @param {string} token 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resolveIntegrationGatewayToken: async (token: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'token' is not null or undefined
+            assertParamExists('resolveIntegrationGatewayToken', 'token', token)
+            const localVarPath = `/v2/integrations/integrate/gateway/{token}`
+                .replace(`{${"token"}}`, encodeURIComponent(String(token)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * GatewayApi - functional programming interface
+ * @export
+ */
+export const GatewayApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = GatewayApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * Resolves a temporary token issued by an AI agent when a required integration is missing.  Returns the workspace and slug so the frontend can redirect to the integration setup page.
+         * @summary Resolve an integration gateway token
+         * @param {string} token 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async resolveIntegrationGatewayToken(token: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IntegrationGatewayResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.resolveIntegrationGatewayToken(token, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GatewayApi.resolveIntegrationGatewayToken']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * GatewayApi - factory interface
+ * @export
+ */
+export const GatewayApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = GatewayApiFp(configuration)
+    return {
+        /**
+         * Resolves a temporary token issued by an AI agent when a required integration is missing.  Returns the workspace and slug so the frontend can redirect to the integration setup page.
+         * @summary Resolve an integration gateway token
+         * @param {GatewayApiResolveIntegrationGatewayTokenRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resolveIntegrationGatewayToken(requestParameters: GatewayApiResolveIntegrationGatewayTokenRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationGatewayResponse> {
+            return localVarFp.resolveIntegrationGatewayToken(requestParameters.token, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * GatewayApi - interface
+ * @export
+ * @interface GatewayApi
+ */
+export interface GatewayApiInterface {
+    /**
+     * Resolves a temporary token issued by an AI agent when a required integration is missing.  Returns the workspace and slug so the frontend can redirect to the integration setup page.
+     * @summary Resolve an integration gateway token
+     * @param {GatewayApiResolveIntegrationGatewayTokenRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GatewayApiInterface
+     */
+    resolveIntegrationGatewayToken(requestParameters: GatewayApiResolveIntegrationGatewayTokenRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationGatewayResponse>;
+
+}
+
+/**
+ * Request parameters for resolveIntegrationGatewayToken operation in GatewayApi.
+ * @export
+ * @interface GatewayApiResolveIntegrationGatewayTokenRequest
+ */
+export interface GatewayApiResolveIntegrationGatewayTokenRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof GatewayApiResolveIntegrationGatewayToken
+     */
+    readonly token: string
+}
+
+/**
+ * GatewayApi - object-oriented interface
+ * @export
+ * @class GatewayApi
+ * @extends {BaseAPI}
+ */
+export class GatewayApi extends BaseAPI implements GatewayApiInterface {
+    /**
+     * Resolves a temporary token issued by an AI agent when a required integration is missing.  Returns the workspace and slug so the frontend can redirect to the integration setup page.
+     * @summary Resolve an integration gateway token
+     * @param {GatewayApiResolveIntegrationGatewayTokenRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GatewayApi
+     */
+    public resolveIntegrationGatewayToken(requestParameters: GatewayApiResolveIntegrationGatewayTokenRequest, options?: RawAxiosRequestConfig) {
+        return GatewayApiFp(this.configuration).resolveIntegrationGatewayToken(requestParameters.token, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
@@ -35029,6 +45061,47 @@ export const GoogleApiAxiosParamCreator = function (configuration?: Configuratio
     return {
         /**
          * 
+         * @summary Get Allowed Directories
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAllowedDirectories: async (workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('getAllowedDirectories', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/integrations/google/allowed_directories`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary Get Calendars
          * @param {string} workspaceId 
          * @param {*} [options] Override http request option.
@@ -35038,6 +45111,47 @@ export const GoogleApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'workspaceId' is not null or undefined
             assertParamExists('getCalendars', 'workspaceId', workspaceId)
             const localVarPath = `/v2/integrations/google/calendar`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Get Drive Folders
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDriveFolders: async (workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('getDriveFolders', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/integrations/google/drive_folders`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -35154,6 +45268,53 @@ export const GoogleApiAxiosParamCreator = function (configuration?: Configuratio
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * 
+         * @summary Update Allowed Directories
+         * @param {string} workspaceId 
+         * @param {GoogleAllowedDirectoriesRequest} googleAllowedDirectoriesRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateAllowedDirectories: async (workspaceId: string, googleAllowedDirectoriesRequest: GoogleAllowedDirectoriesRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('updateAllowedDirectories', 'workspaceId', workspaceId)
+            // verify required parameter 'googleAllowedDirectoriesRequest' is not null or undefined
+            assertParamExists('updateAllowedDirectories', 'googleAllowedDirectoriesRequest', googleAllowedDirectoriesRequest)
+            const localVarPath = `/v2/integrations/google/allowed_directories`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(googleAllowedDirectoriesRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -35166,6 +45327,19 @@ export const GoogleApiFp = function(configuration?: Configuration) {
     return {
         /**
          * 
+         * @summary Get Allowed Directories
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAllowedDirectories(workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GoogleAllowedDirectoriesResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAllowedDirectories(workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GoogleApi.getAllowedDirectories']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @summary Get Calendars
          * @param {string} workspaceId 
          * @param {*} [options] Override http request option.
@@ -35175,6 +45349,19 @@ export const GoogleApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getCalendars(workspaceId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['GoogleApi.getCalendars']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Get Drive Folders
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getDriveFolders(workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GoogleDriveFoldersResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getDriveFolders(workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GoogleApi.getDriveFolders']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -35204,6 +45391,20 @@ export const GoogleApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['GoogleApi.getSheets']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * 
+         * @summary Update Allowed Directories
+         * @param {string} workspaceId 
+         * @param {GoogleAllowedDirectoriesRequest} googleAllowedDirectoriesRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async updateAllowedDirectories(workspaceId: string, googleAllowedDirectoriesRequest: GoogleAllowedDirectoriesRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GoogleAllowedDirectoriesResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateAllowedDirectories(workspaceId, googleAllowedDirectoriesRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GoogleApi.updateAllowedDirectories']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -35216,6 +45417,16 @@ export const GoogleApiFactory = function (configuration?: Configuration, basePat
     return {
         /**
          * 
+         * @summary Get Allowed Directories
+         * @param {GoogleApiGetAllowedDirectoriesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAllowedDirectories(requestParameters: GoogleApiGetAllowedDirectoriesRequest, options?: RawAxiosRequestConfig): AxiosPromise<GoogleAllowedDirectoriesResponse> {
+            return localVarFp.getAllowedDirectories(requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary Get Calendars
          * @param {GoogleApiGetCalendarsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -35223,6 +45434,16 @@ export const GoogleApiFactory = function (configuration?: Configuration, basePat
          */
         getCalendars(requestParameters: GoogleApiGetCalendarsRequest, options?: RawAxiosRequestConfig): AxiosPromise<GoogleCalendarsResponse> {
             return localVarFp.getCalendars(requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Get Drive Folders
+         * @param {GoogleApiGetDriveFoldersRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDriveFolders(requestParameters: GoogleApiGetDriveFoldersRequest, options?: RawAxiosRequestConfig): AxiosPromise<GoogleDriveFoldersResponse> {
+            return localVarFp.getDriveFolders(requestParameters.workspaceId, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -35244,6 +45465,16 @@ export const GoogleApiFactory = function (configuration?: Configuration, basePat
         getSheets(requestParameters: GoogleApiGetSheetsRequest, options?: RawAxiosRequestConfig): AxiosPromise<GoogleSheetsResponse> {
             return localVarFp.getSheets(requestParameters.documentId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
         },
+        /**
+         * 
+         * @summary Update Allowed Directories
+         * @param {GoogleApiUpdateAllowedDirectoriesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateAllowedDirectories(requestParameters: GoogleApiUpdateAllowedDirectoriesRequest, options?: RawAxiosRequestConfig): AxiosPromise<GoogleAllowedDirectoriesResponse> {
+            return localVarFp.updateAllowedDirectories(requestParameters.workspaceId, requestParameters.googleAllowedDirectoriesRequest, options).then((request) => request(axios, basePath));
+        },
     };
 };
 
@@ -35255,6 +45486,16 @@ export const GoogleApiFactory = function (configuration?: Configuration, basePat
 export interface GoogleApiInterface {
     /**
      * 
+     * @summary Get Allowed Directories
+     * @param {GoogleApiGetAllowedDirectoriesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GoogleApiInterface
+     */
+    getAllowedDirectories(requestParameters: GoogleApiGetAllowedDirectoriesRequest, options?: RawAxiosRequestConfig): AxiosPromise<GoogleAllowedDirectoriesResponse>;
+
+    /**
+     * 
      * @summary Get Calendars
      * @param {GoogleApiGetCalendarsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -35262,6 +45503,16 @@ export interface GoogleApiInterface {
      * @memberof GoogleApiInterface
      */
     getCalendars(requestParameters: GoogleApiGetCalendarsRequest, options?: RawAxiosRequestConfig): AxiosPromise<GoogleCalendarsResponse>;
+
+    /**
+     * 
+     * @summary Get Drive Folders
+     * @param {GoogleApiGetDriveFoldersRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GoogleApiInterface
+     */
+    getDriveFolders(requestParameters: GoogleApiGetDriveFoldersRequest, options?: RawAxiosRequestConfig): AxiosPromise<GoogleDriveFoldersResponse>;
 
     /**
      * 
@@ -35283,6 +45534,30 @@ export interface GoogleApiInterface {
      */
     getSheets(requestParameters: GoogleApiGetSheetsRequest, options?: RawAxiosRequestConfig): AxiosPromise<GoogleSheetsResponse>;
 
+    /**
+     * 
+     * @summary Update Allowed Directories
+     * @param {GoogleApiUpdateAllowedDirectoriesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GoogleApiInterface
+     */
+    updateAllowedDirectories(requestParameters: GoogleApiUpdateAllowedDirectoriesRequest, options?: RawAxiosRequestConfig): AxiosPromise<GoogleAllowedDirectoriesResponse>;
+
+}
+
+/**
+ * Request parameters for getAllowedDirectories operation in GoogleApi.
+ * @export
+ * @interface GoogleApiGetAllowedDirectoriesRequest
+ */
+export interface GoogleApiGetAllowedDirectoriesRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof GoogleApiGetAllowedDirectories
+     */
+    readonly workspaceId: string
 }
 
 /**
@@ -35295,6 +45570,20 @@ export interface GoogleApiGetCalendarsRequest {
      * 
      * @type {string}
      * @memberof GoogleApiGetCalendars
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for getDriveFolders operation in GoogleApi.
+ * @export
+ * @interface GoogleApiGetDriveFoldersRequest
+ */
+export interface GoogleApiGetDriveFoldersRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof GoogleApiGetDriveFolders
      */
     readonly workspaceId: string
 }
@@ -35335,12 +45624,45 @@ export interface GoogleApiGetSheetsRequest {
 }
 
 /**
+ * Request parameters for updateAllowedDirectories operation in GoogleApi.
+ * @export
+ * @interface GoogleApiUpdateAllowedDirectoriesRequest
+ */
+export interface GoogleApiUpdateAllowedDirectoriesRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof GoogleApiUpdateAllowedDirectories
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {GoogleAllowedDirectoriesRequest}
+     * @memberof GoogleApiUpdateAllowedDirectories
+     */
+    readonly googleAllowedDirectoriesRequest: GoogleAllowedDirectoriesRequest
+}
+
+/**
  * GoogleApi - object-oriented interface
  * @export
  * @class GoogleApi
  * @extends {BaseAPI}
  */
 export class GoogleApi extends BaseAPI implements GoogleApiInterface {
+    /**
+     * 
+     * @summary Get Allowed Directories
+     * @param {GoogleApiGetAllowedDirectoriesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GoogleApi
+     */
+    public getAllowedDirectories(requestParameters: GoogleApiGetAllowedDirectoriesRequest, options?: RawAxiosRequestConfig) {
+        return GoogleApiFp(this.configuration).getAllowedDirectories(requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * 
      * @summary Get Calendars
@@ -35351,6 +45673,18 @@ export class GoogleApi extends BaseAPI implements GoogleApiInterface {
      */
     public getCalendars(requestParameters: GoogleApiGetCalendarsRequest, options?: RawAxiosRequestConfig) {
         return GoogleApiFp(this.configuration).getCalendars(requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Get Drive Folders
+     * @param {GoogleApiGetDriveFoldersRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GoogleApi
+     */
+    public getDriveFolders(requestParameters: GoogleApiGetDriveFoldersRequest, options?: RawAxiosRequestConfig) {
+        return GoogleApiFp(this.configuration).getDriveFolders(requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -35375,6 +45709,18 @@ export class GoogleApi extends BaseAPI implements GoogleApiInterface {
      */
     public getSheets(requestParameters: GoogleApiGetSheetsRequest, options?: RawAxiosRequestConfig) {
         return GoogleApiFp(this.configuration).getSheets(requestParameters.documentId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Update Allowed Directories
+     * @param {GoogleApiUpdateAllowedDirectoriesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GoogleApi
+     */
+    public updateAllowedDirectories(requestParameters: GoogleApiUpdateAllowedDirectoriesRequest, options?: RawAxiosRequestConfig) {
+        return GoogleApiFp(this.configuration).updateAllowedDirectories(requestParameters.workspaceId, requestParameters.googleAllowedDirectoriesRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
@@ -38191,6 +48537,227 @@ export const IntegrationsApiAxiosParamCreator = function (configuration?: Config
         },
         /**
          * 
+         * @summary Get Allowed Directories
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAllowedDirectories: async (workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('getAllowedDirectories', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/integrations/google/allowed_directories`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Get Asana Project Tasks
+         * @param {string} integrationId 
+         * @param {string} projectGid 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAsanaProjectTasks: async (integrationId: string, projectGid: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'integrationId' is not null or undefined
+            assertParamExists('getAsanaProjectTasks', 'integrationId', integrationId)
+            // verify required parameter 'projectGid' is not null or undefined
+            assertParamExists('getAsanaProjectTasks', 'projectGid', projectGid)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('getAsanaProjectTasks', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/integrations/asana/{integration_id}/projects/{project_gid}/tasks`
+                .replace(`{${"integration_id"}}`, encodeURIComponent(String(integrationId)))
+                .replace(`{${"project_gid"}}`, encodeURIComponent(String(projectGid)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Get Asana Projects
+         * @param {string} integrationId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAsanaProjects: async (integrationId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'integrationId' is not null or undefined
+            assertParamExists('getAsanaProjects', 'integrationId', integrationId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('getAsanaProjects', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/integrations/asana/{integration_id}/projects`
+                .replace(`{${"integration_id"}}`, encodeURIComponent(String(integrationId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Get Asana Users
+         * @param {string} integrationId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAsanaUsers: async (integrationId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'integrationId' is not null or undefined
+            assertParamExists('getAsanaUsers', 'integrationId', integrationId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('getAsanaUsers', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/integrations/asana/{integration_id}/users`
+                .replace(`{${"integration_id"}}`, encodeURIComponent(String(integrationId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Get Asana Workspaces
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAsanaWorkspaces: async (workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('getAsanaWorkspaces', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/integrations/asana/`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary Get Branches
          * @param {string} workspaceId 
          * @param {string} projectId 
@@ -38420,6 +48987,47 @@ export const IntegrationsApiAxiosParamCreator = function (configuration?: Config
             // verify required parameter 'workspaceId' is not null or undefined
             assertParamExists('getConfluenceSpaces', 'workspaceId', workspaceId)
             const localVarPath = `/v2/integrations/atlassian/confluence/spaces`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Get Drive Folders
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDriveFolders: async (workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('getDriveFolders', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/integrations/google/drive_folders`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -38789,6 +49397,47 @@ export const IntegrationsApiAxiosParamCreator = function (configuration?: Config
         },
         /**
          * 
+         * @summary Get Powerbi Workspaces
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPowerbiWorkspaces: async (workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('getPowerbiWorkspaces', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/integrations/powerbi/workspaces`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary Get Profile Information
          * @param {string} workspaceId 
          * @param {*} [options] Override http request option.
@@ -39001,10 +49650,11 @@ export const IntegrationsApiAxiosParamCreator = function (configuration?: Config
          * @summary Get Slack Channels
          * @param {string} slackTeamId 
          * @param {string} workspaceId 
+         * @param {string | null} [types] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getSlackChannels: async (slackTeamId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getSlackChannels: async (slackTeamId: string, workspaceId: string, types?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'slackTeamId' is not null or undefined
             assertParamExists('getSlackChannels', 'slackTeamId', slackTeamId)
             // verify required parameter 'workspaceId' is not null or undefined
@@ -39028,6 +49678,10 @@ export const IntegrationsApiAxiosParamCreator = function (configuration?: Config
 
             if (workspaceId !== undefined) {
                 localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+            if (types !== undefined) {
+                localVarQueryParameter['types'] = types;
             }
 
 
@@ -39530,6 +50184,40 @@ export const IntegrationsApiAxiosParamCreator = function (configuration?: Config
             };
         },
         /**
+         * Resolves a temporary token issued by an AI agent when a required integration is missing.  Returns the workspace and slug so the frontend can redirect to the integration setup page.
+         * @summary Resolve an integration gateway token
+         * @param {string} token 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resolveIntegrationGatewayToken: async (token: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'token' is not null or undefined
+            assertParamExists('resolveIntegrationGatewayToken', 'token', token)
+            const localVarPath = `/v2/integrations/integrate/gateway/{token}`
+                .replace(`{${"token"}}`, encodeURIComponent(String(token)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * 
          * @summary Search Integrations
          * @param {IntegrationSlug} slug 
@@ -39752,6 +50440,53 @@ export const IntegrationsApiAxiosParamCreator = function (configuration?: Config
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * 
+         * @summary Update Allowed Directories
+         * @param {string} workspaceId 
+         * @param {GoogleAllowedDirectoriesRequest} googleAllowedDirectoriesRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateAllowedDirectories: async (workspaceId: string, googleAllowedDirectoriesRequest: GoogleAllowedDirectoriesRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('updateAllowedDirectories', 'workspaceId', workspaceId)
+            // verify required parameter 'googleAllowedDirectoriesRequest' is not null or undefined
+            assertParamExists('updateAllowedDirectories', 'googleAllowedDirectoriesRequest', googleAllowedDirectoriesRequest)
+            const localVarPath = `/v2/integrations/google/allowed_directories`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(googleAllowedDirectoriesRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -39923,6 +50658,75 @@ export const IntegrationsApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @summary Get Allowed Directories
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAllowedDirectories(workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GoogleAllowedDirectoriesResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAllowedDirectories(workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IntegrationsApi.getAllowedDirectories']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Get Asana Project Tasks
+         * @param {string} integrationId 
+         * @param {string} projectGid 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAsanaProjectTasks(integrationId: string, projectGid: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<AsanaTaskResponse>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAsanaProjectTasks(integrationId, projectGid, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IntegrationsApi.getAsanaProjectTasks']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Get Asana Projects
+         * @param {string} integrationId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAsanaProjects(integrationId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<AsanaProjectResponse>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAsanaProjects(integrationId, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IntegrationsApi.getAsanaProjects']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Get Asana Users
+         * @param {string} integrationId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAsanaUsers(integrationId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<AsanaUserResponse>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAsanaUsers(integrationId, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IntegrationsApi.getAsanaUsers']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Get Asana Workspaces
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAsanaWorkspaces(workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<AsanaWorkspaceResponse>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAsanaWorkspaces(workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IntegrationsApi.getAsanaWorkspaces']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @summary Get Branches
          * @param {string} workspaceId 
          * @param {string} projectId 
@@ -40000,6 +50804,19 @@ export const IntegrationsApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getConfluenceSpaces(workspaceId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['IntegrationsApi.getConfluenceSpaces']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Get Drive Folders
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getDriveFolders(workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GoogleDriveFoldersResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getDriveFolders(workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IntegrationsApi.getDriveFolders']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -40112,6 +50929,19 @@ export const IntegrationsApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @summary Get Powerbi Workspaces
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getPowerbiWorkspaces(workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PowerBIWorkspacesResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getPowerbiWorkspaces(workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IntegrationsApi.getPowerbiWorkspaces']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @summary Get Profile Information
          * @param {string} workspaceId 
          * @param {*} [options] Override http request option.
@@ -40181,11 +51011,12 @@ export const IntegrationsApiFp = function(configuration?: Configuration) {
          * @summary Get Slack Channels
          * @param {string} slackTeamId 
          * @param {string} workspaceId 
+         * @param {string | null} [types] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getSlackChannels(slackTeamId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<SlackChannelResponse>>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getSlackChannels(slackTeamId, workspaceId, options);
+        async getSlackChannels(slackTeamId: string, workspaceId: string, types?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<SlackChannelResponse>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getSlackChannels(slackTeamId, workspaceId, types, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['IntegrationsApi.getSlackChannels']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -40348,6 +51179,19 @@ export const IntegrationsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Resolves a temporary token issued by an AI agent when a required integration is missing.  Returns the workspace and slug so the frontend can redirect to the integration setup page.
+         * @summary Resolve an integration gateway token
+         * @param {string} token 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async resolveIntegrationGatewayToken(token: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IntegrationGatewayResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.resolveIntegrationGatewayToken(token, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IntegrationsApi.resolveIntegrationGatewayToken']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * 
          * @summary Search Integrations
          * @param {IntegrationSlug} slug 
@@ -40415,6 +51259,20 @@ export const IntegrationsApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.updateAdminConsent(workspaceId, integrationId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['IntegrationsApi.updateAdminConsent']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Update Allowed Directories
+         * @param {string} workspaceId 
+         * @param {GoogleAllowedDirectoriesRequest} googleAllowedDirectoriesRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async updateAllowedDirectories(workspaceId: string, googleAllowedDirectoriesRequest: GoogleAllowedDirectoriesRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GoogleAllowedDirectoriesResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateAllowedDirectories(workspaceId, googleAllowedDirectoriesRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IntegrationsApi.updateAllowedDirectories']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
@@ -40546,6 +51404,56 @@ export const IntegrationsApiFactory = function (configuration?: Configuration, b
         },
         /**
          * 
+         * @summary Get Allowed Directories
+         * @param {IntegrationsApiGetAllowedDirectoriesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAllowedDirectories(requestParameters: IntegrationsApiGetAllowedDirectoriesRequest, options?: RawAxiosRequestConfig): AxiosPromise<GoogleAllowedDirectoriesResponse> {
+            return localVarFp.getAllowedDirectories(requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Get Asana Project Tasks
+         * @param {IntegrationsApiGetAsanaProjectTasksRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAsanaProjectTasks(requestParameters: IntegrationsApiGetAsanaProjectTasksRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<AsanaTaskResponse>> {
+            return localVarFp.getAsanaProjectTasks(requestParameters.integrationId, requestParameters.projectGid, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Get Asana Projects
+         * @param {IntegrationsApiGetAsanaProjectsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAsanaProjects(requestParameters: IntegrationsApiGetAsanaProjectsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<AsanaProjectResponse>> {
+            return localVarFp.getAsanaProjects(requestParameters.integrationId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Get Asana Users
+         * @param {IntegrationsApiGetAsanaUsersRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAsanaUsers(requestParameters: IntegrationsApiGetAsanaUsersRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<AsanaUserResponse>> {
+            return localVarFp.getAsanaUsers(requestParameters.integrationId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Get Asana Workspaces
+         * @param {IntegrationsApiGetAsanaWorkspacesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAsanaWorkspaces(requestParameters: IntegrationsApiGetAsanaWorkspacesRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<AsanaWorkspaceResponse>> {
+            return localVarFp.getAsanaWorkspaces(requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary Get Branches
          * @param {IntegrationsApiGetBranchesRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -40603,6 +51511,16 @@ export const IntegrationsApiFactory = function (configuration?: Configuration, b
          */
         getConfluenceSpaces(requestParameters: IntegrationsApiGetConfluenceSpacesRequest, options?: RawAxiosRequestConfig): AxiosPromise<ConfluenceSpacesResponse> {
             return localVarFp.getConfluenceSpaces(requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Get Drive Folders
+         * @param {IntegrationsApiGetDriveFoldersRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDriveFolders(requestParameters: IntegrationsApiGetDriveFoldersRequest, options?: RawAxiosRequestConfig): AxiosPromise<GoogleDriveFoldersResponse> {
+            return localVarFp.getDriveFolders(requestParameters.workspaceId, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -40685,6 +51603,16 @@ export const IntegrationsApiFactory = function (configuration?: Configuration, b
         },
         /**
          * 
+         * @summary Get Powerbi Workspaces
+         * @param {IntegrationsApiGetPowerbiWorkspacesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPowerbiWorkspaces(requestParameters: IntegrationsApiGetPowerbiWorkspacesRequest, options?: RawAxiosRequestConfig): AxiosPromise<PowerBIWorkspacesResponse> {
+            return localVarFp.getPowerbiWorkspaces(requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary Get Profile Information
          * @param {IntegrationsApiGetProfileInformationRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -40741,7 +51669,7 @@ export const IntegrationsApiFactory = function (configuration?: Configuration, b
          * @throws {RequiredError}
          */
         getSlackChannels(requestParameters: IntegrationsApiGetSlackChannelsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<SlackChannelResponse>> {
-            return localVarFp.getSlackChannels(requestParameters.slackTeamId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+            return localVarFp.getSlackChannels(requestParameters.slackTeamId, requestParameters.workspaceId, requestParameters.types, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -40861,6 +51789,16 @@ export const IntegrationsApiFactory = function (configuration?: Configuration, b
             return localVarFp.messagingWebhookHead(options).then((request) => request(axios, basePath));
         },
         /**
+         * Resolves a temporary token issued by an AI agent when a required integration is missing.  Returns the workspace and slug so the frontend can redirect to the integration setup page.
+         * @summary Resolve an integration gateway token
+         * @param {IntegrationsApiResolveIntegrationGatewayTokenRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resolveIntegrationGatewayToken(requestParameters: IntegrationsApiResolveIntegrationGatewayTokenRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationGatewayResponse> {
+            return localVarFp.resolveIntegrationGatewayToken(requestParameters.token, options).then((request) => request(axios, basePath));
+        },
+        /**
          * 
          * @summary Search Integrations
          * @param {IntegrationsApiSearchIntegrationsRequest} requestParameters Request parameters.
@@ -40909,6 +51847,16 @@ export const IntegrationsApiFactory = function (configuration?: Configuration, b
          */
         updateAdminConsent(requestParameters: IntegrationsApiUpdateAdminConsentRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationDetailResponse> {
             return localVarFp.updateAdminConsent(requestParameters.workspaceId, requestParameters.integrationId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Update Allowed Directories
+         * @param {IntegrationsApiUpdateAllowedDirectoriesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateAllowedDirectories(requestParameters: IntegrationsApiUpdateAllowedDirectoriesRequest, options?: RawAxiosRequestConfig): AxiosPromise<GoogleAllowedDirectoriesResponse> {
+            return localVarFp.updateAllowedDirectories(requestParameters.workspaceId, requestParameters.googleAllowedDirectoriesRequest, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -41038,6 +51986,56 @@ export interface IntegrationsApiInterface {
 
     /**
      * 
+     * @summary Get Allowed Directories
+     * @param {IntegrationsApiGetAllowedDirectoriesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IntegrationsApiInterface
+     */
+    getAllowedDirectories(requestParameters: IntegrationsApiGetAllowedDirectoriesRequest, options?: RawAxiosRequestConfig): AxiosPromise<GoogleAllowedDirectoriesResponse>;
+
+    /**
+     * 
+     * @summary Get Asana Project Tasks
+     * @param {IntegrationsApiGetAsanaProjectTasksRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IntegrationsApiInterface
+     */
+    getAsanaProjectTasks(requestParameters: IntegrationsApiGetAsanaProjectTasksRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<AsanaTaskResponse>>;
+
+    /**
+     * 
+     * @summary Get Asana Projects
+     * @param {IntegrationsApiGetAsanaProjectsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IntegrationsApiInterface
+     */
+    getAsanaProjects(requestParameters: IntegrationsApiGetAsanaProjectsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<AsanaProjectResponse>>;
+
+    /**
+     * 
+     * @summary Get Asana Users
+     * @param {IntegrationsApiGetAsanaUsersRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IntegrationsApiInterface
+     */
+    getAsanaUsers(requestParameters: IntegrationsApiGetAsanaUsersRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<AsanaUserResponse>>;
+
+    /**
+     * 
+     * @summary Get Asana Workspaces
+     * @param {IntegrationsApiGetAsanaWorkspacesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IntegrationsApiInterface
+     */
+    getAsanaWorkspaces(requestParameters: IntegrationsApiGetAsanaWorkspacesRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<AsanaWorkspaceResponse>>;
+
+    /**
+     * 
      * @summary Get Branches
      * @param {IntegrationsApiGetBranchesRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -41095,6 +52093,16 @@ export interface IntegrationsApiInterface {
      * @memberof IntegrationsApiInterface
      */
     getConfluenceSpaces(requestParameters: IntegrationsApiGetConfluenceSpacesRequest, options?: RawAxiosRequestConfig): AxiosPromise<ConfluenceSpacesResponse>;
+
+    /**
+     * 
+     * @summary Get Drive Folders
+     * @param {IntegrationsApiGetDriveFoldersRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IntegrationsApiInterface
+     */
+    getDriveFolders(requestParameters: IntegrationsApiGetDriveFoldersRequest, options?: RawAxiosRequestConfig): AxiosPromise<GoogleDriveFoldersResponse>;
 
     /**
      * 
@@ -41174,6 +52182,16 @@ export interface IntegrationsApiInterface {
      * @memberof IntegrationsApiInterface
      */
     getPickerToken(requestParameters: IntegrationsApiGetPickerTokenRequest, options?: RawAxiosRequestConfig): AxiosPromise<GooglePickerTokenResponse>;
+
+    /**
+     * 
+     * @summary Get Powerbi Workspaces
+     * @param {IntegrationsApiGetPowerbiWorkspacesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IntegrationsApiInterface
+     */
+    getPowerbiWorkspaces(requestParameters: IntegrationsApiGetPowerbiWorkspacesRequest, options?: RawAxiosRequestConfig): AxiosPromise<PowerBIWorkspacesResponse>;
 
     /**
      * 
@@ -41353,6 +52371,16 @@ export interface IntegrationsApiInterface {
     messagingWebhookHead(options?: RawAxiosRequestConfig): AxiosPromise<any>;
 
     /**
+     * Resolves a temporary token issued by an AI agent when a required integration is missing.  Returns the workspace and slug so the frontend can redirect to the integration setup page.
+     * @summary Resolve an integration gateway token
+     * @param {IntegrationsApiResolveIntegrationGatewayTokenRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IntegrationsApiInterface
+     */
+    resolveIntegrationGatewayToken(requestParameters: IntegrationsApiResolveIntegrationGatewayTokenRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationGatewayResponse>;
+
+    /**
      * 
      * @summary Search Integrations
      * @param {IntegrationsApiSearchIntegrationsRequest} requestParameters Request parameters.
@@ -41401,6 +52429,16 @@ export interface IntegrationsApiInterface {
      * @memberof IntegrationsApiInterface
      */
     updateAdminConsent(requestParameters: IntegrationsApiUpdateAdminConsentRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationDetailResponse>;
+
+    /**
+     * 
+     * @summary Update Allowed Directories
+     * @param {IntegrationsApiUpdateAllowedDirectoriesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IntegrationsApiInterface
+     */
+    updateAllowedDirectories(requestParameters: IntegrationsApiUpdateAllowedDirectoriesRequest, options?: RawAxiosRequestConfig): AxiosPromise<GoogleAllowedDirectoriesResponse>;
 
 }
 
@@ -41573,6 +52611,104 @@ export interface IntegrationsApiGetAllIntegrationsRequest {
 }
 
 /**
+ * Request parameters for getAllowedDirectories operation in IntegrationsApi.
+ * @export
+ * @interface IntegrationsApiGetAllowedDirectoriesRequest
+ */
+export interface IntegrationsApiGetAllowedDirectoriesRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof IntegrationsApiGetAllowedDirectories
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for getAsanaProjectTasks operation in IntegrationsApi.
+ * @export
+ * @interface IntegrationsApiGetAsanaProjectTasksRequest
+ */
+export interface IntegrationsApiGetAsanaProjectTasksRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof IntegrationsApiGetAsanaProjectTasks
+     */
+    readonly integrationId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof IntegrationsApiGetAsanaProjectTasks
+     */
+    readonly projectGid: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof IntegrationsApiGetAsanaProjectTasks
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for getAsanaProjects operation in IntegrationsApi.
+ * @export
+ * @interface IntegrationsApiGetAsanaProjectsRequest
+ */
+export interface IntegrationsApiGetAsanaProjectsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof IntegrationsApiGetAsanaProjects
+     */
+    readonly integrationId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof IntegrationsApiGetAsanaProjects
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for getAsanaUsers operation in IntegrationsApi.
+ * @export
+ * @interface IntegrationsApiGetAsanaUsersRequest
+ */
+export interface IntegrationsApiGetAsanaUsersRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof IntegrationsApiGetAsanaUsers
+     */
+    readonly integrationId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof IntegrationsApiGetAsanaUsers
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for getAsanaWorkspaces operation in IntegrationsApi.
+ * @export
+ * @interface IntegrationsApiGetAsanaWorkspacesRequest
+ */
+export interface IntegrationsApiGetAsanaWorkspacesRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof IntegrationsApiGetAsanaWorkspaces
+     */
+    readonly workspaceId: string
+}
+
+/**
  * Request parameters for getBranches operation in IntegrationsApi.
  * @export
  * @interface IntegrationsApiGetBranchesRequest
@@ -41673,6 +52809,20 @@ export interface IntegrationsApiGetConfluenceSpacesRequest {
      * 
      * @type {string}
      * @memberof IntegrationsApiGetConfluenceSpaces
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for getDriveFolders operation in IntegrationsApi.
+ * @export
+ * @interface IntegrationsApiGetDriveFoldersRequest
+ */
+export interface IntegrationsApiGetDriveFoldersRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof IntegrationsApiGetDriveFolders
      */
     readonly workspaceId: string
 }
@@ -41811,6 +52961,20 @@ export interface IntegrationsApiGetPickerTokenRequest {
 }
 
 /**
+ * Request parameters for getPowerbiWorkspaces operation in IntegrationsApi.
+ * @export
+ * @interface IntegrationsApiGetPowerbiWorkspacesRequest
+ */
+export interface IntegrationsApiGetPowerbiWorkspacesRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof IntegrationsApiGetPowerbiWorkspaces
+     */
+    readonly workspaceId: string
+}
+
+/**
  * Request parameters for getProfileInformation operation in IntegrationsApi.
  * @export
  * @interface IntegrationsApiGetProfileInformationRequest
@@ -41906,6 +53070,13 @@ export interface IntegrationsApiGetSlackChannelsRequest {
      * @memberof IntegrationsApiGetSlackChannels
      */
     readonly workspaceId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof IntegrationsApiGetSlackChannels
+     */
+    readonly types?: string | null
 }
 
 /**
@@ -42063,6 +53234,20 @@ export interface IntegrationsApiListZendeskKbSectionsRequest {
 }
 
 /**
+ * Request parameters for resolveIntegrationGatewayToken operation in IntegrationsApi.
+ * @export
+ * @interface IntegrationsApiResolveIntegrationGatewayTokenRequest
+ */
+export interface IntegrationsApiResolveIntegrationGatewayTokenRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof IntegrationsApiResolveIntegrationGatewayToken
+     */
+    readonly token: string
+}
+
+/**
  * Request parameters for searchIntegrations operation in IntegrationsApi.
  * @export
  * @interface IntegrationsApiSearchIntegrationsRequest
@@ -42165,6 +53350,27 @@ export interface IntegrationsApiUpdateAdminConsentRequest {
      * @memberof IntegrationsApiUpdateAdminConsent
      */
     readonly integrationId: string
+}
+
+/**
+ * Request parameters for updateAllowedDirectories operation in IntegrationsApi.
+ * @export
+ * @interface IntegrationsApiUpdateAllowedDirectoriesRequest
+ */
+export interface IntegrationsApiUpdateAllowedDirectoriesRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof IntegrationsApiUpdateAllowedDirectories
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {GoogleAllowedDirectoriesRequest}
+     * @memberof IntegrationsApiUpdateAllowedDirectories
+     */
+    readonly googleAllowedDirectoriesRequest: GoogleAllowedDirectoriesRequest
 }
 
 /**
@@ -42317,6 +53523,66 @@ export class IntegrationsApi extends BaseAPI implements IntegrationsApiInterface
 
     /**
      * 
+     * @summary Get Allowed Directories
+     * @param {IntegrationsApiGetAllowedDirectoriesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IntegrationsApi
+     */
+    public getAllowedDirectories(requestParameters: IntegrationsApiGetAllowedDirectoriesRequest, options?: RawAxiosRequestConfig) {
+        return IntegrationsApiFp(this.configuration).getAllowedDirectories(requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Get Asana Project Tasks
+     * @param {IntegrationsApiGetAsanaProjectTasksRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IntegrationsApi
+     */
+    public getAsanaProjectTasks(requestParameters: IntegrationsApiGetAsanaProjectTasksRequest, options?: RawAxiosRequestConfig) {
+        return IntegrationsApiFp(this.configuration).getAsanaProjectTasks(requestParameters.integrationId, requestParameters.projectGid, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Get Asana Projects
+     * @param {IntegrationsApiGetAsanaProjectsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IntegrationsApi
+     */
+    public getAsanaProjects(requestParameters: IntegrationsApiGetAsanaProjectsRequest, options?: RawAxiosRequestConfig) {
+        return IntegrationsApiFp(this.configuration).getAsanaProjects(requestParameters.integrationId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Get Asana Users
+     * @param {IntegrationsApiGetAsanaUsersRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IntegrationsApi
+     */
+    public getAsanaUsers(requestParameters: IntegrationsApiGetAsanaUsersRequest, options?: RawAxiosRequestConfig) {
+        return IntegrationsApiFp(this.configuration).getAsanaUsers(requestParameters.integrationId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Get Asana Workspaces
+     * @param {IntegrationsApiGetAsanaWorkspacesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IntegrationsApi
+     */
+    public getAsanaWorkspaces(requestParameters: IntegrationsApiGetAsanaWorkspacesRequest, options?: RawAxiosRequestConfig) {
+        return IntegrationsApiFp(this.configuration).getAsanaWorkspaces(requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @summary Get Branches
      * @param {IntegrationsApiGetBranchesRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -42385,6 +53651,18 @@ export class IntegrationsApi extends BaseAPI implements IntegrationsApiInterface
      */
     public getConfluenceSpaces(requestParameters: IntegrationsApiGetConfluenceSpacesRequest, options?: RawAxiosRequestConfig) {
         return IntegrationsApiFp(this.configuration).getConfluenceSpaces(requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Get Drive Folders
+     * @param {IntegrationsApiGetDriveFoldersRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IntegrationsApi
+     */
+    public getDriveFolders(requestParameters: IntegrationsApiGetDriveFoldersRequest, options?: RawAxiosRequestConfig) {
+        return IntegrationsApiFp(this.configuration).getDriveFolders(requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -42484,6 +53762,18 @@ export class IntegrationsApi extends BaseAPI implements IntegrationsApiInterface
 
     /**
      * 
+     * @summary Get Powerbi Workspaces
+     * @param {IntegrationsApiGetPowerbiWorkspacesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IntegrationsApi
+     */
+    public getPowerbiWorkspaces(requestParameters: IntegrationsApiGetPowerbiWorkspacesRequest, options?: RawAxiosRequestConfig) {
+        return IntegrationsApiFp(this.configuration).getPowerbiWorkspaces(requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @summary Get Profile Information
      * @param {IntegrationsApiGetProfileInformationRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -42551,7 +53841,7 @@ export class IntegrationsApi extends BaseAPI implements IntegrationsApiInterface
      * @memberof IntegrationsApi
      */
     public getSlackChannels(requestParameters: IntegrationsApiGetSlackChannelsRequest, options?: RawAxiosRequestConfig) {
-        return IntegrationsApiFp(this.configuration).getSlackChannels(requestParameters.slackTeamId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+        return IntegrationsApiFp(this.configuration).getSlackChannels(requestParameters.slackTeamId, requestParameters.workspaceId, requestParameters.types, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -42696,6 +53986,18 @@ export class IntegrationsApi extends BaseAPI implements IntegrationsApiInterface
     }
 
     /**
+     * Resolves a temporary token issued by an AI agent when a required integration is missing.  Returns the workspace and slug so the frontend can redirect to the integration setup page.
+     * @summary Resolve an integration gateway token
+     * @param {IntegrationsApiResolveIntegrationGatewayTokenRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IntegrationsApi
+     */
+    public resolveIntegrationGatewayToken(requestParameters: IntegrationsApiResolveIntegrationGatewayTokenRequest, options?: RawAxiosRequestConfig) {
+        return IntegrationsApiFp(this.configuration).resolveIntegrationGatewayToken(requestParameters.token, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * 
      * @summary Search Integrations
      * @param {IntegrationsApiSearchIntegrationsRequest} requestParameters Request parameters.
@@ -42753,6 +54055,18 @@ export class IntegrationsApi extends BaseAPI implements IntegrationsApiInterface
      */
     public updateAdminConsent(requestParameters: IntegrationsApiUpdateAdminConsentRequest, options?: RawAxiosRequestConfig) {
         return IntegrationsApiFp(this.configuration).updateAdminConsent(requestParameters.workspaceId, requestParameters.integrationId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Update Allowed Directories
+     * @param {IntegrationsApiUpdateAllowedDirectoriesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IntegrationsApi
+     */
+    public updateAllowedDirectories(requestParameters: IntegrationsApiUpdateAllowedDirectoriesRequest, options?: RawAxiosRequestConfig) {
+        return IntegrationsApiFp(this.configuration).updateAllowedDirectories(requestParameters.workspaceId, requestParameters.googleAllowedDirectoriesRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
@@ -42923,11 +54237,798 @@ export class LogsApi extends BaseAPI implements LogsApiInterface {
 
 
 /**
+ * MCPConnectorsApi - axios parameter creator
+ * @export
+ */
+export const MCPConnectorsApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * 
+         * @summary Create Mcp Connector
+         * @param {string} workspaceId 
+         * @param {MCPConnectorCreateRequest} mCPConnectorCreateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createMcpConnector: async (workspaceId: string, mCPConnectorCreateRequest: MCPConnectorCreateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('createMcpConnector', 'workspaceId', workspaceId)
+            // verify required parameter 'mCPConnectorCreateRequest' is not null or undefined
+            assertParamExists('createMcpConnector', 'mCPConnectorCreateRequest', mCPConnectorCreateRequest)
+            const localVarPath = `/v2/mcp_connectors/create`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(mCPConnectorCreateRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Delete Mcp Connector
+         * @param {string} connectorId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteMcpConnector: async (connectorId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'connectorId' is not null or undefined
+            assertParamExists('deleteMcpConnector', 'connectorId', connectorId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('deleteMcpConnector', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/mcp_connectors/{connector_id}`
+                .replace(`{${"connector_id"}}`, encodeURIComponent(String(connectorId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Get Mcp Connector
+         * @param {string} connectorId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getMcpConnector: async (connectorId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'connectorId' is not null or undefined
+            assertParamExists('getMcpConnector', 'connectorId', connectorId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('getMcpConnector', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/mcp_connectors/{connector_id}`
+                .replace(`{${"connector_id"}}`, encodeURIComponent(String(connectorId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Search Mcp Connectors
+         * @param {string} workspaceId 
+         * @param {MCPConnectorSearchRequest} mCPConnectorSearchRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        searchMcpConnectors: async (workspaceId: string, mCPConnectorSearchRequest: MCPConnectorSearchRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('searchMcpConnectors', 'workspaceId', workspaceId)
+            // verify required parameter 'mCPConnectorSearchRequest' is not null or undefined
+            assertParamExists('searchMcpConnectors', 'mCPConnectorSearchRequest', mCPConnectorSearchRequest)
+            const localVarPath = `/v2/mcp_connectors/search`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(mCPConnectorSearchRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Test Mcp Connector
+         * @param {string} connectorId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        testMcpConnector: async (connectorId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'connectorId' is not null or undefined
+            assertParamExists('testMcpConnector', 'connectorId', connectorId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('testMcpConnector', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/mcp_connectors/{connector_id}/test`
+                .replace(`{${"connector_id"}}`, encodeURIComponent(String(connectorId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Update Mcp Connector
+         * @param {string} connectorId 
+         * @param {string} workspaceId 
+         * @param {MCPConnectorUpdateRequest} mCPConnectorUpdateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateMcpConnector: async (connectorId: string, workspaceId: string, mCPConnectorUpdateRequest: MCPConnectorUpdateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'connectorId' is not null or undefined
+            assertParamExists('updateMcpConnector', 'connectorId', connectorId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('updateMcpConnector', 'workspaceId', workspaceId)
+            // verify required parameter 'mCPConnectorUpdateRequest' is not null or undefined
+            assertParamExists('updateMcpConnector', 'mCPConnectorUpdateRequest', mCPConnectorUpdateRequest)
+            const localVarPath = `/v2/mcp_connectors/{connector_id}`
+                .replace(`{${"connector_id"}}`, encodeURIComponent(String(connectorId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(mCPConnectorUpdateRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * MCPConnectorsApi - functional programming interface
+ * @export
+ */
+export const MCPConnectorsApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = MCPConnectorsApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * 
+         * @summary Create Mcp Connector
+         * @param {string} workspaceId 
+         * @param {MCPConnectorCreateRequest} mCPConnectorCreateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async createMcpConnector(workspaceId: string, mCPConnectorCreateRequest: MCPConnectorCreateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MCPConnectorResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.createMcpConnector(workspaceId, mCPConnectorCreateRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['MCPConnectorsApi.createMcpConnector']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Delete Mcp Connector
+         * @param {string} connectorId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteMcpConnector(connectorId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Completed>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteMcpConnector(connectorId, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['MCPConnectorsApi.deleteMcpConnector']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Get Mcp Connector
+         * @param {string} connectorId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getMcpConnector(connectorId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MCPConnectorResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getMcpConnector(connectorId, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['MCPConnectorsApi.getMcpConnector']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Search Mcp Connectors
+         * @param {string} workspaceId 
+         * @param {MCPConnectorSearchRequest} mCPConnectorSearchRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async searchMcpConnectors(workspaceId: string, mCPConnectorSearchRequest: MCPConnectorSearchRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<MCPConnectorResponse>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.searchMcpConnectors(workspaceId, mCPConnectorSearchRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['MCPConnectorsApi.searchMcpConnectors']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Test Mcp Connector
+         * @param {string} connectorId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async testMcpConnector(connectorId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MCPConnectorTestResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.testMcpConnector(connectorId, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['MCPConnectorsApi.testMcpConnector']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Update Mcp Connector
+         * @param {string} connectorId 
+         * @param {string} workspaceId 
+         * @param {MCPConnectorUpdateRequest} mCPConnectorUpdateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async updateMcpConnector(connectorId: string, workspaceId: string, mCPConnectorUpdateRequest: MCPConnectorUpdateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MCPConnectorResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateMcpConnector(connectorId, workspaceId, mCPConnectorUpdateRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['MCPConnectorsApi.updateMcpConnector']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * MCPConnectorsApi - factory interface
+ * @export
+ */
+export const MCPConnectorsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = MCPConnectorsApiFp(configuration)
+    return {
+        /**
+         * 
+         * @summary Create Mcp Connector
+         * @param {MCPConnectorsApiCreateMcpConnectorRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createMcpConnector(requestParameters: MCPConnectorsApiCreateMcpConnectorRequest, options?: RawAxiosRequestConfig): AxiosPromise<MCPConnectorResponse> {
+            return localVarFp.createMcpConnector(requestParameters.workspaceId, requestParameters.mCPConnectorCreateRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Delete Mcp Connector
+         * @param {MCPConnectorsApiDeleteMcpConnectorRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteMcpConnector(requestParameters: MCPConnectorsApiDeleteMcpConnectorRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed> {
+            return localVarFp.deleteMcpConnector(requestParameters.connectorId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Get Mcp Connector
+         * @param {MCPConnectorsApiGetMcpConnectorRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getMcpConnector(requestParameters: MCPConnectorsApiGetMcpConnectorRequest, options?: RawAxiosRequestConfig): AxiosPromise<MCPConnectorResponse> {
+            return localVarFp.getMcpConnector(requestParameters.connectorId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Search Mcp Connectors
+         * @param {MCPConnectorsApiSearchMcpConnectorsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        searchMcpConnectors(requestParameters: MCPConnectorsApiSearchMcpConnectorsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<MCPConnectorResponse>> {
+            return localVarFp.searchMcpConnectors(requestParameters.workspaceId, requestParameters.mCPConnectorSearchRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Test Mcp Connector
+         * @param {MCPConnectorsApiTestMcpConnectorRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        testMcpConnector(requestParameters: MCPConnectorsApiTestMcpConnectorRequest, options?: RawAxiosRequestConfig): AxiosPromise<MCPConnectorTestResponse> {
+            return localVarFp.testMcpConnector(requestParameters.connectorId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Update Mcp Connector
+         * @param {MCPConnectorsApiUpdateMcpConnectorRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateMcpConnector(requestParameters: MCPConnectorsApiUpdateMcpConnectorRequest, options?: RawAxiosRequestConfig): AxiosPromise<MCPConnectorResponse> {
+            return localVarFp.updateMcpConnector(requestParameters.connectorId, requestParameters.workspaceId, requestParameters.mCPConnectorUpdateRequest, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * MCPConnectorsApi - interface
+ * @export
+ * @interface MCPConnectorsApi
+ */
+export interface MCPConnectorsApiInterface {
+    /**
+     * 
+     * @summary Create Mcp Connector
+     * @param {MCPConnectorsApiCreateMcpConnectorRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MCPConnectorsApiInterface
+     */
+    createMcpConnector(requestParameters: MCPConnectorsApiCreateMcpConnectorRequest, options?: RawAxiosRequestConfig): AxiosPromise<MCPConnectorResponse>;
+
+    /**
+     * 
+     * @summary Delete Mcp Connector
+     * @param {MCPConnectorsApiDeleteMcpConnectorRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MCPConnectorsApiInterface
+     */
+    deleteMcpConnector(requestParameters: MCPConnectorsApiDeleteMcpConnectorRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed>;
+
+    /**
+     * 
+     * @summary Get Mcp Connector
+     * @param {MCPConnectorsApiGetMcpConnectorRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MCPConnectorsApiInterface
+     */
+    getMcpConnector(requestParameters: MCPConnectorsApiGetMcpConnectorRequest, options?: RawAxiosRequestConfig): AxiosPromise<MCPConnectorResponse>;
+
+    /**
+     * 
+     * @summary Search Mcp Connectors
+     * @param {MCPConnectorsApiSearchMcpConnectorsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MCPConnectorsApiInterface
+     */
+    searchMcpConnectors(requestParameters: MCPConnectorsApiSearchMcpConnectorsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<MCPConnectorResponse>>;
+
+    /**
+     * 
+     * @summary Test Mcp Connector
+     * @param {MCPConnectorsApiTestMcpConnectorRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MCPConnectorsApiInterface
+     */
+    testMcpConnector(requestParameters: MCPConnectorsApiTestMcpConnectorRequest, options?: RawAxiosRequestConfig): AxiosPromise<MCPConnectorTestResponse>;
+
+    /**
+     * 
+     * @summary Update Mcp Connector
+     * @param {MCPConnectorsApiUpdateMcpConnectorRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MCPConnectorsApiInterface
+     */
+    updateMcpConnector(requestParameters: MCPConnectorsApiUpdateMcpConnectorRequest, options?: RawAxiosRequestConfig): AxiosPromise<MCPConnectorResponse>;
+
+}
+
+/**
+ * Request parameters for createMcpConnector operation in MCPConnectorsApi.
+ * @export
+ * @interface MCPConnectorsApiCreateMcpConnectorRequest
+ */
+export interface MCPConnectorsApiCreateMcpConnectorRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorsApiCreateMcpConnector
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {MCPConnectorCreateRequest}
+     * @memberof MCPConnectorsApiCreateMcpConnector
+     */
+    readonly mCPConnectorCreateRequest: MCPConnectorCreateRequest
+}
+
+/**
+ * Request parameters for deleteMcpConnector operation in MCPConnectorsApi.
+ * @export
+ * @interface MCPConnectorsApiDeleteMcpConnectorRequest
+ */
+export interface MCPConnectorsApiDeleteMcpConnectorRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorsApiDeleteMcpConnector
+     */
+    readonly connectorId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorsApiDeleteMcpConnector
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for getMcpConnector operation in MCPConnectorsApi.
+ * @export
+ * @interface MCPConnectorsApiGetMcpConnectorRequest
+ */
+export interface MCPConnectorsApiGetMcpConnectorRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorsApiGetMcpConnector
+     */
+    readonly connectorId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorsApiGetMcpConnector
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for searchMcpConnectors operation in MCPConnectorsApi.
+ * @export
+ * @interface MCPConnectorsApiSearchMcpConnectorsRequest
+ */
+export interface MCPConnectorsApiSearchMcpConnectorsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorsApiSearchMcpConnectors
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {MCPConnectorSearchRequest}
+     * @memberof MCPConnectorsApiSearchMcpConnectors
+     */
+    readonly mCPConnectorSearchRequest: MCPConnectorSearchRequest
+}
+
+/**
+ * Request parameters for testMcpConnector operation in MCPConnectorsApi.
+ * @export
+ * @interface MCPConnectorsApiTestMcpConnectorRequest
+ */
+export interface MCPConnectorsApiTestMcpConnectorRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorsApiTestMcpConnector
+     */
+    readonly connectorId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorsApiTestMcpConnector
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for updateMcpConnector operation in MCPConnectorsApi.
+ * @export
+ * @interface MCPConnectorsApiUpdateMcpConnectorRequest
+ */
+export interface MCPConnectorsApiUpdateMcpConnectorRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorsApiUpdateMcpConnector
+     */
+    readonly connectorId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPConnectorsApiUpdateMcpConnector
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {MCPConnectorUpdateRequest}
+     * @memberof MCPConnectorsApiUpdateMcpConnector
+     */
+    readonly mCPConnectorUpdateRequest: MCPConnectorUpdateRequest
+}
+
+/**
+ * MCPConnectorsApi - object-oriented interface
+ * @export
+ * @class MCPConnectorsApi
+ * @extends {BaseAPI}
+ */
+export class MCPConnectorsApi extends BaseAPI implements MCPConnectorsApiInterface {
+    /**
+     * 
+     * @summary Create Mcp Connector
+     * @param {MCPConnectorsApiCreateMcpConnectorRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MCPConnectorsApi
+     */
+    public createMcpConnector(requestParameters: MCPConnectorsApiCreateMcpConnectorRequest, options?: RawAxiosRequestConfig) {
+        return MCPConnectorsApiFp(this.configuration).createMcpConnector(requestParameters.workspaceId, requestParameters.mCPConnectorCreateRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Delete Mcp Connector
+     * @param {MCPConnectorsApiDeleteMcpConnectorRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MCPConnectorsApi
+     */
+    public deleteMcpConnector(requestParameters: MCPConnectorsApiDeleteMcpConnectorRequest, options?: RawAxiosRequestConfig) {
+        return MCPConnectorsApiFp(this.configuration).deleteMcpConnector(requestParameters.connectorId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Get Mcp Connector
+     * @param {MCPConnectorsApiGetMcpConnectorRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MCPConnectorsApi
+     */
+    public getMcpConnector(requestParameters: MCPConnectorsApiGetMcpConnectorRequest, options?: RawAxiosRequestConfig) {
+        return MCPConnectorsApiFp(this.configuration).getMcpConnector(requestParameters.connectorId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Search Mcp Connectors
+     * @param {MCPConnectorsApiSearchMcpConnectorsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MCPConnectorsApi
+     */
+    public searchMcpConnectors(requestParameters: MCPConnectorsApiSearchMcpConnectorsRequest, options?: RawAxiosRequestConfig) {
+        return MCPConnectorsApiFp(this.configuration).searchMcpConnectors(requestParameters.workspaceId, requestParameters.mCPConnectorSearchRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Test Mcp Connector
+     * @param {MCPConnectorsApiTestMcpConnectorRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MCPConnectorsApi
+     */
+    public testMcpConnector(requestParameters: MCPConnectorsApiTestMcpConnectorRequest, options?: RawAxiosRequestConfig) {
+        return MCPConnectorsApiFp(this.configuration).testMcpConnector(requestParameters.connectorId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Update Mcp Connector
+     * @param {MCPConnectorsApiUpdateMcpConnectorRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MCPConnectorsApi
+     */
+    public updateMcpConnector(requestParameters: MCPConnectorsApiUpdateMcpConnectorRequest, options?: RawAxiosRequestConfig) {
+        return MCPConnectorsApiFp(this.configuration).updateMcpConnector(requestParameters.connectorId, requestParameters.workspaceId, requestParameters.mCPConnectorUpdateRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+
+
+/**
  * MCPServersApi - axios parameter creator
  * @export
  */
 export const MCPServersApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
+        /**
+         * 
+         * @summary Bulk Delete Mcp Servers
+         * @param {string} workspaceId 
+         * @param {MCPServerBulkDeleteRequest} mCPServerBulkDeleteRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkDeleteMcpServers: async (workspaceId: string, mCPServerBulkDeleteRequest: MCPServerBulkDeleteRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('bulkDeleteMcpServers', 'workspaceId', workspaceId)
+            // verify required parameter 'mCPServerBulkDeleteRequest' is not null or undefined
+            assertParamExists('bulkDeleteMcpServers', 'mCPServerBulkDeleteRequest', mCPServerBulkDeleteRequest)
+            const localVarPath = `/v2/mcp_servers/delete`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(mCPServerBulkDeleteRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
         /**
          * Create a new MCP server.  Args:     main_request: The main request object for rate limiting.     workspace_id: The workspace ID.     request: The MCP server creation request.     user: The authenticated user.     controller: The MCP server controller.  Returns:     MCPServerCreateResponse: The created MCP server with the raw API key.
          * @summary Create Mcp Server
@@ -43226,6 +55327,20 @@ export const MCPServersApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = MCPServersApiAxiosParamCreator(configuration)
     return {
         /**
+         * 
+         * @summary Bulk Delete Mcp Servers
+         * @param {string} workspaceId 
+         * @param {MCPServerBulkDeleteRequest} mCPServerBulkDeleteRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async bulkDeleteMcpServers(workspaceId: string, mCPServerBulkDeleteRequest: MCPServerBulkDeleteRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Completed>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.bulkDeleteMcpServers(workspaceId, mCPServerBulkDeleteRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['MCPServersApi.bulkDeleteMcpServers']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Create a new MCP server.  Args:     main_request: The main request object for rate limiting.     workspace_id: The workspace ID.     request: The MCP server creation request.     user: The authenticated user.     controller: The MCP server controller.  Returns:     MCPServerCreateResponse: The created MCP server with the raw API key.
          * @summary Create Mcp Server
          * @param {string} workspaceId 
@@ -43319,6 +55434,16 @@ export const MCPServersApiFactory = function (configuration?: Configuration, bas
     const localVarFp = MCPServersApiFp(configuration)
     return {
         /**
+         * 
+         * @summary Bulk Delete Mcp Servers
+         * @param {MCPServersApiBulkDeleteMcpServersRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkDeleteMcpServers(requestParameters: MCPServersApiBulkDeleteMcpServersRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed> {
+            return localVarFp.bulkDeleteMcpServers(requestParameters.workspaceId, requestParameters.mCPServerBulkDeleteRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Create a new MCP server.  Args:     main_request: The main request object for rate limiting.     workspace_id: The workspace ID.     request: The MCP server creation request.     user: The authenticated user.     controller: The MCP server controller.  Returns:     MCPServerCreateResponse: The created MCP server with the raw API key.
          * @summary Create Mcp Server
          * @param {MCPServersApiCreateMcpServerRequest} requestParameters Request parameters.
@@ -43387,6 +55512,16 @@ export const MCPServersApiFactory = function (configuration?: Configuration, bas
  */
 export interface MCPServersApiInterface {
     /**
+     * 
+     * @summary Bulk Delete Mcp Servers
+     * @param {MCPServersApiBulkDeleteMcpServersRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MCPServersApiInterface
+     */
+    bulkDeleteMcpServers(requestParameters: MCPServersApiBulkDeleteMcpServersRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed>;
+
+    /**
      * Create a new MCP server.  Args:     main_request: The main request object for rate limiting.     workspace_id: The workspace ID.     request: The MCP server creation request.     user: The authenticated user.     controller: The MCP server controller.  Returns:     MCPServerCreateResponse: The created MCP server with the raw API key.
      * @summary Create Mcp Server
      * @param {MCPServersApiCreateMcpServerRequest} requestParameters Request parameters.
@@ -43445,6 +55580,27 @@ export interface MCPServersApiInterface {
      */
     updateMcpServer(requestParameters: MCPServersApiUpdateMcpServerRequest, options?: RawAxiosRequestConfig): AxiosPromise<MCPServerResponse>;
 
+}
+
+/**
+ * Request parameters for bulkDeleteMcpServers operation in MCPServersApi.
+ * @export
+ * @interface MCPServersApiBulkDeleteMcpServersRequest
+ */
+export interface MCPServersApiBulkDeleteMcpServersRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof MCPServersApiBulkDeleteMcpServers
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {MCPServerBulkDeleteRequest}
+     * @memberof MCPServersApiBulkDeleteMcpServers
+     */
+    readonly mCPServerBulkDeleteRequest: MCPServerBulkDeleteRequest
 }
 
 /**
@@ -43567,6 +55723,18 @@ export interface MCPServersApiUpdateMcpServerRequest {
  */
 export class MCPServersApi extends BaseAPI implements MCPServersApiInterface {
     /**
+     * 
+     * @summary Bulk Delete Mcp Servers
+     * @param {MCPServersApiBulkDeleteMcpServersRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MCPServersApi
+     */
+    public bulkDeleteMcpServers(requestParameters: MCPServersApiBulkDeleteMcpServersRequest, options?: RawAxiosRequestConfig) {
+        return MCPServersApiFp(this.configuration).bulkDeleteMcpServers(requestParameters.workspaceId, requestParameters.mCPServerBulkDeleteRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Create a new MCP server.  Args:     main_request: The main request object for rate limiting.     workspace_id: The workspace ID.     request: The MCP server creation request.     user: The authenticated user.     controller: The MCP server controller.  Returns:     MCPServerCreateResponse: The created MCP server with the raw API key.
      * @summary Create Mcp Server
      * @param {MCPServersApiCreateMcpServerRequest} requestParameters Request parameters.
@@ -43635,6 +55803,233 @@ export class MCPServersApi extends BaseAPI implements MCPServersApiInterface {
      */
     public updateMcpServer(requestParameters: MCPServersApiUpdateMcpServerRequest, options?: RawAxiosRequestConfig) {
         return MCPServersApiFp(this.configuration).updateMcpServer(requestParameters.mcpServerId, requestParameters.workspaceId, requestParameters.mCPServerCreateRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+
+
+/**
+ * MeApi - axios parameter creator
+ * @export
+ */
+export const MeApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * Mark onboarding complete with the user\'s selected primary goal.
+         * @summary Complete User Onboarding
+         * @param {CompleteOnboardingRequest} completeOnboardingRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        completeUserOnboarding: async (completeOnboardingRequest: CompleteOnboardingRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'completeOnboardingRequest' is not null or undefined
+            assertParamExists('completeUserOnboarding', 'completeOnboardingRequest', completeOnboardingRequest)
+            const localVarPath = `/v2/users/me/onboarding`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(completeOnboardingRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Return the current user\'s onboarding state.
+         * @summary Get User Onboarding
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getUserOnboarding: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v2/users/me/onboarding`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * MeApi - functional programming interface
+ * @export
+ */
+export const MeApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = MeApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * Mark onboarding complete with the user\'s selected primary goal.
+         * @summary Complete User Onboarding
+         * @param {CompleteOnboardingRequest} completeOnboardingRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async completeUserOnboarding(completeOnboardingRequest: CompleteOnboardingRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<OnboardingStateResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.completeUserOnboarding(completeOnboardingRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['MeApi.completeUserOnboarding']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Return the current user\'s onboarding state.
+         * @summary Get User Onboarding
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getUserOnboarding(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<OnboardingStateResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getUserOnboarding(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['MeApi.getUserOnboarding']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * MeApi - factory interface
+ * @export
+ */
+export const MeApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = MeApiFp(configuration)
+    return {
+        /**
+         * Mark onboarding complete with the user\'s selected primary goal.
+         * @summary Complete User Onboarding
+         * @param {MeApiCompleteUserOnboardingRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        completeUserOnboarding(requestParameters: MeApiCompleteUserOnboardingRequest, options?: RawAxiosRequestConfig): AxiosPromise<OnboardingStateResponse> {
+            return localVarFp.completeUserOnboarding(requestParameters.completeOnboardingRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Return the current user\'s onboarding state.
+         * @summary Get User Onboarding
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getUserOnboarding(options?: RawAxiosRequestConfig): AxiosPromise<OnboardingStateResponse> {
+            return localVarFp.getUserOnboarding(options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * MeApi - interface
+ * @export
+ * @interface MeApi
+ */
+export interface MeApiInterface {
+    /**
+     * Mark onboarding complete with the user\'s selected primary goal.
+     * @summary Complete User Onboarding
+     * @param {MeApiCompleteUserOnboardingRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MeApiInterface
+     */
+    completeUserOnboarding(requestParameters: MeApiCompleteUserOnboardingRequest, options?: RawAxiosRequestConfig): AxiosPromise<OnboardingStateResponse>;
+
+    /**
+     * Return the current user\'s onboarding state.
+     * @summary Get User Onboarding
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MeApiInterface
+     */
+    getUserOnboarding(options?: RawAxiosRequestConfig): AxiosPromise<OnboardingStateResponse>;
+
+}
+
+/**
+ * Request parameters for completeUserOnboarding operation in MeApi.
+ * @export
+ * @interface MeApiCompleteUserOnboardingRequest
+ */
+export interface MeApiCompleteUserOnboardingRequest {
+    /**
+     * 
+     * @type {CompleteOnboardingRequest}
+     * @memberof MeApiCompleteUserOnboarding
+     */
+    readonly completeOnboardingRequest: CompleteOnboardingRequest
+}
+
+/**
+ * MeApi - object-oriented interface
+ * @export
+ * @class MeApi
+ * @extends {BaseAPI}
+ */
+export class MeApi extends BaseAPI implements MeApiInterface {
+    /**
+     * Mark onboarding complete with the user\'s selected primary goal.
+     * @summary Complete User Onboarding
+     * @param {MeApiCompleteUserOnboardingRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MeApi
+     */
+    public completeUserOnboarding(requestParameters: MeApiCompleteUserOnboardingRequest, options?: RawAxiosRequestConfig) {
+        return MeApiFp(this.configuration).completeUserOnboarding(requestParameters.completeOnboardingRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Return the current user\'s onboarding state.
+     * @summary Get User Onboarding
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MeApi
+     */
+    public getUserOnboarding(options?: RawAxiosRequestConfig) {
+        return MeApiFp(this.configuration).getUserOnboarding(options).then((request) => request(this.axios, this.basePath));
     }
 }
 
@@ -45567,100 +57962,6 @@ export const ObservabilityDriverApiAxiosParamCreator = function (configuration?:
         },
         /**
          * 
-         * @summary Activate Power Bi Observability Driver
-         * @param {string} workspaceId 
-         * @param {PowerBiRequest} powerBiRequest 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        activatePowerBiObservabilityDriver: async (workspaceId: string, powerBiRequest: PowerBiRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'workspaceId' is not null or undefined
-            assertParamExists('activatePowerBiObservabilityDriver', 'workspaceId', workspaceId)
-            // verify required parameter 'powerBiRequest' is not null or undefined
-            assertParamExists('activatePowerBiObservabilityDriver', 'powerBiRequest', powerBiRequest)
-            const localVarPath = `/v2/observability_driver/power_bi`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication HTTPBearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            if (workspaceId !== undefined) {
-                localVarQueryParameter['workspace_id'] = workspaceId;
-            }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(powerBiRequest, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
-         * @summary Create Power Bi Push Dataset
-         * @param {string} workspaceId 
-         * @param {PowerBiPushDatasetRequest} powerBiPushDatasetRequest 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        createPowerBiPushDataset: async (workspaceId: string, powerBiPushDatasetRequest: PowerBiPushDatasetRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'workspaceId' is not null or undefined
-            assertParamExists('createPowerBiPushDataset', 'workspaceId', workspaceId)
-            // verify required parameter 'powerBiPushDatasetRequest' is not null or undefined
-            assertParamExists('createPowerBiPushDataset', 'powerBiPushDatasetRequest', powerBiPushDatasetRequest)
-            const localVarPath = `/v2/observability_driver/power_bi/push_dataset`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication HTTPBearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            if (workspaceId !== undefined) {
-                localVarQueryParameter['workspace_id'] = workspaceId;
-            }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(powerBiPushDatasetRequest, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
          * @summary Delete Observability Driver
          * @param {DriverType} driverType 
          * @param {string} workspaceId 
@@ -45792,141 +58093,6 @@ export const ObservabilityDriverApiAxiosParamCreator = function (configuration?:
         },
         /**
          * 
-         * @summary List Power Bi Datasets
-         * @param {string} workspaceId 
-         * @param {PowerBiDatasetRequest} powerBiDatasetRequest 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        listPowerBiDatasets: async (workspaceId: string, powerBiDatasetRequest: PowerBiDatasetRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'workspaceId' is not null or undefined
-            assertParamExists('listPowerBiDatasets', 'workspaceId', workspaceId)
-            // verify required parameter 'powerBiDatasetRequest' is not null or undefined
-            assertParamExists('listPowerBiDatasets', 'powerBiDatasetRequest', powerBiDatasetRequest)
-            const localVarPath = `/v2/observability_driver/power_bi/datasets`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication HTTPBearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            if (workspaceId !== undefined) {
-                localVarQueryParameter['workspace_id'] = workspaceId;
-            }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(powerBiDatasetRequest, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
-         * @summary List Power Bi Tables
-         * @param {string} workspaceId 
-         * @param {PowerBiTableRequest} powerBiTableRequest 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        listPowerBiTables: async (workspaceId: string, powerBiTableRequest: PowerBiTableRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'workspaceId' is not null or undefined
-            assertParamExists('listPowerBiTables', 'workspaceId', workspaceId)
-            // verify required parameter 'powerBiTableRequest' is not null or undefined
-            assertParamExists('listPowerBiTables', 'powerBiTableRequest', powerBiTableRequest)
-            const localVarPath = `/v2/observability_driver/power_bi/tables`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication HTTPBearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            if (workspaceId !== undefined) {
-                localVarQueryParameter['workspace_id'] = workspaceId;
-            }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(powerBiTableRequest, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
-         * @summary List Power Bi Workspaces
-         * @param {string} workspaceId 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        listPowerBiWorkspaces: async (workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'workspaceId' is not null or undefined
-            assertParamExists('listPowerBiWorkspaces', 'workspaceId', workspaceId)
-            const localVarPath = `/v2/observability_driver/power_bi/workspaces`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication HTTPBearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            if (workspaceId !== undefined) {
-                localVarQueryParameter['workspace_id'] = workspaceId;
-            }
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
          * @summary Update Langfuse Observability Driver
          * @param {string} workspaceId 
          * @param {LangfuseRequest} langfuseRequest 
@@ -45972,100 +58138,6 @@ export const ObservabilityDriverApiAxiosParamCreator = function (configuration?:
                 options: localVarRequestOptions,
             };
         },
-        /**
-         * 
-         * @summary Update Power Bi Observability Driver
-         * @param {string} workspaceId 
-         * @param {PowerBiRequest} powerBiRequest 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        updatePowerBiObservabilityDriver: async (workspaceId: string, powerBiRequest: PowerBiRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'workspaceId' is not null or undefined
-            assertParamExists('updatePowerBiObservabilityDriver', 'workspaceId', workspaceId)
-            // verify required parameter 'powerBiRequest' is not null or undefined
-            assertParamExists('updatePowerBiObservabilityDriver', 'powerBiRequest', powerBiRequest)
-            const localVarPath = `/v2/observability_driver/power_bi`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication HTTPBearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            if (workspaceId !== undefined) {
-                localVarQueryParameter['workspace_id'] = workspaceId;
-            }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(powerBiRequest, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
-         * @summary Validate Push Dataset Table
-         * @param {string} workspaceId 
-         * @param {PowerBiRequest} powerBiRequest 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        validatePushDatasetTable: async (workspaceId: string, powerBiRequest: PowerBiRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'workspaceId' is not null or undefined
-            assertParamExists('validatePushDatasetTable', 'workspaceId', workspaceId)
-            // verify required parameter 'powerBiRequest' is not null or undefined
-            assertParamExists('validatePushDatasetTable', 'powerBiRequest', powerBiRequest)
-            const localVarPath = `/v2/observability_driver/power_bi/validate_push_dataset`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication HTTPBearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            if (workspaceId !== undefined) {
-                localVarQueryParameter['workspace_id'] = workspaceId;
-            }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(powerBiRequest, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
     }
 };
 
@@ -46088,34 +58160,6 @@ export const ObservabilityDriverApiFp = function(configuration?: Configuration) 
             const localVarAxiosArgs = await localVarAxiosParamCreator.activateLangfuseObservabilityDriver(workspaceId, langfuseRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ObservabilityDriverApi.activateLangfuseObservabilityDriver']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
-         * @summary Activate Power Bi Observability Driver
-         * @param {string} workspaceId 
-         * @param {PowerBiRequest} powerBiRequest 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async activatePowerBiObservabilityDriver(workspaceId: string, powerBiRequest: PowerBiRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ObservabilityDriverResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.activatePowerBiObservabilityDriver(workspaceId, powerBiRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['ObservabilityDriverApi.activatePowerBiObservabilityDriver']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
-         * @summary Create Power Bi Push Dataset
-         * @param {string} workspaceId 
-         * @param {PowerBiPushDatasetRequest} powerBiPushDatasetRequest 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async createPowerBiPushDataset(workspaceId: string, powerBiPushDatasetRequest: PowerBiPushDatasetRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MicrosoftPowerBiPushDatasetResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.createPowerBiPushDataset(workspaceId, powerBiPushDatasetRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['ObservabilityDriverApi.createPowerBiPushDataset']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -46161,47 +58205,6 @@ export const ObservabilityDriverApiFp = function(configuration?: Configuration) 
         },
         /**
          * 
-         * @summary List Power Bi Datasets
-         * @param {string} workspaceId 
-         * @param {PowerBiDatasetRequest} powerBiDatasetRequest 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async listPowerBiDatasets(workspaceId: string, powerBiDatasetRequest: PowerBiDatasetRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MicrosoftPowerBiDatasetsResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.listPowerBiDatasets(workspaceId, powerBiDatasetRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['ObservabilityDriverApi.listPowerBiDatasets']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
-         * @summary List Power Bi Tables
-         * @param {string} workspaceId 
-         * @param {PowerBiTableRequest} powerBiTableRequest 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async listPowerBiTables(workspaceId: string, powerBiTableRequest: PowerBiTableRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MicrosoftPowerBiTablesResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.listPowerBiTables(workspaceId, powerBiTableRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['ObservabilityDriverApi.listPowerBiTables']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
-         * @summary List Power Bi Workspaces
-         * @param {string} workspaceId 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async listPowerBiWorkspaces(workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MicrosoftPowerBiWorkspacesResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.listPowerBiWorkspaces(workspaceId, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['ObservabilityDriverApi.listPowerBiWorkspaces']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
          * @summary Update Langfuse Observability Driver
          * @param {string} workspaceId 
          * @param {LangfuseRequest} langfuseRequest 
@@ -46212,34 +58215,6 @@ export const ObservabilityDriverApiFp = function(configuration?: Configuration) 
             const localVarAxiosArgs = await localVarAxiosParamCreator.updateLangfuseObservabilityDriver(workspaceId, langfuseRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ObservabilityDriverApi.updateLangfuseObservabilityDriver']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
-         * @summary Update Power Bi Observability Driver
-         * @param {string} workspaceId 
-         * @param {PowerBiRequest} powerBiRequest 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async updatePowerBiObservabilityDriver(workspaceId: string, powerBiRequest: PowerBiRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ObservabilityDriverResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.updatePowerBiObservabilityDriver(workspaceId, powerBiRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['ObservabilityDriverApi.updatePowerBiObservabilityDriver']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
-         * @summary Validate Push Dataset Table
-         * @param {string} workspaceId 
-         * @param {PowerBiRequest} powerBiRequest 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async validatePushDatasetTable(workspaceId: string, powerBiRequest: PowerBiRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MicrosoftPowerBiTableValidateResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.validatePushDatasetTable(workspaceId, powerBiRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['ObservabilityDriverApi.validatePushDatasetTable']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
@@ -46261,26 +58236,6 @@ export const ObservabilityDriverApiFactory = function (configuration?: Configura
          */
         activateLangfuseObservabilityDriver(requestParameters: ObservabilityDriverApiActivateLangfuseObservabilityDriverRequest, options?: RawAxiosRequestConfig): AxiosPromise<ObservabilityDriverResponse> {
             return localVarFp.activateLangfuseObservabilityDriver(requestParameters.workspaceId, requestParameters.langfuseRequest, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @summary Activate Power Bi Observability Driver
-         * @param {ObservabilityDriverApiActivatePowerBiObservabilityDriverRequest} requestParameters Request parameters.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        activatePowerBiObservabilityDriver(requestParameters: ObservabilityDriverApiActivatePowerBiObservabilityDriverRequest, options?: RawAxiosRequestConfig): AxiosPromise<ObservabilityDriverResponse> {
-            return localVarFp.activatePowerBiObservabilityDriver(requestParameters.workspaceId, requestParameters.powerBiRequest, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @summary Create Power Bi Push Dataset
-         * @param {ObservabilityDriverApiCreatePowerBiPushDatasetRequest} requestParameters Request parameters.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        createPowerBiPushDataset(requestParameters: ObservabilityDriverApiCreatePowerBiPushDatasetRequest, options?: RawAxiosRequestConfig): AxiosPromise<MicrosoftPowerBiPushDatasetResponse> {
-            return localVarFp.createPowerBiPushDataset(requestParameters.workspaceId, requestParameters.powerBiPushDatasetRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -46314,36 +58269,6 @@ export const ObservabilityDriverApiFactory = function (configuration?: Configura
         },
         /**
          * 
-         * @summary List Power Bi Datasets
-         * @param {ObservabilityDriverApiListPowerBiDatasetsRequest} requestParameters Request parameters.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        listPowerBiDatasets(requestParameters: ObservabilityDriverApiListPowerBiDatasetsRequest, options?: RawAxiosRequestConfig): AxiosPromise<MicrosoftPowerBiDatasetsResponse> {
-            return localVarFp.listPowerBiDatasets(requestParameters.workspaceId, requestParameters.powerBiDatasetRequest, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @summary List Power Bi Tables
-         * @param {ObservabilityDriverApiListPowerBiTablesRequest} requestParameters Request parameters.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        listPowerBiTables(requestParameters: ObservabilityDriverApiListPowerBiTablesRequest, options?: RawAxiosRequestConfig): AxiosPromise<MicrosoftPowerBiTablesResponse> {
-            return localVarFp.listPowerBiTables(requestParameters.workspaceId, requestParameters.powerBiTableRequest, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @summary List Power Bi Workspaces
-         * @param {ObservabilityDriverApiListPowerBiWorkspacesRequest} requestParameters Request parameters.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        listPowerBiWorkspaces(requestParameters: ObservabilityDriverApiListPowerBiWorkspacesRequest, options?: RawAxiosRequestConfig): AxiosPromise<MicrosoftPowerBiWorkspacesResponse> {
-            return localVarFp.listPowerBiWorkspaces(requestParameters.workspaceId, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
          * @summary Update Langfuse Observability Driver
          * @param {ObservabilityDriverApiUpdateLangfuseObservabilityDriverRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -46351,26 +58276,6 @@ export const ObservabilityDriverApiFactory = function (configuration?: Configura
          */
         updateLangfuseObservabilityDriver(requestParameters: ObservabilityDriverApiUpdateLangfuseObservabilityDriverRequest, options?: RawAxiosRequestConfig): AxiosPromise<ObservabilityDriverResponse> {
             return localVarFp.updateLangfuseObservabilityDriver(requestParameters.workspaceId, requestParameters.langfuseRequest, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @summary Update Power Bi Observability Driver
-         * @param {ObservabilityDriverApiUpdatePowerBiObservabilityDriverRequest} requestParameters Request parameters.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        updatePowerBiObservabilityDriver(requestParameters: ObservabilityDriverApiUpdatePowerBiObservabilityDriverRequest, options?: RawAxiosRequestConfig): AxiosPromise<ObservabilityDriverResponse> {
-            return localVarFp.updatePowerBiObservabilityDriver(requestParameters.workspaceId, requestParameters.powerBiRequest, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @summary Validate Push Dataset Table
-         * @param {ObservabilityDriverApiValidatePushDatasetTableRequest} requestParameters Request parameters.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        validatePushDatasetTable(requestParameters: ObservabilityDriverApiValidatePushDatasetTableRequest, options?: RawAxiosRequestConfig): AxiosPromise<MicrosoftPowerBiTableValidateResponse> {
-            return localVarFp.validatePushDatasetTable(requestParameters.workspaceId, requestParameters.powerBiRequest, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -46390,26 +58295,6 @@ export interface ObservabilityDriverApiInterface {
      * @memberof ObservabilityDriverApiInterface
      */
     activateLangfuseObservabilityDriver(requestParameters: ObservabilityDriverApiActivateLangfuseObservabilityDriverRequest, options?: RawAxiosRequestConfig): AxiosPromise<ObservabilityDriverResponse>;
-
-    /**
-     * 
-     * @summary Activate Power Bi Observability Driver
-     * @param {ObservabilityDriverApiActivatePowerBiObservabilityDriverRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof ObservabilityDriverApiInterface
-     */
-    activatePowerBiObservabilityDriver(requestParameters: ObservabilityDriverApiActivatePowerBiObservabilityDriverRequest, options?: RawAxiosRequestConfig): AxiosPromise<ObservabilityDriverResponse>;
-
-    /**
-     * 
-     * @summary Create Power Bi Push Dataset
-     * @param {ObservabilityDriverApiCreatePowerBiPushDatasetRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof ObservabilityDriverApiInterface
-     */
-    createPowerBiPushDataset(requestParameters: ObservabilityDriverApiCreatePowerBiPushDatasetRequest, options?: RawAxiosRequestConfig): AxiosPromise<MicrosoftPowerBiPushDatasetResponse>;
 
     /**
      * 
@@ -46443,36 +58328,6 @@ export interface ObservabilityDriverApiInterface {
 
     /**
      * 
-     * @summary List Power Bi Datasets
-     * @param {ObservabilityDriverApiListPowerBiDatasetsRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof ObservabilityDriverApiInterface
-     */
-    listPowerBiDatasets(requestParameters: ObservabilityDriverApiListPowerBiDatasetsRequest, options?: RawAxiosRequestConfig): AxiosPromise<MicrosoftPowerBiDatasetsResponse>;
-
-    /**
-     * 
-     * @summary List Power Bi Tables
-     * @param {ObservabilityDriverApiListPowerBiTablesRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof ObservabilityDriverApiInterface
-     */
-    listPowerBiTables(requestParameters: ObservabilityDriverApiListPowerBiTablesRequest, options?: RawAxiosRequestConfig): AxiosPromise<MicrosoftPowerBiTablesResponse>;
-
-    /**
-     * 
-     * @summary List Power Bi Workspaces
-     * @param {ObservabilityDriverApiListPowerBiWorkspacesRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof ObservabilityDriverApiInterface
-     */
-    listPowerBiWorkspaces(requestParameters: ObservabilityDriverApiListPowerBiWorkspacesRequest, options?: RawAxiosRequestConfig): AxiosPromise<MicrosoftPowerBiWorkspacesResponse>;
-
-    /**
-     * 
      * @summary Update Langfuse Observability Driver
      * @param {ObservabilityDriverApiUpdateLangfuseObservabilityDriverRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -46480,26 +58335,6 @@ export interface ObservabilityDriverApiInterface {
      * @memberof ObservabilityDriverApiInterface
      */
     updateLangfuseObservabilityDriver(requestParameters: ObservabilityDriverApiUpdateLangfuseObservabilityDriverRequest, options?: RawAxiosRequestConfig): AxiosPromise<ObservabilityDriverResponse>;
-
-    /**
-     * 
-     * @summary Update Power Bi Observability Driver
-     * @param {ObservabilityDriverApiUpdatePowerBiObservabilityDriverRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof ObservabilityDriverApiInterface
-     */
-    updatePowerBiObservabilityDriver(requestParameters: ObservabilityDriverApiUpdatePowerBiObservabilityDriverRequest, options?: RawAxiosRequestConfig): AxiosPromise<ObservabilityDriverResponse>;
-
-    /**
-     * 
-     * @summary Validate Push Dataset Table
-     * @param {ObservabilityDriverApiValidatePushDatasetTableRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof ObservabilityDriverApiInterface
-     */
-    validatePushDatasetTable(requestParameters: ObservabilityDriverApiValidatePushDatasetTableRequest, options?: RawAxiosRequestConfig): AxiosPromise<MicrosoftPowerBiTableValidateResponse>;
 
 }
 
@@ -46522,48 +58357,6 @@ export interface ObservabilityDriverApiActivateLangfuseObservabilityDriverReques
      * @memberof ObservabilityDriverApiActivateLangfuseObservabilityDriver
      */
     readonly langfuseRequest: LangfuseRequest
-}
-
-/**
- * Request parameters for activatePowerBiObservabilityDriver operation in ObservabilityDriverApi.
- * @export
- * @interface ObservabilityDriverApiActivatePowerBiObservabilityDriverRequest
- */
-export interface ObservabilityDriverApiActivatePowerBiObservabilityDriverRequest {
-    /**
-     * 
-     * @type {string}
-     * @memberof ObservabilityDriverApiActivatePowerBiObservabilityDriver
-     */
-    readonly workspaceId: string
-
-    /**
-     * 
-     * @type {PowerBiRequest}
-     * @memberof ObservabilityDriverApiActivatePowerBiObservabilityDriver
-     */
-    readonly powerBiRequest: PowerBiRequest
-}
-
-/**
- * Request parameters for createPowerBiPushDataset operation in ObservabilityDriverApi.
- * @export
- * @interface ObservabilityDriverApiCreatePowerBiPushDatasetRequest
- */
-export interface ObservabilityDriverApiCreatePowerBiPushDatasetRequest {
-    /**
-     * 
-     * @type {string}
-     * @memberof ObservabilityDriverApiCreatePowerBiPushDataset
-     */
-    readonly workspaceId: string
-
-    /**
-     * 
-     * @type {PowerBiPushDatasetRequest}
-     * @memberof ObservabilityDriverApiCreatePowerBiPushDataset
-     */
-    readonly powerBiPushDatasetRequest: PowerBiPushDatasetRequest
 }
 
 /**
@@ -46623,62 +58416,6 @@ export interface ObservabilityDriverApiGetObservabilityDriverWorkspaceRequest {
 }
 
 /**
- * Request parameters for listPowerBiDatasets operation in ObservabilityDriverApi.
- * @export
- * @interface ObservabilityDriverApiListPowerBiDatasetsRequest
- */
-export interface ObservabilityDriverApiListPowerBiDatasetsRequest {
-    /**
-     * 
-     * @type {string}
-     * @memberof ObservabilityDriverApiListPowerBiDatasets
-     */
-    readonly workspaceId: string
-
-    /**
-     * 
-     * @type {PowerBiDatasetRequest}
-     * @memberof ObservabilityDriverApiListPowerBiDatasets
-     */
-    readonly powerBiDatasetRequest: PowerBiDatasetRequest
-}
-
-/**
- * Request parameters for listPowerBiTables operation in ObservabilityDriverApi.
- * @export
- * @interface ObservabilityDriverApiListPowerBiTablesRequest
- */
-export interface ObservabilityDriverApiListPowerBiTablesRequest {
-    /**
-     * 
-     * @type {string}
-     * @memberof ObservabilityDriverApiListPowerBiTables
-     */
-    readonly workspaceId: string
-
-    /**
-     * 
-     * @type {PowerBiTableRequest}
-     * @memberof ObservabilityDriverApiListPowerBiTables
-     */
-    readonly powerBiTableRequest: PowerBiTableRequest
-}
-
-/**
- * Request parameters for listPowerBiWorkspaces operation in ObservabilityDriverApi.
- * @export
- * @interface ObservabilityDriverApiListPowerBiWorkspacesRequest
- */
-export interface ObservabilityDriverApiListPowerBiWorkspacesRequest {
-    /**
-     * 
-     * @type {string}
-     * @memberof ObservabilityDriverApiListPowerBiWorkspaces
-     */
-    readonly workspaceId: string
-}
-
-/**
  * Request parameters for updateLangfuseObservabilityDriver operation in ObservabilityDriverApi.
  * @export
  * @interface ObservabilityDriverApiUpdateLangfuseObservabilityDriverRequest
@@ -46700,48 +58437,6 @@ export interface ObservabilityDriverApiUpdateLangfuseObservabilityDriverRequest 
 }
 
 /**
- * Request parameters for updatePowerBiObservabilityDriver operation in ObservabilityDriverApi.
- * @export
- * @interface ObservabilityDriverApiUpdatePowerBiObservabilityDriverRequest
- */
-export interface ObservabilityDriverApiUpdatePowerBiObservabilityDriverRequest {
-    /**
-     * 
-     * @type {string}
-     * @memberof ObservabilityDriverApiUpdatePowerBiObservabilityDriver
-     */
-    readonly workspaceId: string
-
-    /**
-     * 
-     * @type {PowerBiRequest}
-     * @memberof ObservabilityDriverApiUpdatePowerBiObservabilityDriver
-     */
-    readonly powerBiRequest: PowerBiRequest
-}
-
-/**
- * Request parameters for validatePushDatasetTable operation in ObservabilityDriverApi.
- * @export
- * @interface ObservabilityDriverApiValidatePushDatasetTableRequest
- */
-export interface ObservabilityDriverApiValidatePushDatasetTableRequest {
-    /**
-     * 
-     * @type {string}
-     * @memberof ObservabilityDriverApiValidatePushDatasetTable
-     */
-    readonly workspaceId: string
-
-    /**
-     * 
-     * @type {PowerBiRequest}
-     * @memberof ObservabilityDriverApiValidatePushDatasetTable
-     */
-    readonly powerBiRequest: PowerBiRequest
-}
-
-/**
  * ObservabilityDriverApi - object-oriented interface
  * @export
  * @class ObservabilityDriverApi
@@ -46758,30 +58453,6 @@ export class ObservabilityDriverApi extends BaseAPI implements ObservabilityDriv
      */
     public activateLangfuseObservabilityDriver(requestParameters: ObservabilityDriverApiActivateLangfuseObservabilityDriverRequest, options?: RawAxiosRequestConfig) {
         return ObservabilityDriverApiFp(this.configuration).activateLangfuseObservabilityDriver(requestParameters.workspaceId, requestParameters.langfuseRequest, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @summary Activate Power Bi Observability Driver
-     * @param {ObservabilityDriverApiActivatePowerBiObservabilityDriverRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof ObservabilityDriverApi
-     */
-    public activatePowerBiObservabilityDriver(requestParameters: ObservabilityDriverApiActivatePowerBiObservabilityDriverRequest, options?: RawAxiosRequestConfig) {
-        return ObservabilityDriverApiFp(this.configuration).activatePowerBiObservabilityDriver(requestParameters.workspaceId, requestParameters.powerBiRequest, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @summary Create Power Bi Push Dataset
-     * @param {ObservabilityDriverApiCreatePowerBiPushDatasetRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof ObservabilityDriverApi
-     */
-    public createPowerBiPushDataset(requestParameters: ObservabilityDriverApiCreatePowerBiPushDatasetRequest, options?: RawAxiosRequestConfig) {
-        return ObservabilityDriverApiFp(this.configuration).createPowerBiPushDataset(requestParameters.workspaceId, requestParameters.powerBiPushDatasetRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -46822,42 +58493,6 @@ export class ObservabilityDriverApi extends BaseAPI implements ObservabilityDriv
 
     /**
      * 
-     * @summary List Power Bi Datasets
-     * @param {ObservabilityDriverApiListPowerBiDatasetsRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof ObservabilityDriverApi
-     */
-    public listPowerBiDatasets(requestParameters: ObservabilityDriverApiListPowerBiDatasetsRequest, options?: RawAxiosRequestConfig) {
-        return ObservabilityDriverApiFp(this.configuration).listPowerBiDatasets(requestParameters.workspaceId, requestParameters.powerBiDatasetRequest, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @summary List Power Bi Tables
-     * @param {ObservabilityDriverApiListPowerBiTablesRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof ObservabilityDriverApi
-     */
-    public listPowerBiTables(requestParameters: ObservabilityDriverApiListPowerBiTablesRequest, options?: RawAxiosRequestConfig) {
-        return ObservabilityDriverApiFp(this.configuration).listPowerBiTables(requestParameters.workspaceId, requestParameters.powerBiTableRequest, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @summary List Power Bi Workspaces
-     * @param {ObservabilityDriverApiListPowerBiWorkspacesRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof ObservabilityDriverApi
-     */
-    public listPowerBiWorkspaces(requestParameters: ObservabilityDriverApiListPowerBiWorkspacesRequest, options?: RawAxiosRequestConfig) {
-        return ObservabilityDriverApiFp(this.configuration).listPowerBiWorkspaces(requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
      * @summary Update Langfuse Observability Driver
      * @param {ObservabilityDriverApiUpdateLangfuseObservabilityDriverRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -46866,30 +58501,6 @@ export class ObservabilityDriverApi extends BaseAPI implements ObservabilityDriv
      */
     public updateLangfuseObservabilityDriver(requestParameters: ObservabilityDriverApiUpdateLangfuseObservabilityDriverRequest, options?: RawAxiosRequestConfig) {
         return ObservabilityDriverApiFp(this.configuration).updateLangfuseObservabilityDriver(requestParameters.workspaceId, requestParameters.langfuseRequest, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @summary Update Power Bi Observability Driver
-     * @param {ObservabilityDriverApiUpdatePowerBiObservabilityDriverRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof ObservabilityDriverApi
-     */
-    public updatePowerBiObservabilityDriver(requestParameters: ObservabilityDriverApiUpdatePowerBiObservabilityDriverRequest, options?: RawAxiosRequestConfig) {
-        return ObservabilityDriverApiFp(this.configuration).updatePowerBiObservabilityDriver(requestParameters.workspaceId, requestParameters.powerBiRequest, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @summary Validate Push Dataset Table
-     * @param {ObservabilityDriverApiValidatePushDatasetTableRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof ObservabilityDriverApi
-     */
-    public validatePushDatasetTable(requestParameters: ObservabilityDriverApiValidatePushDatasetTableRequest, options?: RawAxiosRequestConfig) {
-        return ObservabilityDriverApiFp(this.configuration).validatePushDatasetTable(requestParameters.workspaceId, requestParameters.powerBiRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
@@ -46939,6 +58550,36 @@ export const PhotoAIApiAxiosParamCreator = function (configuration?: Configurati
          */
         getEffects: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v2/photo_ai/public/effects`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Get Models
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getModels: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v2/photo_ai/public/models`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -47057,6 +58698,18 @@ export const PhotoAIApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @summary Get Models
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getModels(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ModelCategoryResponse>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getModels(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PhotoAIApi.getModels']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @summary Get Styles
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -47109,6 +58762,15 @@ export const PhotoAIApiFactory = function (configuration?: Configuration, basePa
         },
         /**
          * 
+         * @summary Get Models
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getModels(options?: RawAxiosRequestConfig): AxiosPromise<Array<ModelCategoryResponse>> {
+            return localVarFp.getModels(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary Get Styles
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -47151,6 +58813,15 @@ export interface PhotoAIApiInterface {
      * @memberof PhotoAIApiInterface
      */
     getEffects(options?: RawAxiosRequestConfig): AxiosPromise<Array<PhotoAIEffectResponse>>;
+
+    /**
+     * 
+     * @summary Get Models
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PhotoAIApiInterface
+     */
+    getModels(options?: RawAxiosRequestConfig): AxiosPromise<Array<ModelCategoryResponse>>;
 
     /**
      * 
@@ -47203,6 +58874,17 @@ export class PhotoAIApi extends BaseAPI implements PhotoAIApiInterface {
 
     /**
      * 
+     * @summary Get Models
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PhotoAIApi
+     */
+    public getModels(options?: RawAxiosRequestConfig) {
+        return PhotoAIApiFp(this.configuration).getModels(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @summary Get Styles
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -47221,6 +58903,2850 @@ export class PhotoAIApi extends BaseAPI implements PhotoAIApiInterface {
      */
     public getTemplates(options?: RawAxiosRequestConfig) {
         return PhotoAIApiFp(this.configuration).getTemplates(options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+
+
+/**
+ * PowerBIApi - axios parameter creator
+ * @export
+ */
+export const PowerBIApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * 
+         * @summary Get Powerbi Workspaces
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPowerbiWorkspaces: async (workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('getPowerbiWorkspaces', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/integrations/powerbi/workspaces`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * PowerBIApi - functional programming interface
+ * @export
+ */
+export const PowerBIApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = PowerBIApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * 
+         * @summary Get Powerbi Workspaces
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getPowerbiWorkspaces(workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PowerBIWorkspacesResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getPowerbiWorkspaces(workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PowerBIApi.getPowerbiWorkspaces']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * PowerBIApi - factory interface
+ * @export
+ */
+export const PowerBIApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = PowerBIApiFp(configuration)
+    return {
+        /**
+         * 
+         * @summary Get Powerbi Workspaces
+         * @param {PowerBIApiGetPowerbiWorkspacesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPowerbiWorkspaces(requestParameters: PowerBIApiGetPowerbiWorkspacesRequest, options?: RawAxiosRequestConfig): AxiosPromise<PowerBIWorkspacesResponse> {
+            return localVarFp.getPowerbiWorkspaces(requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * PowerBIApi - interface
+ * @export
+ * @interface PowerBIApi
+ */
+export interface PowerBIApiInterface {
+    /**
+     * 
+     * @summary Get Powerbi Workspaces
+     * @param {PowerBIApiGetPowerbiWorkspacesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PowerBIApiInterface
+     */
+    getPowerbiWorkspaces(requestParameters: PowerBIApiGetPowerbiWorkspacesRequest, options?: RawAxiosRequestConfig): AxiosPromise<PowerBIWorkspacesResponse>;
+
+}
+
+/**
+ * Request parameters for getPowerbiWorkspaces operation in PowerBIApi.
+ * @export
+ * @interface PowerBIApiGetPowerbiWorkspacesRequest
+ */
+export interface PowerBIApiGetPowerbiWorkspacesRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof PowerBIApiGetPowerbiWorkspaces
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * PowerBIApi - object-oriented interface
+ * @export
+ * @class PowerBIApi
+ * @extends {BaseAPI}
+ */
+export class PowerBIApi extends BaseAPI implements PowerBIApiInterface {
+    /**
+     * 
+     * @summary Get Powerbi Workspaces
+     * @param {PowerBIApiGetPowerbiWorkspacesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PowerBIApi
+     */
+    public getPowerbiWorkspaces(requestParameters: PowerBIApiGetPowerbiWorkspacesRequest, options?: RawAxiosRequestConfig) {
+        return PowerBIApiFp(this.configuration).getPowerbiWorkspaces(requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+
+
+/**
+ * ProjectInboxApi - axios parameter creator
+ * @export
+ */
+export const ProjectInboxApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * 
+         * @summary Archive
+         * @param {string} projectId 
+         * @param {string} entryId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        archive: async (projectId: string, entryId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'projectId' is not null or undefined
+            assertParamExists('archive', 'projectId', projectId)
+            // verify required parameter 'entryId' is not null or undefined
+            assertParamExists('archive', 'entryId', entryId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('archive', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/projects/{project_id}/inbox/{entry_id}/archive`
+                .replace(`{${"project_id"}}`, encodeURIComponent(String(projectId)))
+                .replace(`{${"entry_id"}}`, encodeURIComponent(String(entryId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Delete Entry
+         * @param {string} projectId 
+         * @param {string} entryId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteEntry: async (projectId: string, entryId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'projectId' is not null or undefined
+            assertParamExists('deleteEntry', 'projectId', projectId)
+            // verify required parameter 'entryId' is not null or undefined
+            assertParamExists('deleteEntry', 'entryId', entryId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('deleteEntry', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/projects/{project_id}/inbox/{entry_id}`
+                .replace(`{${"project_id"}}`, encodeURIComponent(String(projectId)))
+                .replace(`{${"entry_id"}}`, encodeURIComponent(String(entryId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Get Entry
+         * @param {string} projectId 
+         * @param {string} entryId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEntry: async (projectId: string, entryId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'projectId' is not null or undefined
+            assertParamExists('getEntry', 'projectId', projectId)
+            // verify required parameter 'entryId' is not null or undefined
+            assertParamExists('getEntry', 'entryId', entryId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('getEntry', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/projects/{project_id}/inbox/{entry_id}`
+                .replace(`{${"project_id"}}`, encodeURIComponent(String(projectId)))
+                .replace(`{${"entry_id"}}`, encodeURIComponent(String(entryId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Mark All Read
+         * @param {string} projectId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        markAllRead: async (projectId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'projectId' is not null or undefined
+            assertParamExists('markAllRead', 'projectId', projectId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('markAllRead', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/projects/{project_id}/inbox/mark-all-read`
+                .replace(`{${"project_id"}}`, encodeURIComponent(String(projectId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Mark Read
+         * @param {string} projectId 
+         * @param {string} entryId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        markRead: async (projectId: string, entryId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'projectId' is not null or undefined
+            assertParamExists('markRead', 'projectId', projectId)
+            // verify required parameter 'entryId' is not null or undefined
+            assertParamExists('markRead', 'entryId', entryId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('markRead', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/projects/{project_id}/inbox/{entry_id}/read`
+                .replace(`{${"project_id"}}`, encodeURIComponent(String(projectId)))
+                .replace(`{${"entry_id"}}`, encodeURIComponent(String(entryId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Search Project Inbox
+         * @param {string} projectId 
+         * @param {string} workspaceId 
+         * @param {ProjectInboxSearchRequest} projectInboxSearchRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        searchProjectInbox: async (projectId: string, workspaceId: string, projectInboxSearchRequest: ProjectInboxSearchRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'projectId' is not null or undefined
+            assertParamExists('searchProjectInbox', 'projectId', projectId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('searchProjectInbox', 'workspaceId', workspaceId)
+            // verify required parameter 'projectInboxSearchRequest' is not null or undefined
+            assertParamExists('searchProjectInbox', 'projectInboxSearchRequest', projectInboxSearchRequest)
+            const localVarPath = `/v2/projects/{project_id}/inbox/`
+                .replace(`{${"project_id"}}`, encodeURIComponent(String(projectId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(projectInboxSearchRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Unread Count
+         * @param {string} projectId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        unreadCount: async (projectId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'projectId' is not null or undefined
+            assertParamExists('unreadCount', 'projectId', projectId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('unreadCount', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/projects/{project_id}/inbox/unread-count`
+                .replace(`{${"project_id"}}`, encodeURIComponent(String(projectId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * ProjectInboxApi - functional programming interface
+ * @export
+ */
+export const ProjectInboxApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = ProjectInboxApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * 
+         * @summary Archive
+         * @param {string} projectId 
+         * @param {string} entryId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async archive(projectId: string, entryId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectInboxEntryResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.archive(projectId, entryId, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProjectInboxApi.archive']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Delete Entry
+         * @param {string} projectId 
+         * @param {string} entryId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteEntry(projectId: string, entryId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Completed>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteEntry(projectId, entryId, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProjectInboxApi.deleteEntry']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Get Entry
+         * @param {string} projectId 
+         * @param {string} entryId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getEntry(projectId: string, entryId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectInboxEntryResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getEntry(projectId, entryId, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProjectInboxApi.getEntry']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Mark All Read
+         * @param {string} projectId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async markAllRead(projectId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Completed>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.markAllRead(projectId, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProjectInboxApi.markAllRead']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Mark Read
+         * @param {string} projectId 
+         * @param {string} entryId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async markRead(projectId: string, entryId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectInboxEntryResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.markRead(projectId, entryId, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProjectInboxApi.markRead']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Search Project Inbox
+         * @param {string} projectId 
+         * @param {string} workspaceId 
+         * @param {ProjectInboxSearchRequest} projectInboxSearchRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async searchProjectInbox(projectId: string, workspaceId: string, projectInboxSearchRequest: ProjectInboxSearchRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectInboxSearchResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.searchProjectInbox(projectId, workspaceId, projectInboxSearchRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProjectInboxApi.searchProjectInbox']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Unread Count
+         * @param {string} projectId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async unreadCount(projectId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectInboxUnreadCountResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.unreadCount(projectId, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProjectInboxApi.unreadCount']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * ProjectInboxApi - factory interface
+ * @export
+ */
+export const ProjectInboxApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = ProjectInboxApiFp(configuration)
+    return {
+        /**
+         * 
+         * @summary Archive
+         * @param {ProjectInboxApiArchiveRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        archive(requestParameters: ProjectInboxApiArchiveRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectInboxEntryResponse> {
+            return localVarFp.archive(requestParameters.projectId, requestParameters.entryId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Delete Entry
+         * @param {ProjectInboxApiDeleteEntryRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteEntry(requestParameters: ProjectInboxApiDeleteEntryRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed> {
+            return localVarFp.deleteEntry(requestParameters.projectId, requestParameters.entryId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Get Entry
+         * @param {ProjectInboxApiGetEntryRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEntry(requestParameters: ProjectInboxApiGetEntryRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectInboxEntryResponse> {
+            return localVarFp.getEntry(requestParameters.projectId, requestParameters.entryId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Mark All Read
+         * @param {ProjectInboxApiMarkAllReadRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        markAllRead(requestParameters: ProjectInboxApiMarkAllReadRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed> {
+            return localVarFp.markAllRead(requestParameters.projectId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Mark Read
+         * @param {ProjectInboxApiMarkReadRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        markRead(requestParameters: ProjectInboxApiMarkReadRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectInboxEntryResponse> {
+            return localVarFp.markRead(requestParameters.projectId, requestParameters.entryId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Search Project Inbox
+         * @param {ProjectInboxApiSearchProjectInboxRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        searchProjectInbox(requestParameters: ProjectInboxApiSearchProjectInboxRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectInboxSearchResponse> {
+            return localVarFp.searchProjectInbox(requestParameters.projectId, requestParameters.workspaceId, requestParameters.projectInboxSearchRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Unread Count
+         * @param {ProjectInboxApiUnreadCountRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        unreadCount(requestParameters: ProjectInboxApiUnreadCountRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectInboxUnreadCountResponse> {
+            return localVarFp.unreadCount(requestParameters.projectId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * ProjectInboxApi - interface
+ * @export
+ * @interface ProjectInboxApi
+ */
+export interface ProjectInboxApiInterface {
+    /**
+     * 
+     * @summary Archive
+     * @param {ProjectInboxApiArchiveRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectInboxApiInterface
+     */
+    archive(requestParameters: ProjectInboxApiArchiveRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectInboxEntryResponse>;
+
+    /**
+     * 
+     * @summary Delete Entry
+     * @param {ProjectInboxApiDeleteEntryRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectInboxApiInterface
+     */
+    deleteEntry(requestParameters: ProjectInboxApiDeleteEntryRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed>;
+
+    /**
+     * 
+     * @summary Get Entry
+     * @param {ProjectInboxApiGetEntryRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectInboxApiInterface
+     */
+    getEntry(requestParameters: ProjectInboxApiGetEntryRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectInboxEntryResponse>;
+
+    /**
+     * 
+     * @summary Mark All Read
+     * @param {ProjectInboxApiMarkAllReadRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectInboxApiInterface
+     */
+    markAllRead(requestParameters: ProjectInboxApiMarkAllReadRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed>;
+
+    /**
+     * 
+     * @summary Mark Read
+     * @param {ProjectInboxApiMarkReadRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectInboxApiInterface
+     */
+    markRead(requestParameters: ProjectInboxApiMarkReadRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectInboxEntryResponse>;
+
+    /**
+     * 
+     * @summary Search Project Inbox
+     * @param {ProjectInboxApiSearchProjectInboxRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectInboxApiInterface
+     */
+    searchProjectInbox(requestParameters: ProjectInboxApiSearchProjectInboxRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectInboxSearchResponse>;
+
+    /**
+     * 
+     * @summary Unread Count
+     * @param {ProjectInboxApiUnreadCountRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectInboxApiInterface
+     */
+    unreadCount(requestParameters: ProjectInboxApiUnreadCountRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectInboxUnreadCountResponse>;
+
+}
+
+/**
+ * Request parameters for archive operation in ProjectInboxApi.
+ * @export
+ * @interface ProjectInboxApiArchiveRequest
+ */
+export interface ProjectInboxApiArchiveRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectInboxApiArchive
+     */
+    readonly projectId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectInboxApiArchive
+     */
+    readonly entryId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectInboxApiArchive
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for deleteEntry operation in ProjectInboxApi.
+ * @export
+ * @interface ProjectInboxApiDeleteEntryRequest
+ */
+export interface ProjectInboxApiDeleteEntryRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectInboxApiDeleteEntry
+     */
+    readonly projectId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectInboxApiDeleteEntry
+     */
+    readonly entryId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectInboxApiDeleteEntry
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for getEntry operation in ProjectInboxApi.
+ * @export
+ * @interface ProjectInboxApiGetEntryRequest
+ */
+export interface ProjectInboxApiGetEntryRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectInboxApiGetEntry
+     */
+    readonly projectId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectInboxApiGetEntry
+     */
+    readonly entryId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectInboxApiGetEntry
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for markAllRead operation in ProjectInboxApi.
+ * @export
+ * @interface ProjectInboxApiMarkAllReadRequest
+ */
+export interface ProjectInboxApiMarkAllReadRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectInboxApiMarkAllRead
+     */
+    readonly projectId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectInboxApiMarkAllRead
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for markRead operation in ProjectInboxApi.
+ * @export
+ * @interface ProjectInboxApiMarkReadRequest
+ */
+export interface ProjectInboxApiMarkReadRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectInboxApiMarkRead
+     */
+    readonly projectId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectInboxApiMarkRead
+     */
+    readonly entryId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectInboxApiMarkRead
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for searchProjectInbox operation in ProjectInboxApi.
+ * @export
+ * @interface ProjectInboxApiSearchProjectInboxRequest
+ */
+export interface ProjectInboxApiSearchProjectInboxRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectInboxApiSearchProjectInbox
+     */
+    readonly projectId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectInboxApiSearchProjectInbox
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {ProjectInboxSearchRequest}
+     * @memberof ProjectInboxApiSearchProjectInbox
+     */
+    readonly projectInboxSearchRequest: ProjectInboxSearchRequest
+}
+
+/**
+ * Request parameters for unreadCount operation in ProjectInboxApi.
+ * @export
+ * @interface ProjectInboxApiUnreadCountRequest
+ */
+export interface ProjectInboxApiUnreadCountRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectInboxApiUnreadCount
+     */
+    readonly projectId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectInboxApiUnreadCount
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * ProjectInboxApi - object-oriented interface
+ * @export
+ * @class ProjectInboxApi
+ * @extends {BaseAPI}
+ */
+export class ProjectInboxApi extends BaseAPI implements ProjectInboxApiInterface {
+    /**
+     * 
+     * @summary Archive
+     * @param {ProjectInboxApiArchiveRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectInboxApi
+     */
+    public archive(requestParameters: ProjectInboxApiArchiveRequest, options?: RawAxiosRequestConfig) {
+        return ProjectInboxApiFp(this.configuration).archive(requestParameters.projectId, requestParameters.entryId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Delete Entry
+     * @param {ProjectInboxApiDeleteEntryRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectInboxApi
+     */
+    public deleteEntry(requestParameters: ProjectInboxApiDeleteEntryRequest, options?: RawAxiosRequestConfig) {
+        return ProjectInboxApiFp(this.configuration).deleteEntry(requestParameters.projectId, requestParameters.entryId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Get Entry
+     * @param {ProjectInboxApiGetEntryRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectInboxApi
+     */
+    public getEntry(requestParameters: ProjectInboxApiGetEntryRequest, options?: RawAxiosRequestConfig) {
+        return ProjectInboxApiFp(this.configuration).getEntry(requestParameters.projectId, requestParameters.entryId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Mark All Read
+     * @param {ProjectInboxApiMarkAllReadRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectInboxApi
+     */
+    public markAllRead(requestParameters: ProjectInboxApiMarkAllReadRequest, options?: RawAxiosRequestConfig) {
+        return ProjectInboxApiFp(this.configuration).markAllRead(requestParameters.projectId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Mark Read
+     * @param {ProjectInboxApiMarkReadRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectInboxApi
+     */
+    public markRead(requestParameters: ProjectInboxApiMarkReadRequest, options?: RawAxiosRequestConfig) {
+        return ProjectInboxApiFp(this.configuration).markRead(requestParameters.projectId, requestParameters.entryId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Search Project Inbox
+     * @param {ProjectInboxApiSearchProjectInboxRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectInboxApi
+     */
+    public searchProjectInbox(requestParameters: ProjectInboxApiSearchProjectInboxRequest, options?: RawAxiosRequestConfig) {
+        return ProjectInboxApiFp(this.configuration).searchProjectInbox(requestParameters.projectId, requestParameters.workspaceId, requestParameters.projectInboxSearchRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Unread Count
+     * @param {ProjectInboxApiUnreadCountRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectInboxApi
+     */
+    public unreadCount(requestParameters: ProjectInboxApiUnreadCountRequest, options?: RawAxiosRequestConfig) {
+        return ProjectInboxApiFp(this.configuration).unreadCount(requestParameters.projectId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+
+
+/**
+ * ProjectIssueTagsApi - axios parameter creator
+ * @export
+ */
+export const ProjectIssueTagsApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * 
+         * @summary Create Project Issue Tag
+         * @param {string} projectId 
+         * @param {string} workspaceId 
+         * @param {ProjectIssueTagCreate} projectIssueTagCreate 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createProjectIssueTag: async (projectId: string, workspaceId: string, projectIssueTagCreate: ProjectIssueTagCreate, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'projectId' is not null or undefined
+            assertParamExists('createProjectIssueTag', 'projectId', projectId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('createProjectIssueTag', 'workspaceId', workspaceId)
+            // verify required parameter 'projectIssueTagCreate' is not null or undefined
+            assertParamExists('createProjectIssueTag', 'projectIssueTagCreate', projectIssueTagCreate)
+            const localVarPath = `/v2/projects/{project_id}/tags/create`
+                .replace(`{${"project_id"}}`, encodeURIComponent(String(projectId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(projectIssueTagCreate, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Delete Project Issue Tag
+         * @param {string} projectId 
+         * @param {string} tagId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteProjectIssueTag: async (projectId: string, tagId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'projectId' is not null or undefined
+            assertParamExists('deleteProjectIssueTag', 'projectId', projectId)
+            // verify required parameter 'tagId' is not null or undefined
+            assertParamExists('deleteProjectIssueTag', 'tagId', tagId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('deleteProjectIssueTag', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/projects/{project_id}/tags/{tag_id}`
+                .replace(`{${"project_id"}}`, encodeURIComponent(String(projectId)))
+                .replace(`{${"tag_id"}}`, encodeURIComponent(String(tagId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Get Project Issue Tag
+         * @param {string} projectId 
+         * @param {string} tagId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProjectIssueTag: async (projectId: string, tagId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'projectId' is not null or undefined
+            assertParamExists('getProjectIssueTag', 'projectId', projectId)
+            // verify required parameter 'tagId' is not null or undefined
+            assertParamExists('getProjectIssueTag', 'tagId', tagId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('getProjectIssueTag', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/projects/{project_id}/tags/{tag_id}`
+                .replace(`{${"project_id"}}`, encodeURIComponent(String(projectId)))
+                .replace(`{${"tag_id"}}`, encodeURIComponent(String(tagId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Search Project Issue Tags
+         * @param {string} projectId 
+         * @param {string} workspaceId 
+         * @param {ProjectIssueTagSearchRequest} projectIssueTagSearchRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        searchProjectIssueTags: async (projectId: string, workspaceId: string, projectIssueTagSearchRequest: ProjectIssueTagSearchRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'projectId' is not null or undefined
+            assertParamExists('searchProjectIssueTags', 'projectId', projectId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('searchProjectIssueTags', 'workspaceId', workspaceId)
+            // verify required parameter 'projectIssueTagSearchRequest' is not null or undefined
+            assertParamExists('searchProjectIssueTags', 'projectIssueTagSearchRequest', projectIssueTagSearchRequest)
+            const localVarPath = `/v2/projects/{project_id}/tags/`
+                .replace(`{${"project_id"}}`, encodeURIComponent(String(projectId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(projectIssueTagSearchRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Update Project Issue Tag
+         * @param {string} projectId 
+         * @param {string} tagId 
+         * @param {string} workspaceId 
+         * @param {ProjectIssueTagUpdate} projectIssueTagUpdate 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateProjectIssueTag: async (projectId: string, tagId: string, workspaceId: string, projectIssueTagUpdate: ProjectIssueTagUpdate, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'projectId' is not null or undefined
+            assertParamExists('updateProjectIssueTag', 'projectId', projectId)
+            // verify required parameter 'tagId' is not null or undefined
+            assertParamExists('updateProjectIssueTag', 'tagId', tagId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('updateProjectIssueTag', 'workspaceId', workspaceId)
+            // verify required parameter 'projectIssueTagUpdate' is not null or undefined
+            assertParamExists('updateProjectIssueTag', 'projectIssueTagUpdate', projectIssueTagUpdate)
+            const localVarPath = `/v2/projects/{project_id}/tags/{tag_id}`
+                .replace(`{${"project_id"}}`, encodeURIComponent(String(projectId)))
+                .replace(`{${"tag_id"}}`, encodeURIComponent(String(tagId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(projectIssueTagUpdate, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * ProjectIssueTagsApi - functional programming interface
+ * @export
+ */
+export const ProjectIssueTagsApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = ProjectIssueTagsApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * 
+         * @summary Create Project Issue Tag
+         * @param {string} projectId 
+         * @param {string} workspaceId 
+         * @param {ProjectIssueTagCreate} projectIssueTagCreate 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async createProjectIssueTag(projectId: string, workspaceId: string, projectIssueTagCreate: ProjectIssueTagCreate, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectIssueTagResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.createProjectIssueTag(projectId, workspaceId, projectIssueTagCreate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProjectIssueTagsApi.createProjectIssueTag']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Delete Project Issue Tag
+         * @param {string} projectId 
+         * @param {string} tagId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteProjectIssueTag(projectId: string, tagId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Completed>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteProjectIssueTag(projectId, tagId, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProjectIssueTagsApi.deleteProjectIssueTag']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Get Project Issue Tag
+         * @param {string} projectId 
+         * @param {string} tagId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getProjectIssueTag(projectId: string, tagId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectIssueTagResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getProjectIssueTag(projectId, tagId, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProjectIssueTagsApi.getProjectIssueTag']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Search Project Issue Tags
+         * @param {string} projectId 
+         * @param {string} workspaceId 
+         * @param {ProjectIssueTagSearchRequest} projectIssueTagSearchRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async searchProjectIssueTags(projectId: string, workspaceId: string, projectIssueTagSearchRequest: ProjectIssueTagSearchRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ProjectIssueTagResponse>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.searchProjectIssueTags(projectId, workspaceId, projectIssueTagSearchRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProjectIssueTagsApi.searchProjectIssueTags']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Update Project Issue Tag
+         * @param {string} projectId 
+         * @param {string} tagId 
+         * @param {string} workspaceId 
+         * @param {ProjectIssueTagUpdate} projectIssueTagUpdate 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async updateProjectIssueTag(projectId: string, tagId: string, workspaceId: string, projectIssueTagUpdate: ProjectIssueTagUpdate, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectIssueTagResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateProjectIssueTag(projectId, tagId, workspaceId, projectIssueTagUpdate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProjectIssueTagsApi.updateProjectIssueTag']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * ProjectIssueTagsApi - factory interface
+ * @export
+ */
+export const ProjectIssueTagsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = ProjectIssueTagsApiFp(configuration)
+    return {
+        /**
+         * 
+         * @summary Create Project Issue Tag
+         * @param {ProjectIssueTagsApiCreateProjectIssueTagRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createProjectIssueTag(requestParameters: ProjectIssueTagsApiCreateProjectIssueTagRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectIssueTagResponse> {
+            return localVarFp.createProjectIssueTag(requestParameters.projectId, requestParameters.workspaceId, requestParameters.projectIssueTagCreate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Delete Project Issue Tag
+         * @param {ProjectIssueTagsApiDeleteProjectIssueTagRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteProjectIssueTag(requestParameters: ProjectIssueTagsApiDeleteProjectIssueTagRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed> {
+            return localVarFp.deleteProjectIssueTag(requestParameters.projectId, requestParameters.tagId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Get Project Issue Tag
+         * @param {ProjectIssueTagsApiGetProjectIssueTagRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProjectIssueTag(requestParameters: ProjectIssueTagsApiGetProjectIssueTagRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectIssueTagResponse> {
+            return localVarFp.getProjectIssueTag(requestParameters.projectId, requestParameters.tagId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Search Project Issue Tags
+         * @param {ProjectIssueTagsApiSearchProjectIssueTagsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        searchProjectIssueTags(requestParameters: ProjectIssueTagsApiSearchProjectIssueTagsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<ProjectIssueTagResponse>> {
+            return localVarFp.searchProjectIssueTags(requestParameters.projectId, requestParameters.workspaceId, requestParameters.projectIssueTagSearchRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Update Project Issue Tag
+         * @param {ProjectIssueTagsApiUpdateProjectIssueTagRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateProjectIssueTag(requestParameters: ProjectIssueTagsApiUpdateProjectIssueTagRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectIssueTagResponse> {
+            return localVarFp.updateProjectIssueTag(requestParameters.projectId, requestParameters.tagId, requestParameters.workspaceId, requestParameters.projectIssueTagUpdate, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * ProjectIssueTagsApi - interface
+ * @export
+ * @interface ProjectIssueTagsApi
+ */
+export interface ProjectIssueTagsApiInterface {
+    /**
+     * 
+     * @summary Create Project Issue Tag
+     * @param {ProjectIssueTagsApiCreateProjectIssueTagRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectIssueTagsApiInterface
+     */
+    createProjectIssueTag(requestParameters: ProjectIssueTagsApiCreateProjectIssueTagRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectIssueTagResponse>;
+
+    /**
+     * 
+     * @summary Delete Project Issue Tag
+     * @param {ProjectIssueTagsApiDeleteProjectIssueTagRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectIssueTagsApiInterface
+     */
+    deleteProjectIssueTag(requestParameters: ProjectIssueTagsApiDeleteProjectIssueTagRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed>;
+
+    /**
+     * 
+     * @summary Get Project Issue Tag
+     * @param {ProjectIssueTagsApiGetProjectIssueTagRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectIssueTagsApiInterface
+     */
+    getProjectIssueTag(requestParameters: ProjectIssueTagsApiGetProjectIssueTagRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectIssueTagResponse>;
+
+    /**
+     * 
+     * @summary Search Project Issue Tags
+     * @param {ProjectIssueTagsApiSearchProjectIssueTagsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectIssueTagsApiInterface
+     */
+    searchProjectIssueTags(requestParameters: ProjectIssueTagsApiSearchProjectIssueTagsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<ProjectIssueTagResponse>>;
+
+    /**
+     * 
+     * @summary Update Project Issue Tag
+     * @param {ProjectIssueTagsApiUpdateProjectIssueTagRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectIssueTagsApiInterface
+     */
+    updateProjectIssueTag(requestParameters: ProjectIssueTagsApiUpdateProjectIssueTagRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectIssueTagResponse>;
+
+}
+
+/**
+ * Request parameters for createProjectIssueTag operation in ProjectIssueTagsApi.
+ * @export
+ * @interface ProjectIssueTagsApiCreateProjectIssueTagRequest
+ */
+export interface ProjectIssueTagsApiCreateProjectIssueTagRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueTagsApiCreateProjectIssueTag
+     */
+    readonly projectId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueTagsApiCreateProjectIssueTag
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {ProjectIssueTagCreate}
+     * @memberof ProjectIssueTagsApiCreateProjectIssueTag
+     */
+    readonly projectIssueTagCreate: ProjectIssueTagCreate
+}
+
+/**
+ * Request parameters for deleteProjectIssueTag operation in ProjectIssueTagsApi.
+ * @export
+ * @interface ProjectIssueTagsApiDeleteProjectIssueTagRequest
+ */
+export interface ProjectIssueTagsApiDeleteProjectIssueTagRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueTagsApiDeleteProjectIssueTag
+     */
+    readonly projectId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueTagsApiDeleteProjectIssueTag
+     */
+    readonly tagId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueTagsApiDeleteProjectIssueTag
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for getProjectIssueTag operation in ProjectIssueTagsApi.
+ * @export
+ * @interface ProjectIssueTagsApiGetProjectIssueTagRequest
+ */
+export interface ProjectIssueTagsApiGetProjectIssueTagRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueTagsApiGetProjectIssueTag
+     */
+    readonly projectId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueTagsApiGetProjectIssueTag
+     */
+    readonly tagId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueTagsApiGetProjectIssueTag
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for searchProjectIssueTags operation in ProjectIssueTagsApi.
+ * @export
+ * @interface ProjectIssueTagsApiSearchProjectIssueTagsRequest
+ */
+export interface ProjectIssueTagsApiSearchProjectIssueTagsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueTagsApiSearchProjectIssueTags
+     */
+    readonly projectId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueTagsApiSearchProjectIssueTags
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {ProjectIssueTagSearchRequest}
+     * @memberof ProjectIssueTagsApiSearchProjectIssueTags
+     */
+    readonly projectIssueTagSearchRequest: ProjectIssueTagSearchRequest
+}
+
+/**
+ * Request parameters for updateProjectIssueTag operation in ProjectIssueTagsApi.
+ * @export
+ * @interface ProjectIssueTagsApiUpdateProjectIssueTagRequest
+ */
+export interface ProjectIssueTagsApiUpdateProjectIssueTagRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueTagsApiUpdateProjectIssueTag
+     */
+    readonly projectId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueTagsApiUpdateProjectIssueTag
+     */
+    readonly tagId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssueTagsApiUpdateProjectIssueTag
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {ProjectIssueTagUpdate}
+     * @memberof ProjectIssueTagsApiUpdateProjectIssueTag
+     */
+    readonly projectIssueTagUpdate: ProjectIssueTagUpdate
+}
+
+/**
+ * ProjectIssueTagsApi - object-oriented interface
+ * @export
+ * @class ProjectIssueTagsApi
+ * @extends {BaseAPI}
+ */
+export class ProjectIssueTagsApi extends BaseAPI implements ProjectIssueTagsApiInterface {
+    /**
+     * 
+     * @summary Create Project Issue Tag
+     * @param {ProjectIssueTagsApiCreateProjectIssueTagRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectIssueTagsApi
+     */
+    public createProjectIssueTag(requestParameters: ProjectIssueTagsApiCreateProjectIssueTagRequest, options?: RawAxiosRequestConfig) {
+        return ProjectIssueTagsApiFp(this.configuration).createProjectIssueTag(requestParameters.projectId, requestParameters.workspaceId, requestParameters.projectIssueTagCreate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Delete Project Issue Tag
+     * @param {ProjectIssueTagsApiDeleteProjectIssueTagRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectIssueTagsApi
+     */
+    public deleteProjectIssueTag(requestParameters: ProjectIssueTagsApiDeleteProjectIssueTagRequest, options?: RawAxiosRequestConfig) {
+        return ProjectIssueTagsApiFp(this.configuration).deleteProjectIssueTag(requestParameters.projectId, requestParameters.tagId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Get Project Issue Tag
+     * @param {ProjectIssueTagsApiGetProjectIssueTagRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectIssueTagsApi
+     */
+    public getProjectIssueTag(requestParameters: ProjectIssueTagsApiGetProjectIssueTagRequest, options?: RawAxiosRequestConfig) {
+        return ProjectIssueTagsApiFp(this.configuration).getProjectIssueTag(requestParameters.projectId, requestParameters.tagId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Search Project Issue Tags
+     * @param {ProjectIssueTagsApiSearchProjectIssueTagsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectIssueTagsApi
+     */
+    public searchProjectIssueTags(requestParameters: ProjectIssueTagsApiSearchProjectIssueTagsRequest, options?: RawAxiosRequestConfig) {
+        return ProjectIssueTagsApiFp(this.configuration).searchProjectIssueTags(requestParameters.projectId, requestParameters.workspaceId, requestParameters.projectIssueTagSearchRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Update Project Issue Tag
+     * @param {ProjectIssueTagsApiUpdateProjectIssueTagRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectIssueTagsApi
+     */
+    public updateProjectIssueTag(requestParameters: ProjectIssueTagsApiUpdateProjectIssueTagRequest, options?: RawAxiosRequestConfig) {
+        return ProjectIssueTagsApiFp(this.configuration).updateProjectIssueTag(requestParameters.projectId, requestParameters.tagId, requestParameters.workspaceId, requestParameters.projectIssueTagUpdate, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+
+
+/**
+ * ProjectIssuesApi - axios parameter creator
+ * @export
+ */
+export const ProjectIssuesApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * 
+         * @summary Add User Comment
+         * @param {string} projectId 
+         * @param {string} issueId 
+         * @param {string} workspaceId 
+         * @param {ProjectIssueCommentCreate} projectIssueCommentCreate 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        addUserComment: async (projectId: string, issueId: string, workspaceId: string, projectIssueCommentCreate: ProjectIssueCommentCreate, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'projectId' is not null or undefined
+            assertParamExists('addUserComment', 'projectId', projectId)
+            // verify required parameter 'issueId' is not null or undefined
+            assertParamExists('addUserComment', 'issueId', issueId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('addUserComment', 'workspaceId', workspaceId)
+            // verify required parameter 'projectIssueCommentCreate' is not null or undefined
+            assertParamExists('addUserComment', 'projectIssueCommentCreate', projectIssueCommentCreate)
+            const localVarPath = `/v2/projects/{project_id}/issues/{issue_id}/comments`
+                .replace(`{${"project_id"}}`, encodeURIComponent(String(projectId)))
+                .replace(`{${"issue_id"}}`, encodeURIComponent(String(issueId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(projectIssueCommentCreate, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Cancel All Issues
+         * @param {string} projectId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        cancelAllIssues: async (projectId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'projectId' is not null or undefined
+            assertParamExists('cancelAllIssues', 'projectId', projectId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('cancelAllIssues', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/projects/{project_id}/issues/cancel-all`
+                .replace(`{${"project_id"}}`, encodeURIComponent(String(projectId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Cancel Issue
+         * @param {string} projectId 
+         * @param {string} issueId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        cancelIssue: async (projectId: string, issueId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'projectId' is not null or undefined
+            assertParamExists('cancelIssue', 'projectId', projectId)
+            // verify required parameter 'issueId' is not null or undefined
+            assertParamExists('cancelIssue', 'issueId', issueId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('cancelIssue', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/projects/{project_id}/issues/{issue_id}/cancel`
+                .replace(`{${"project_id"}}`, encodeURIComponent(String(projectId)))
+                .replace(`{${"issue_id"}}`, encodeURIComponent(String(issueId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Create Project Issue
+         * @param {string} projectId 
+         * @param {string} workspaceId 
+         * @param {ProjectIssueCreate} projectIssueCreate 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createProjectIssue: async (projectId: string, workspaceId: string, projectIssueCreate: ProjectIssueCreate, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'projectId' is not null or undefined
+            assertParamExists('createProjectIssue', 'projectId', projectId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('createProjectIssue', 'workspaceId', workspaceId)
+            // verify required parameter 'projectIssueCreate' is not null or undefined
+            assertParamExists('createProjectIssue', 'projectIssueCreate', projectIssueCreate)
+            const localVarPath = `/v2/projects/{project_id}/issues/create`
+                .replace(`{${"project_id"}}`, encodeURIComponent(String(projectId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(projectIssueCreate, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Delete Issue
+         * @param {string} projectId 
+         * @param {string} issueId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteIssue: async (projectId: string, issueId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'projectId' is not null or undefined
+            assertParamExists('deleteIssue', 'projectId', projectId)
+            // verify required parameter 'issueId' is not null or undefined
+            assertParamExists('deleteIssue', 'issueId', issueId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('deleteIssue', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/projects/{project_id}/issues/{issue_id}`
+                .replace(`{${"project_id"}}`, encodeURIComponent(String(projectId)))
+                .replace(`{${"issue_id"}}`, encodeURIComponent(String(issueId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Get Project Issue
+         * @param {string} projectId 
+         * @param {string} issueId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProjectIssue: async (projectId: string, issueId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'projectId' is not null or undefined
+            assertParamExists('getProjectIssue', 'projectId', projectId)
+            // verify required parameter 'issueId' is not null or undefined
+            assertParamExists('getProjectIssue', 'issueId', issueId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('getProjectIssue', 'workspaceId', workspaceId)
+            const localVarPath = `/v2/projects/{project_id}/issues/{issue_id}`
+                .replace(`{${"project_id"}}`, encodeURIComponent(String(projectId)))
+                .replace(`{${"issue_id"}}`, encodeURIComponent(String(issueId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Search Project Issues
+         * @param {string} projectId 
+         * @param {string} workspaceId 
+         * @param {ProjectIssueSearchRequest} projectIssueSearchRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        searchProjectIssues: async (projectId: string, workspaceId: string, projectIssueSearchRequest: ProjectIssueSearchRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'projectId' is not null or undefined
+            assertParamExists('searchProjectIssues', 'projectId', projectId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('searchProjectIssues', 'workspaceId', workspaceId)
+            // verify required parameter 'projectIssueSearchRequest' is not null or undefined
+            assertParamExists('searchProjectIssues', 'projectIssueSearchRequest', projectIssueSearchRequest)
+            const localVarPath = `/v2/projects/{project_id}/issues/`
+                .replace(`{${"project_id"}}`, encodeURIComponent(String(projectId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(projectIssueSearchRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Update Project Issue
+         * @param {string} projectId 
+         * @param {string} issueId 
+         * @param {string} workspaceId 
+         * @param {ProjectIssueUpdate} projectIssueUpdate 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateProjectIssue: async (projectId: string, issueId: string, workspaceId: string, projectIssueUpdate: ProjectIssueUpdate, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'projectId' is not null or undefined
+            assertParamExists('updateProjectIssue', 'projectId', projectId)
+            // verify required parameter 'issueId' is not null or undefined
+            assertParamExists('updateProjectIssue', 'issueId', issueId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('updateProjectIssue', 'workspaceId', workspaceId)
+            // verify required parameter 'projectIssueUpdate' is not null or undefined
+            assertParamExists('updateProjectIssue', 'projectIssueUpdate', projectIssueUpdate)
+            const localVarPath = `/v2/projects/{project_id}/issues/{issue_id}`
+                .replace(`{${"project_id"}}`, encodeURIComponent(String(projectId)))
+                .replace(`{${"issue_id"}}`, encodeURIComponent(String(issueId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(projectIssueUpdate, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * ProjectIssuesApi - functional programming interface
+ * @export
+ */
+export const ProjectIssuesApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = ProjectIssuesApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * 
+         * @summary Add User Comment
+         * @param {string} projectId 
+         * @param {string} issueId 
+         * @param {string} workspaceId 
+         * @param {ProjectIssueCommentCreate} projectIssueCommentCreate 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async addUserComment(projectId: string, issueId: string, workspaceId: string, projectIssueCommentCreate: ProjectIssueCommentCreate, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectIssueResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.addUserComment(projectId, issueId, workspaceId, projectIssueCommentCreate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProjectIssuesApi.addUserComment']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Cancel All Issues
+         * @param {string} projectId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async cancelAllIssues(projectId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Completed>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.cancelAllIssues(projectId, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProjectIssuesApi.cancelAllIssues']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Cancel Issue
+         * @param {string} projectId 
+         * @param {string} issueId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async cancelIssue(projectId: string, issueId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectIssueResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.cancelIssue(projectId, issueId, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProjectIssuesApi.cancelIssue']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Create Project Issue
+         * @param {string} projectId 
+         * @param {string} workspaceId 
+         * @param {ProjectIssueCreate} projectIssueCreate 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async createProjectIssue(projectId: string, workspaceId: string, projectIssueCreate: ProjectIssueCreate, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectIssueResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.createProjectIssue(projectId, workspaceId, projectIssueCreate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProjectIssuesApi.createProjectIssue']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Delete Issue
+         * @param {string} projectId 
+         * @param {string} issueId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteIssue(projectId: string, issueId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Completed>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteIssue(projectId, issueId, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProjectIssuesApi.deleteIssue']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Get Project Issue
+         * @param {string} projectId 
+         * @param {string} issueId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getProjectIssue(projectId: string, issueId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectIssueResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getProjectIssue(projectId, issueId, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProjectIssuesApi.getProjectIssue']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Search Project Issues
+         * @param {string} projectId 
+         * @param {string} workspaceId 
+         * @param {ProjectIssueSearchRequest} projectIssueSearchRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async searchProjectIssues(projectId: string, workspaceId: string, projectIssueSearchRequest: ProjectIssueSearchRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectIssueSearchResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.searchProjectIssues(projectId, workspaceId, projectIssueSearchRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProjectIssuesApi.searchProjectIssues']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Update Project Issue
+         * @param {string} projectId 
+         * @param {string} issueId 
+         * @param {string} workspaceId 
+         * @param {ProjectIssueUpdate} projectIssueUpdate 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async updateProjectIssue(projectId: string, issueId: string, workspaceId: string, projectIssueUpdate: ProjectIssueUpdate, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectIssueResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateProjectIssue(projectId, issueId, workspaceId, projectIssueUpdate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProjectIssuesApi.updateProjectIssue']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * ProjectIssuesApi - factory interface
+ * @export
+ */
+export const ProjectIssuesApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = ProjectIssuesApiFp(configuration)
+    return {
+        /**
+         * 
+         * @summary Add User Comment
+         * @param {ProjectIssuesApiAddUserCommentRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        addUserComment(requestParameters: ProjectIssuesApiAddUserCommentRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectIssueResponse> {
+            return localVarFp.addUserComment(requestParameters.projectId, requestParameters.issueId, requestParameters.workspaceId, requestParameters.projectIssueCommentCreate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Cancel All Issues
+         * @param {ProjectIssuesApiCancelAllIssuesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        cancelAllIssues(requestParameters: ProjectIssuesApiCancelAllIssuesRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed> {
+            return localVarFp.cancelAllIssues(requestParameters.projectId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Cancel Issue
+         * @param {ProjectIssuesApiCancelIssueRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        cancelIssue(requestParameters: ProjectIssuesApiCancelIssueRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectIssueResponse> {
+            return localVarFp.cancelIssue(requestParameters.projectId, requestParameters.issueId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Create Project Issue
+         * @param {ProjectIssuesApiCreateProjectIssueRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createProjectIssue(requestParameters: ProjectIssuesApiCreateProjectIssueRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectIssueResponse> {
+            return localVarFp.createProjectIssue(requestParameters.projectId, requestParameters.workspaceId, requestParameters.projectIssueCreate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Delete Issue
+         * @param {ProjectIssuesApiDeleteIssueRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteIssue(requestParameters: ProjectIssuesApiDeleteIssueRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed> {
+            return localVarFp.deleteIssue(requestParameters.projectId, requestParameters.issueId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Get Project Issue
+         * @param {ProjectIssuesApiGetProjectIssueRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProjectIssue(requestParameters: ProjectIssuesApiGetProjectIssueRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectIssueResponse> {
+            return localVarFp.getProjectIssue(requestParameters.projectId, requestParameters.issueId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Search Project Issues
+         * @param {ProjectIssuesApiSearchProjectIssuesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        searchProjectIssues(requestParameters: ProjectIssuesApiSearchProjectIssuesRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectIssueSearchResponse> {
+            return localVarFp.searchProjectIssues(requestParameters.projectId, requestParameters.workspaceId, requestParameters.projectIssueSearchRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Update Project Issue
+         * @param {ProjectIssuesApiUpdateProjectIssueRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateProjectIssue(requestParameters: ProjectIssuesApiUpdateProjectIssueRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectIssueResponse> {
+            return localVarFp.updateProjectIssue(requestParameters.projectId, requestParameters.issueId, requestParameters.workspaceId, requestParameters.projectIssueUpdate, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * ProjectIssuesApi - interface
+ * @export
+ * @interface ProjectIssuesApi
+ */
+export interface ProjectIssuesApiInterface {
+    /**
+     * 
+     * @summary Add User Comment
+     * @param {ProjectIssuesApiAddUserCommentRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectIssuesApiInterface
+     */
+    addUserComment(requestParameters: ProjectIssuesApiAddUserCommentRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectIssueResponse>;
+
+    /**
+     * 
+     * @summary Cancel All Issues
+     * @param {ProjectIssuesApiCancelAllIssuesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectIssuesApiInterface
+     */
+    cancelAllIssues(requestParameters: ProjectIssuesApiCancelAllIssuesRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed>;
+
+    /**
+     * 
+     * @summary Cancel Issue
+     * @param {ProjectIssuesApiCancelIssueRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectIssuesApiInterface
+     */
+    cancelIssue(requestParameters: ProjectIssuesApiCancelIssueRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectIssueResponse>;
+
+    /**
+     * 
+     * @summary Create Project Issue
+     * @param {ProjectIssuesApiCreateProjectIssueRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectIssuesApiInterface
+     */
+    createProjectIssue(requestParameters: ProjectIssuesApiCreateProjectIssueRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectIssueResponse>;
+
+    /**
+     * 
+     * @summary Delete Issue
+     * @param {ProjectIssuesApiDeleteIssueRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectIssuesApiInterface
+     */
+    deleteIssue(requestParameters: ProjectIssuesApiDeleteIssueRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed>;
+
+    /**
+     * 
+     * @summary Get Project Issue
+     * @param {ProjectIssuesApiGetProjectIssueRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectIssuesApiInterface
+     */
+    getProjectIssue(requestParameters: ProjectIssuesApiGetProjectIssueRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectIssueResponse>;
+
+    /**
+     * 
+     * @summary Search Project Issues
+     * @param {ProjectIssuesApiSearchProjectIssuesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectIssuesApiInterface
+     */
+    searchProjectIssues(requestParameters: ProjectIssuesApiSearchProjectIssuesRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectIssueSearchResponse>;
+
+    /**
+     * 
+     * @summary Update Project Issue
+     * @param {ProjectIssuesApiUpdateProjectIssueRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectIssuesApiInterface
+     */
+    updateProjectIssue(requestParameters: ProjectIssuesApiUpdateProjectIssueRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectIssueResponse>;
+
+}
+
+/**
+ * Request parameters for addUserComment operation in ProjectIssuesApi.
+ * @export
+ * @interface ProjectIssuesApiAddUserCommentRequest
+ */
+export interface ProjectIssuesApiAddUserCommentRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssuesApiAddUserComment
+     */
+    readonly projectId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssuesApiAddUserComment
+     */
+    readonly issueId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssuesApiAddUserComment
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {ProjectIssueCommentCreate}
+     * @memberof ProjectIssuesApiAddUserComment
+     */
+    readonly projectIssueCommentCreate: ProjectIssueCommentCreate
+}
+
+/**
+ * Request parameters for cancelAllIssues operation in ProjectIssuesApi.
+ * @export
+ * @interface ProjectIssuesApiCancelAllIssuesRequest
+ */
+export interface ProjectIssuesApiCancelAllIssuesRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssuesApiCancelAllIssues
+     */
+    readonly projectId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssuesApiCancelAllIssues
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for cancelIssue operation in ProjectIssuesApi.
+ * @export
+ * @interface ProjectIssuesApiCancelIssueRequest
+ */
+export interface ProjectIssuesApiCancelIssueRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssuesApiCancelIssue
+     */
+    readonly projectId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssuesApiCancelIssue
+     */
+    readonly issueId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssuesApiCancelIssue
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for createProjectIssue operation in ProjectIssuesApi.
+ * @export
+ * @interface ProjectIssuesApiCreateProjectIssueRequest
+ */
+export interface ProjectIssuesApiCreateProjectIssueRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssuesApiCreateProjectIssue
+     */
+    readonly projectId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssuesApiCreateProjectIssue
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {ProjectIssueCreate}
+     * @memberof ProjectIssuesApiCreateProjectIssue
+     */
+    readonly projectIssueCreate: ProjectIssueCreate
+}
+
+/**
+ * Request parameters for deleteIssue operation in ProjectIssuesApi.
+ * @export
+ * @interface ProjectIssuesApiDeleteIssueRequest
+ */
+export interface ProjectIssuesApiDeleteIssueRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssuesApiDeleteIssue
+     */
+    readonly projectId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssuesApiDeleteIssue
+     */
+    readonly issueId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssuesApiDeleteIssue
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for getProjectIssue operation in ProjectIssuesApi.
+ * @export
+ * @interface ProjectIssuesApiGetProjectIssueRequest
+ */
+export interface ProjectIssuesApiGetProjectIssueRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssuesApiGetProjectIssue
+     */
+    readonly projectId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssuesApiGetProjectIssue
+     */
+    readonly issueId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssuesApiGetProjectIssue
+     */
+    readonly workspaceId: string
+}
+
+/**
+ * Request parameters for searchProjectIssues operation in ProjectIssuesApi.
+ * @export
+ * @interface ProjectIssuesApiSearchProjectIssuesRequest
+ */
+export interface ProjectIssuesApiSearchProjectIssuesRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssuesApiSearchProjectIssues
+     */
+    readonly projectId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssuesApiSearchProjectIssues
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {ProjectIssueSearchRequest}
+     * @memberof ProjectIssuesApiSearchProjectIssues
+     */
+    readonly projectIssueSearchRequest: ProjectIssueSearchRequest
+}
+
+/**
+ * Request parameters for updateProjectIssue operation in ProjectIssuesApi.
+ * @export
+ * @interface ProjectIssuesApiUpdateProjectIssueRequest
+ */
+export interface ProjectIssuesApiUpdateProjectIssueRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssuesApiUpdateProjectIssue
+     */
+    readonly projectId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssuesApiUpdateProjectIssue
+     */
+    readonly issueId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectIssuesApiUpdateProjectIssue
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {ProjectIssueUpdate}
+     * @memberof ProjectIssuesApiUpdateProjectIssue
+     */
+    readonly projectIssueUpdate: ProjectIssueUpdate
+}
+
+/**
+ * ProjectIssuesApi - object-oriented interface
+ * @export
+ * @class ProjectIssuesApi
+ * @extends {BaseAPI}
+ */
+export class ProjectIssuesApi extends BaseAPI implements ProjectIssuesApiInterface {
+    /**
+     * 
+     * @summary Add User Comment
+     * @param {ProjectIssuesApiAddUserCommentRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectIssuesApi
+     */
+    public addUserComment(requestParameters: ProjectIssuesApiAddUserCommentRequest, options?: RawAxiosRequestConfig) {
+        return ProjectIssuesApiFp(this.configuration).addUserComment(requestParameters.projectId, requestParameters.issueId, requestParameters.workspaceId, requestParameters.projectIssueCommentCreate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Cancel All Issues
+     * @param {ProjectIssuesApiCancelAllIssuesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectIssuesApi
+     */
+    public cancelAllIssues(requestParameters: ProjectIssuesApiCancelAllIssuesRequest, options?: RawAxiosRequestConfig) {
+        return ProjectIssuesApiFp(this.configuration).cancelAllIssues(requestParameters.projectId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Cancel Issue
+     * @param {ProjectIssuesApiCancelIssueRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectIssuesApi
+     */
+    public cancelIssue(requestParameters: ProjectIssuesApiCancelIssueRequest, options?: RawAxiosRequestConfig) {
+        return ProjectIssuesApiFp(this.configuration).cancelIssue(requestParameters.projectId, requestParameters.issueId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Create Project Issue
+     * @param {ProjectIssuesApiCreateProjectIssueRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectIssuesApi
+     */
+    public createProjectIssue(requestParameters: ProjectIssuesApiCreateProjectIssueRequest, options?: RawAxiosRequestConfig) {
+        return ProjectIssuesApiFp(this.configuration).createProjectIssue(requestParameters.projectId, requestParameters.workspaceId, requestParameters.projectIssueCreate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Delete Issue
+     * @param {ProjectIssuesApiDeleteIssueRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectIssuesApi
+     */
+    public deleteIssue(requestParameters: ProjectIssuesApiDeleteIssueRequest, options?: RawAxiosRequestConfig) {
+        return ProjectIssuesApiFp(this.configuration).deleteIssue(requestParameters.projectId, requestParameters.issueId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Get Project Issue
+     * @param {ProjectIssuesApiGetProjectIssueRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectIssuesApi
+     */
+    public getProjectIssue(requestParameters: ProjectIssuesApiGetProjectIssueRequest, options?: RawAxiosRequestConfig) {
+        return ProjectIssuesApiFp(this.configuration).getProjectIssue(requestParameters.projectId, requestParameters.issueId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Search Project Issues
+     * @param {ProjectIssuesApiSearchProjectIssuesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectIssuesApi
+     */
+    public searchProjectIssues(requestParameters: ProjectIssuesApiSearchProjectIssuesRequest, options?: RawAxiosRequestConfig) {
+        return ProjectIssuesApiFp(this.configuration).searchProjectIssues(requestParameters.projectId, requestParameters.workspaceId, requestParameters.projectIssueSearchRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Update Project Issue
+     * @param {ProjectIssuesApiUpdateProjectIssueRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectIssuesApi
+     */
+    public updateProjectIssue(requestParameters: ProjectIssuesApiUpdateProjectIssueRequest, options?: RawAxiosRequestConfig) {
+        return ProjectIssuesApiFp(this.configuration).updateProjectIssue(requestParameters.projectId, requestParameters.issueId, requestParameters.workspaceId, requestParameters.projectIssueUpdate, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
@@ -50012,6 +64538,156 @@ export const SchedulesApiAxiosParamCreator = function (configuration?: Configura
     return {
         /**
          * 
+         * @summary Bulk Delete Schedules
+         * @param {string} workspaceId 
+         * @param {ScheduleBulkDeleteRequest} scheduleBulkDeleteRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkDeleteSchedules: async (workspaceId: string, scheduleBulkDeleteRequest: ScheduleBulkDeleteRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('bulkDeleteSchedules', 'workspaceId', workspaceId)
+            // verify required parameter 'scheduleBulkDeleteRequest' is not null or undefined
+            assertParamExists('bulkDeleteSchedules', 'scheduleBulkDeleteRequest', scheduleBulkDeleteRequest)
+            const localVarPath = `/v2/schedules/delete`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scheduleBulkDeleteRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Bulk Run Schedules
+         * @param {string} workspaceId 
+         * @param {ScheduleBulkRunRequest} scheduleBulkRunRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkRunSchedules: async (workspaceId: string, scheduleBulkRunRequest: ScheduleBulkRunRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('bulkRunSchedules', 'workspaceId', workspaceId)
+            // verify required parameter 'scheduleBulkRunRequest' is not null or undefined
+            assertParamExists('bulkRunSchedules', 'scheduleBulkRunRequest', scheduleBulkRunRequest)
+            const localVarPath = `/v2/schedules/run`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scheduleBulkRunRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Bulk Update Schedules
+         * @param {string} workspaceId 
+         * @param {ScheduleBulkUpdateRequest} scheduleBulkUpdateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkUpdateSchedules: async (workspaceId: string, scheduleBulkUpdateRequest: ScheduleBulkUpdateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('bulkUpdateSchedules', 'workspaceId', workspaceId)
+            // verify required parameter 'scheduleBulkUpdateRequest' is not null or undefined
+            assertParamExists('bulkUpdateSchedules', 'scheduleBulkUpdateRequest', scheduleBulkUpdateRequest)
+            const localVarPath = `/v2/schedules/update`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scheduleBulkUpdateRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary Create Schedules
          * @param {string} workspaceId 
          * @param {Array<ScheduleCreateRequest>} scheduleCreateRequest 
@@ -50488,6 +65164,48 @@ export const SchedulesApiFp = function(configuration?: Configuration) {
     return {
         /**
          * 
+         * @summary Bulk Delete Schedules
+         * @param {string} workspaceId 
+         * @param {ScheduleBulkDeleteRequest} scheduleBulkDeleteRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async bulkDeleteSchedules(workspaceId: string, scheduleBulkDeleteRequest: ScheduleBulkDeleteRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Completed>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.bulkDeleteSchedules(workspaceId, scheduleBulkDeleteRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SchedulesApi.bulkDeleteSchedules']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Bulk Run Schedules
+         * @param {string} workspaceId 
+         * @param {ScheduleBulkRunRequest} scheduleBulkRunRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async bulkRunSchedules(workspaceId: string, scheduleBulkRunRequest: ScheduleBulkRunRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Completed>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.bulkRunSchedules(workspaceId, scheduleBulkRunRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SchedulesApi.bulkRunSchedules']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Bulk Update Schedules
+         * @param {string} workspaceId 
+         * @param {ScheduleBulkUpdateRequest} scheduleBulkUpdateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async bulkUpdateSchedules(workspaceId: string, scheduleBulkUpdateRequest: ScheduleBulkUpdateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Completed>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.bulkUpdateSchedules(workspaceId, scheduleBulkUpdateRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SchedulesApi.bulkUpdateSchedules']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @summary Create Schedules
          * @param {string} workspaceId 
          * @param {Array<ScheduleCreateRequest>} scheduleCreateRequest 
@@ -50630,6 +65348,36 @@ export const SchedulesApiFactory = function (configuration?: Configuration, base
     return {
         /**
          * 
+         * @summary Bulk Delete Schedules
+         * @param {SchedulesApiBulkDeleteSchedulesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkDeleteSchedules(requestParameters: SchedulesApiBulkDeleteSchedulesRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed> {
+            return localVarFp.bulkDeleteSchedules(requestParameters.workspaceId, requestParameters.scheduleBulkDeleteRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Bulk Run Schedules
+         * @param {SchedulesApiBulkRunSchedulesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkRunSchedules(requestParameters: SchedulesApiBulkRunSchedulesRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed> {
+            return localVarFp.bulkRunSchedules(requestParameters.workspaceId, requestParameters.scheduleBulkRunRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Bulk Update Schedules
+         * @param {SchedulesApiBulkUpdateSchedulesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        bulkUpdateSchedules(requestParameters: SchedulesApiBulkUpdateSchedulesRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed> {
+            return localVarFp.bulkUpdateSchedules(requestParameters.workspaceId, requestParameters.scheduleBulkUpdateRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary Create Schedules
          * @param {SchedulesApiCreateSchedulesRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -50729,6 +65477,36 @@ export const SchedulesApiFactory = function (configuration?: Configuration, base
 export interface SchedulesApiInterface {
     /**
      * 
+     * @summary Bulk Delete Schedules
+     * @param {SchedulesApiBulkDeleteSchedulesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SchedulesApiInterface
+     */
+    bulkDeleteSchedules(requestParameters: SchedulesApiBulkDeleteSchedulesRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed>;
+
+    /**
+     * 
+     * @summary Bulk Run Schedules
+     * @param {SchedulesApiBulkRunSchedulesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SchedulesApiInterface
+     */
+    bulkRunSchedules(requestParameters: SchedulesApiBulkRunSchedulesRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed>;
+
+    /**
+     * 
+     * @summary Bulk Update Schedules
+     * @param {SchedulesApiBulkUpdateSchedulesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SchedulesApiInterface
+     */
+    bulkUpdateSchedules(requestParameters: SchedulesApiBulkUpdateSchedulesRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed>;
+
+    /**
+     * 
      * @summary Create Schedules
      * @param {SchedulesApiCreateSchedulesRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -50817,6 +65595,69 @@ export interface SchedulesApiInterface {
      */
     updateSchedule(requestParameters: SchedulesApiUpdateScheduleRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScheduleResponse>;
 
+}
+
+/**
+ * Request parameters for bulkDeleteSchedules operation in SchedulesApi.
+ * @export
+ * @interface SchedulesApiBulkDeleteSchedulesRequest
+ */
+export interface SchedulesApiBulkDeleteSchedulesRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof SchedulesApiBulkDeleteSchedules
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {ScheduleBulkDeleteRequest}
+     * @memberof SchedulesApiBulkDeleteSchedules
+     */
+    readonly scheduleBulkDeleteRequest: ScheduleBulkDeleteRequest
+}
+
+/**
+ * Request parameters for bulkRunSchedules operation in SchedulesApi.
+ * @export
+ * @interface SchedulesApiBulkRunSchedulesRequest
+ */
+export interface SchedulesApiBulkRunSchedulesRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof SchedulesApiBulkRunSchedules
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {ScheduleBulkRunRequest}
+     * @memberof SchedulesApiBulkRunSchedules
+     */
+    readonly scheduleBulkRunRequest: ScheduleBulkRunRequest
+}
+
+/**
+ * Request parameters for bulkUpdateSchedules operation in SchedulesApi.
+ * @export
+ * @interface SchedulesApiBulkUpdateSchedulesRequest
+ */
+export interface SchedulesApiBulkUpdateSchedulesRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof SchedulesApiBulkUpdateSchedules
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {ScheduleBulkUpdateRequest}
+     * @memberof SchedulesApiBulkUpdateSchedules
+     */
+    readonly scheduleBulkUpdateRequest: ScheduleBulkUpdateRequest
 }
 
 /**
@@ -51057,6 +65898,42 @@ export interface SchedulesApiUpdateScheduleRequest {
  * @extends {BaseAPI}
  */
 export class SchedulesApi extends BaseAPI implements SchedulesApiInterface {
+    /**
+     * 
+     * @summary Bulk Delete Schedules
+     * @param {SchedulesApiBulkDeleteSchedulesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SchedulesApi
+     */
+    public bulkDeleteSchedules(requestParameters: SchedulesApiBulkDeleteSchedulesRequest, options?: RawAxiosRequestConfig) {
+        return SchedulesApiFp(this.configuration).bulkDeleteSchedules(requestParameters.workspaceId, requestParameters.scheduleBulkDeleteRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Bulk Run Schedules
+     * @param {SchedulesApiBulkRunSchedulesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SchedulesApi
+     */
+    public bulkRunSchedules(requestParameters: SchedulesApiBulkRunSchedulesRequest, options?: RawAxiosRequestConfig) {
+        return SchedulesApiFp(this.configuration).bulkRunSchedules(requestParameters.workspaceId, requestParameters.scheduleBulkRunRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Bulk Update Schedules
+     * @param {SchedulesApiBulkUpdateSchedulesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SchedulesApi
+     */
+    public bulkUpdateSchedules(requestParameters: SchedulesApiBulkUpdateSchedulesRequest, options?: RawAxiosRequestConfig) {
+        return SchedulesApiFp(this.configuration).bulkUpdateSchedules(requestParameters.workspaceId, requestParameters.scheduleBulkUpdateRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * 
      * @summary Create Schedules
@@ -52356,10 +67233,11 @@ export const SlackApiAxiosParamCreator = function (configuration?: Configuration
          * @summary Get Slack Channels
          * @param {string} slackTeamId 
          * @param {string} workspaceId 
+         * @param {string | null} [types] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getSlackChannels: async (slackTeamId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getSlackChannels: async (slackTeamId: string, workspaceId: string, types?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'slackTeamId' is not null or undefined
             assertParamExists('getSlackChannels', 'slackTeamId', slackTeamId)
             // verify required parameter 'workspaceId' is not null or undefined
@@ -52383,6 +67261,10 @@ export const SlackApiAxiosParamCreator = function (configuration?: Configuration
 
             if (workspaceId !== undefined) {
                 localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+            if (types !== undefined) {
+                localVarQueryParameter['types'] = types;
             }
 
 
@@ -52452,11 +67334,12 @@ export const SlackApiFp = function(configuration?: Configuration) {
          * @summary Get Slack Channels
          * @param {string} slackTeamId 
          * @param {string} workspaceId 
+         * @param {string | null} [types] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getSlackChannels(slackTeamId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<SlackChannelResponse>>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getSlackChannels(slackTeamId, workspaceId, options);
+        async getSlackChannels(slackTeamId: string, workspaceId: string, types?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<SlackChannelResponse>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getSlackChannels(slackTeamId, workspaceId, types, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['SlackApi.getSlackChannels']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -52492,7 +67375,7 @@ export const SlackApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         getSlackChannels(requestParameters: SlackApiGetSlackChannelsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<SlackChannelResponse>> {
-            return localVarFp.getSlackChannels(requestParameters.slackTeamId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+            return localVarFp.getSlackChannels(requestParameters.slackTeamId, requestParameters.workspaceId, requestParameters.types, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -52554,6 +67437,13 @@ export interface SlackApiGetSlackChannelsRequest {
      * @memberof SlackApiGetSlackChannels
      */
     readonly workspaceId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof SlackApiGetSlackChannels
+     */
+    readonly types?: string | null
 }
 
 /**
@@ -52586,7 +67476,7 @@ export class SlackApi extends BaseAPI implements SlackApiInterface {
      * @memberof SlackApi
      */
     public getSlackChannels(requestParameters: SlackApiGetSlackChannelsRequest, options?: RawAxiosRequestConfig) {
-        return SlackApiFp(this.configuration).getSlackChannels(requestParameters.slackTeamId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
+        return SlackApiFp(this.configuration).getSlackChannels(requestParameters.slackTeamId, requestParameters.workspaceId, requestParameters.types, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -53952,6 +68842,51 @@ export const V3ApiAxiosParamCreator = function (configuration?: Configuration) {
             };
         },
         /**
+         * Manually fire the SessionClosed trigger for a live session.  Used from the flow-editor playground so authors can iterate on their close-session branch without waiting ~3h for the natural idle timer.  Behaviour: - Loads the DRAFT branch of the flow (the version being authored). - Validates the flow contains a SessionClosed trigger node. - Validates the session exists in Redis and belongs to the workspace. - Rejects (409) when the session is already suppressed/escalated. - Revokes the pending Celery close-session task. - Marks the session ``session_close_suppressed`` so the scheduled task   cannot fire after this manual run. - Synchronously starts the close-session execution; the actual branch   output streams via the regular session event channel.  Args:     workspace_id: The workspace ID.     flow_id: The flow whose SessionClosed branch should fire.     session_id: The live session id to close.     flow_v3_controller: Injected controller.     user: Current authenticated user (must have UPDATE permission on         the workspace).  Returns:     ManualSessionClosedResponse with run_id and pending status.
+         * @summary Fire Session Closed
+         * @param {string} flowId 
+         * @param {string} sessionId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        fireSessionClosed: async (flowId: string, sessionId: string, workspaceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'flowId' is not null or undefined
+            assertParamExists('fireSessionClosed', 'flowId', flowId)
+            // verify required parameter 'sessionId' is not null or undefined
+            assertParamExists('fireSessionClosed', 'sessionId', sessionId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('fireSessionClosed', 'workspaceId', workspaceId)
+            const localVarPath = `/v3/flows/{flow_id}/sessions/{session_id}/fire-session-closed`
+                .replace(`{${"flow_id"}}`, encodeURIComponent(String(flowId)))
+                .replace(`{${"session_id"}}`, encodeURIComponent(String(sessionId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (workspaceId !== undefined) {
+                localVarQueryParameter['workspace_id'] = workspaceId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Get all v3 components with full metadata, organized by category.  Returns V2-compatible component structure with rich metadata including: - display_name, description, icon - Parameter definitions with types, defaults, UI field types - Output field definitions - Category organization  This endpoint is compatible with the v2 flow editor UI.  Returns:     Dict mapping category names to component definitions.     Example: {\"inputs\": {\"ChatInput\": {...}}, \"llms\": {\"OpenAILLM\": {...}}}
          * @summary Get All Components V3
          * @param {*} [options] Override http request option.
@@ -54343,6 +69278,21 @@ export const V3ApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Manually fire the SessionClosed trigger for a live session.  Used from the flow-editor playground so authors can iterate on their close-session branch without waiting ~3h for the natural idle timer.  Behaviour: - Loads the DRAFT branch of the flow (the version being authored). - Validates the flow contains a SessionClosed trigger node. - Validates the session exists in Redis and belongs to the workspace. - Rejects (409) when the session is already suppressed/escalated. - Revokes the pending Celery close-session task. - Marks the session ``session_close_suppressed`` so the scheduled task   cannot fire after this manual run. - Synchronously starts the close-session execution; the actual branch   output streams via the regular session event channel.  Args:     workspace_id: The workspace ID.     flow_id: The flow whose SessionClosed branch should fire.     session_id: The live session id to close.     flow_v3_controller: Injected controller.     user: Current authenticated user (must have UPDATE permission on         the workspace).  Returns:     ManualSessionClosedResponse with run_id and pending status.
+         * @summary Fire Session Closed
+         * @param {string} flowId 
+         * @param {string} sessionId 
+         * @param {string} workspaceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async fireSessionClosed(flowId: string, sessionId: string, workspaceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ManualSessionClosedResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.fireSessionClosed(flowId, sessionId, workspaceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['V3Api.fireSessionClosed']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Get all v3 components with full metadata, organized by category.  Returns V2-compatible component structure with rich metadata including: - display_name, description, icon - Parameter definitions with types, defaults, UI field types - Output field definitions - Category organization  This endpoint is compatible with the v2 flow editor UI.  Returns:     Dict mapping category names to component definitions.     Example: {\"inputs\": {\"ChatInput\": {...}}, \"llms\": {\"OpenAILLM\": {...}}}
          * @summary Get All Components V3
          * @param {*} [options] Override http request option.
@@ -54497,6 +69447,16 @@ export const V3ApiFactory = function (configuration?: Configuration, basePath?: 
             return localVarFp.createV3FlowAssistantSession(requestParameters.workspaceId, requestParameters.flowAssistantSessionCreateRequest, options).then((request) => request(axios, basePath));
         },
         /**
+         * Manually fire the SessionClosed trigger for a live session.  Used from the flow-editor playground so authors can iterate on their close-session branch without waiting ~3h for the natural idle timer.  Behaviour: - Loads the DRAFT branch of the flow (the version being authored). - Validates the flow contains a SessionClosed trigger node. - Validates the session exists in Redis and belongs to the workspace. - Rejects (409) when the session is already suppressed/escalated. - Revokes the pending Celery close-session task. - Marks the session ``session_close_suppressed`` so the scheduled task   cannot fire after this manual run. - Synchronously starts the close-session execution; the actual branch   output streams via the regular session event channel.  Args:     workspace_id: The workspace ID.     flow_id: The flow whose SessionClosed branch should fire.     session_id: The live session id to close.     flow_v3_controller: Injected controller.     user: Current authenticated user (must have UPDATE permission on         the workspace).  Returns:     ManualSessionClosedResponse with run_id and pending status.
+         * @summary Fire Session Closed
+         * @param {V3ApiFireSessionClosedRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        fireSessionClosed(requestParameters: V3ApiFireSessionClosedRequest, options?: RawAxiosRequestConfig): AxiosPromise<ManualSessionClosedResponse> {
+            return localVarFp.fireSessionClosed(requestParameters.flowId, requestParameters.sessionId, requestParameters.workspaceId, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Get all v3 components with full metadata, organized by category.  Returns V2-compatible component structure with rich metadata including: - display_name, description, icon - Parameter definitions with types, defaults, UI field types - Output field definitions - Category organization  This endpoint is compatible with the v2 flow editor UI.  Returns:     Dict mapping category names to component definitions.     Example: {\"inputs\": {\"ChatInput\": {...}}, \"llms\": {\"OpenAILLM\": {...}}}
          * @summary Get All Components V3
          * @param {*} [options] Override http request option.
@@ -54612,6 +69572,16 @@ export interface V3ApiInterface {
      * @memberof V3ApiInterface
      */
     createV3FlowAssistantSession(requestParameters: V3ApiCreateV3FlowAssistantSessionRequest, options?: RawAxiosRequestConfig): AxiosPromise<FlowSessionResponse>;
+
+    /**
+     * Manually fire the SessionClosed trigger for a live session.  Used from the flow-editor playground so authors can iterate on their close-session branch without waiting ~3h for the natural idle timer.  Behaviour: - Loads the DRAFT branch of the flow (the version being authored). - Validates the flow contains a SessionClosed trigger node. - Validates the session exists in Redis and belongs to the workspace. - Rejects (409) when the session is already suppressed/escalated. - Revokes the pending Celery close-session task. - Marks the session ``session_close_suppressed`` so the scheduled task   cannot fire after this manual run. - Synchronously starts the close-session execution; the actual branch   output streams via the regular session event channel.  Args:     workspace_id: The workspace ID.     flow_id: The flow whose SessionClosed branch should fire.     session_id: The live session id to close.     flow_v3_controller: Injected controller.     user: Current authenticated user (must have UPDATE permission on         the workspace).  Returns:     ManualSessionClosedResponse with run_id and pending status.
+     * @summary Fire Session Closed
+     * @param {V3ApiFireSessionClosedRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof V3ApiInterface
+     */
+    fireSessionClosed(requestParameters: V3ApiFireSessionClosedRequest, options?: RawAxiosRequestConfig): AxiosPromise<ManualSessionClosedResponse>;
 
     /**
      * Get all v3 components with full metadata, organized by category.  Returns V2-compatible component structure with rich metadata including: - display_name, description, icon - Parameter definitions with types, defaults, UI field types - Output field definitions - Category organization  This endpoint is compatible with the v2 flow editor UI.  Returns:     Dict mapping category names to component definitions.     Example: {\"inputs\": {\"ChatInput\": {...}}, \"llms\": {\"OpenAILLM\": {...}}}
@@ -54743,6 +69713,34 @@ export interface V3ApiCreateV3FlowAssistantSessionRequest {
      * @memberof V3ApiCreateV3FlowAssistantSession
      */
     readonly flowAssistantSessionCreateRequest: FlowAssistantSessionCreateRequest
+}
+
+/**
+ * Request parameters for fireSessionClosed operation in V3Api.
+ * @export
+ * @interface V3ApiFireSessionClosedRequest
+ */
+export interface V3ApiFireSessionClosedRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof V3ApiFireSessionClosed
+     */
+    readonly flowId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof V3ApiFireSessionClosed
+     */
+    readonly sessionId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof V3ApiFireSessionClosed
+     */
+    readonly workspaceId: string
 }
 
 /**
@@ -54935,6 +69933,18 @@ export class V3Api extends BaseAPI implements V3ApiInterface {
      */
     public createV3FlowAssistantSession(requestParameters: V3ApiCreateV3FlowAssistantSessionRequest, options?: RawAxiosRequestConfig) {
         return V3ApiFp(this.configuration).createV3FlowAssistantSession(requestParameters.workspaceId, requestParameters.flowAssistantSessionCreateRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Manually fire the SessionClosed trigger for a live session.  Used from the flow-editor playground so authors can iterate on their close-session branch without waiting ~3h for the natural idle timer.  Behaviour: - Loads the DRAFT branch of the flow (the version being authored). - Validates the flow contains a SessionClosed trigger node. - Validates the session exists in Redis and belongs to the workspace. - Rejects (409) when the session is already suppressed/escalated. - Revokes the pending Celery close-session task. - Marks the session ``session_close_suppressed`` so the scheduled task   cannot fire after this manual run. - Synchronously starts the close-session execution; the actual branch   output streams via the regular session event channel.  Args:     workspace_id: The workspace ID.     flow_id: The flow whose SessionClosed branch should fire.     session_id: The live session id to close.     flow_v3_controller: Injected controller.     user: Current authenticated user (must have UPDATE permission on         the workspace).  Returns:     ManualSessionClosedResponse with run_id and pending status.
+     * @summary Fire Session Closed
+     * @param {V3ApiFireSessionClosedRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof V3Api
+     */
+    public fireSessionClosed(requestParameters: V3ApiFireSessionClosedRequest, options?: RawAxiosRequestConfig) {
+        return V3ApiFp(this.configuration).fireSessionClosed(requestParameters.flowId, requestParameters.sessionId, requestParameters.workspaceId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -56104,6 +71114,53 @@ export const WorkspacesApiAxiosParamCreator = function (configuration?: Configur
             };
         },
         /**
+         * Update the auto-recharge settings for a workspace.  When enabled, the workspace is automatically topped up with ``amount`` credits whenever the available balance drops below ``threshold``. Requires a paid subscription plan with a payment method on file. Only workspace owners and admins can update this setting.
+         * @summary Update Workspace Auto Recharge
+         * @param {string} workspaceId 
+         * @param {WorkspaceAutoRechargeRequest} workspaceAutoRechargeRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateWorkspaceAutoRecharge: async (workspaceId: string, workspaceAutoRechargeRequest: WorkspaceAutoRechargeRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('updateWorkspaceAutoRecharge', 'workspaceId', workspaceId)
+            // verify required parameter 'workspaceAutoRechargeRequest' is not null or undefined
+            assertParamExists('updateWorkspaceAutoRecharge', 'workspaceAutoRechargeRequest', workspaceAutoRechargeRequest)
+            const localVarPath = `/v2/workspaces/{workspace_id}/auto-recharge`
+                .replace(`{${"workspace_id"}}`, encodeURIComponent(String(workspaceId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication APIKeyHeader required
+            await setApiKeyToObject(localVarHeaderParameter, "Api-Key", configuration)
+
+            // authentication HTTPBearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(workspaceAutoRechargeRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Update the credit alert threshold for a workspace. When the credit balance drops to or below the threshold, email and in-app notifications are sent. Set credit_alert_threshold to null to use the system default (10% of monthly plan value). Available to all plan tiers. Only workspace owners and admins can update this setting.
          * @summary Update Workspace Credit Alert Threshold
          * @param {string} workspaceId 
@@ -56381,6 +71438,20 @@ export const WorkspacesApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Update the auto-recharge settings for a workspace.  When enabled, the workspace is automatically topped up with ``amount`` credits whenever the available balance drops below ``threshold``. Requires a paid subscription plan with a payment method on file. Only workspace owners and admins can update this setting.
+         * @summary Update Workspace Auto Recharge
+         * @param {string} workspaceId 
+         * @param {WorkspaceAutoRechargeRequest} workspaceAutoRechargeRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async updateWorkspaceAutoRecharge(workspaceId: string, workspaceAutoRechargeRequest: WorkspaceAutoRechargeRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkspaceResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateWorkspaceAutoRecharge(workspaceId, workspaceAutoRechargeRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['WorkspacesApi.updateWorkspaceAutoRecharge']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Update the credit alert threshold for a workspace. When the credit balance drops to or below the threshold, email and in-app notifications are sent. Set credit_alert_threshold to null to use the system default (10% of monthly plan value). Available to all plan tiers. Only workspace owners and admins can update this setting.
          * @summary Update Workspace Credit Alert Threshold
          * @param {string} workspaceId 
@@ -56524,6 +71595,16 @@ export const WorkspacesApiFactory = function (configuration?: Configuration, bas
             return localVarFp.updateWorkspace(requestParameters.workspaceId, requestParameters.workspaceUpdateRequest, options).then((request) => request(axios, basePath));
         },
         /**
+         * Update the auto-recharge settings for a workspace.  When enabled, the workspace is automatically topped up with ``amount`` credits whenever the available balance drops below ``threshold``. Requires a paid subscription plan with a payment method on file. Only workspace owners and admins can update this setting.
+         * @summary Update Workspace Auto Recharge
+         * @param {WorkspacesApiUpdateWorkspaceAutoRechargeRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateWorkspaceAutoRecharge(requestParameters: WorkspacesApiUpdateWorkspaceAutoRechargeRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkspaceResponse> {
+            return localVarFp.updateWorkspaceAutoRecharge(requestParameters.workspaceId, requestParameters.workspaceAutoRechargeRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Update the credit alert threshold for a workspace. When the credit balance drops to or below the threshold, email and in-app notifications are sent. Set credit_alert_threshold to null to use the system default (10% of monthly plan value). Available to all plan tiers. Only workspace owners and admins can update this setting.
          * @summary Update Workspace Credit Alert Threshold
          * @param {WorkspacesApiUpdateWorkspaceCreditAlertThresholdRequest} requestParameters Request parameters.
@@ -56651,6 +71732,16 @@ export interface WorkspacesApiInterface {
      * @memberof WorkspacesApiInterface
      */
     updateWorkspace(requestParameters: WorkspacesApiUpdateWorkspaceRequest, options?: RawAxiosRequestConfig): AxiosPromise<Completed>;
+
+    /**
+     * Update the auto-recharge settings for a workspace.  When enabled, the workspace is automatically topped up with ``amount`` credits whenever the available balance drops below ``threshold``. Requires a paid subscription plan with a payment method on file. Only workspace owners and admins can update this setting.
+     * @summary Update Workspace Auto Recharge
+     * @param {WorkspacesApiUpdateWorkspaceAutoRechargeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof WorkspacesApiInterface
+     */
+    updateWorkspaceAutoRecharge(requestParameters: WorkspacesApiUpdateWorkspaceAutoRechargeRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkspaceResponse>;
 
     /**
      * Update the credit alert threshold for a workspace. When the credit balance drops to or below the threshold, email and in-app notifications are sent. Set credit_alert_threshold to null to use the system default (10% of monthly plan value). Available to all plan tiers. Only workspace owners and admins can update this setting.
@@ -56846,6 +71937,27 @@ export interface WorkspacesApiUpdateWorkspaceRequest {
 }
 
 /**
+ * Request parameters for updateWorkspaceAutoRecharge operation in WorkspacesApi.
+ * @export
+ * @interface WorkspacesApiUpdateWorkspaceAutoRechargeRequest
+ */
+export interface WorkspacesApiUpdateWorkspaceAutoRechargeRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof WorkspacesApiUpdateWorkspaceAutoRecharge
+     */
+    readonly workspaceId: string
+
+    /**
+     * 
+     * @type {WorkspaceAutoRechargeRequest}
+     * @memberof WorkspacesApiUpdateWorkspaceAutoRecharge
+     */
+    readonly workspaceAutoRechargeRequest: WorkspaceAutoRechargeRequest
+}
+
+/**
  * Request parameters for updateWorkspaceCreditAlertThreshold operation in WorkspacesApi.
  * @export
  * @interface WorkspacesApiUpdateWorkspaceCreditAlertThresholdRequest
@@ -57028,6 +72140,18 @@ export class WorkspacesApi extends BaseAPI implements WorkspacesApiInterface {
      */
     public updateWorkspace(requestParameters: WorkspacesApiUpdateWorkspaceRequest, options?: RawAxiosRequestConfig) {
         return WorkspacesApiFp(this.configuration).updateWorkspace(requestParameters.workspaceId, requestParameters.workspaceUpdateRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Update the auto-recharge settings for a workspace.  When enabled, the workspace is automatically topped up with ``amount`` credits whenever the available balance drops below ``threshold``. Requires a paid subscription plan with a payment method on file. Only workspace owners and admins can update this setting.
+     * @summary Update Workspace Auto Recharge
+     * @param {WorkspacesApiUpdateWorkspaceAutoRechargeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof WorkspacesApi
+     */
+    public updateWorkspaceAutoRecharge(requestParameters: WorkspacesApiUpdateWorkspaceAutoRechargeRequest, options?: RawAxiosRequestConfig) {
+        return WorkspacesApiFp(this.configuration).updateWorkspaceAutoRecharge(requestParameters.workspaceId, requestParameters.workspaceAutoRechargeRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

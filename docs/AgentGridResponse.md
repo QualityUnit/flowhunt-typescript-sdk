@@ -12,7 +12,6 @@ Name | Type | Description | Notes
 **description** | **string** |  | [optional] [default to undefined]
 **schema_fields** | [**Array&lt;AgentGridFieldResponse&gt;**](AgentGridFieldResponse.md) | List of fields defining the table schema | [default to undefined]
 **semantic_search_enabled** | **boolean** | Whether semantic search is enabled | [default to undefined]
-**row_count** | **number** | Number of rows in the table | [default to undefined]
 **created_at** | **string** | Creation timestamp | [default to undefined]
 **updated_at** | **string** | Last update timestamp | [default to undefined]
 
@@ -28,7 +27,6 @@ const instance: AgentGridResponse = {
     description,
     schema_fields,
     semantic_search_enabled,
-    row_count,
     created_at,
     updated_at,
 };

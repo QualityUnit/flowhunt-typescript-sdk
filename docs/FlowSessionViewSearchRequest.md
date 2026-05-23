@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **created_at_filter** | **{ [key: string]: any; }** |  | [optional] [default to undefined]
 **last_message_at_filter** | **{ [key: string]: any; }** |  | [optional] [default to undefined]
 **duration_filter** | **{ [key: string]: any; }** |  | [optional] [default to undefined]
-**msg_count_filter** | **{ [key: string]: any; }** |  | [optional] [default to undefined]
+**msg_count_filter** | **number** |  | [optional] [default to undefined]
 **credits_filter** | **{ [key: string]: any; }** |  | [optional] [default to undefined]
 **chatbot_name** | **string** |  | [optional] [default to undefined]
 **flow_name** | **string** |  | [optional] [default to undefined]
@@ -20,6 +20,8 @@ Name | Type | Description | Notes
 **pagination** | [**Pagination**](Pagination.md) |  | [optional] [default to undefined]
 **positive_feedback** | **number** |  | [optional] [default to undefined]
 **negative_feedback** | **number** |  | [optional] [default to undefined]
+**error_message** | **number** |  | [optional] [default to undefined]
+**status_filter** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -42,6 +44,8 @@ const instance: FlowSessionViewSearchRequest = {
     pagination,
     positive_feedback,
     negative_feedback,
+    error_message,
+    status_filter,
 };
 ```
 

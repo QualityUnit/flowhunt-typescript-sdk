@@ -4,11 +4,123 @@ All URIs are relative to *https://api.flowhunt.io*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
+|[**bulkDeleteChatbots**](#bulkdeletechatbots) | **POST** /v2/chatbots/delete | Bulk Delete Chatbots|
+|[**bulkUpdateChatbots**](#bulkupdatechatbots) | **PUT** /v2/chatbots/update | Bulk Update Chatbots|
 |[**createChatbot**](#createchatbot) | **POST** /v2/chatbots/create | Create Chatbot|
 |[**deleteChatbot**](#deletechatbot) | **DELETE** /v2/chatbots/{chatbot_id} | Delete Chatbot|
 |[**getChatbot**](#getchatbot) | **GET** /v2/chatbots/{chatbot_id} | Get Chatbot|
 |[**searchChatbots**](#searchchatbots) | **POST** /v2/chatbots/ | Search Chatbots|
 |[**updateChatbot**](#updatechatbot) | **PUT** /v2/chatbots/{chatbot_id} | Update Chatbot|
+
+# **bulkDeleteChatbots**
+> Completed bulkDeleteChatbots(chatbotBulkDeleteRequest)
+
+
+### Example
+
+```typescript
+import {
+    ChatbotsApi,
+    Configuration,
+    ChatbotBulkDeleteRequest
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new ChatbotsApi(configuration);
+
+let workspaceId: string; // (default to undefined)
+let chatbotBulkDeleteRequest: ChatbotBulkDeleteRequest; //
+
+const { status, data } = await apiInstance.bulkDeleteChatbots(
+    workspaceId,
+    chatbotBulkDeleteRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **chatbotBulkDeleteRequest** | **ChatbotBulkDeleteRequest**|  | |
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**Completed**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **bulkUpdateChatbots**
+> Completed bulkUpdateChatbots(chatbotBulkUpdateRequest)
+
+
+### Example
+
+```typescript
+import {
+    ChatbotsApi,
+    Configuration,
+    ChatbotBulkUpdateRequest
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new ChatbotsApi(configuration);
+
+let workspaceId: string; // (default to undefined)
+let chatbotBulkUpdateRequest: ChatbotBulkUpdateRequest; //
+
+const { status, data } = await apiInstance.bulkUpdateChatbots(
+    workspaceId,
+    chatbotBulkUpdateRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **chatbotBulkUpdateRequest** | **ChatbotBulkUpdateRequest**|  | |
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**Completed**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **createChatbot**
 > ChatbotResponse createChatbot(chatbotCreateRequest)

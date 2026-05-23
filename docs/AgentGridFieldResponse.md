@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **name** | **string** | Field name | [default to undefined]
 **field_type** | [**AgentGridFieldType**](AgentGridFieldType.md) | Field type | [default to undefined]
 **required** | **boolean** | Whether the field is required | [default to undefined]
+**unique** | **boolean** | Whether the field is part of the unique-key set. Inserts with matching composite values upsert the existing row in place. | [optional] [default to false]
 
 ## Example
 
@@ -19,6 +20,7 @@ const instance: AgentGridFieldResponse = {
     name,
     field_type,
     required,
+    unique,
 };
 ```
 

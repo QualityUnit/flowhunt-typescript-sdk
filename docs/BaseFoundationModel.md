@@ -7,15 +7,53 @@
 
 * `FluxSchnell` (value: `'flux-schnell'`)
 
+* `Flux2Max` (value: `'flux-2-max'`)
+
+* `Flux2Flex` (value: `'flux-2-flex'`)
+
+* `Flux2Pro` (value: `'flux-2-pro'`)
+
+* `FluxKontextMax` (value: `'flux-kontext-max'`)
+
+* `FluxKontextPro` (value: `'flux-kontext-pro'`)
+
+* `Flux11ProUltra` (value: `'flux-1.1-pro-ultra'`)
+
+* `Flux2Klein4b` (value: `'flux-2-klein-4b'`)
+
+* `FluxDevLora` (value: `'flux-dev-lora'`)
+
+* `FluxFast` (value: `'flux-fast'`)
+
+* `FluxKontextDev` (value: `'flux-kontext-dev'`)
+
+* `FluxKontextFast` (value: `'flux-kontext-fast'`)
+
+* `MultiImageKontextMax` (value: `'multi-image-kontext-max'`)
+
+* `MultiImageKontextPro` (value: `'multi-image-kontext-pro'`)
+
+* `RestoreImage` (value: `'restore-image'`)
+
+* `MultiImageList` (value: `'multi-image-list'`)
+
 * `StableDiffusion35Medium` (value: `'stable-diffusion-3.5-medium'`)
 
 * `StableDiffusion35LargeTurbo` (value: `'stable-diffusion-3.5-large-turbo'`)
 
 * `StableDiffusion35Large` (value: `'stable-diffusion-3.5-large'`)
 
+* `StableDiffusion` (value: `'stable-diffusion'`)
+
 * `Imagen3` (value: `'imagen-3'`)
 
 * `Imagen3Fast` (value: `'imagen-3-fast'`)
+
+* `Imagen4` (value: `'imagen-4'`)
+
+* `Imagen4Ultra` (value: `'imagen-4-ultra'`)
+
+* `Imagen4Fast` (value: `'imagen-4-fast'`)
 
 * `IdeogramV2` (value: `'ideogram-v2'`)
 
@@ -33,6 +71,8 @@
 
 * `GptImage15` (value: `'gpt-image-1.5'`)
 
+* `GptImage2` (value: `'gpt-image-2'`)
+
 * `Sora2` (value: `'sora-2'`)
 
 * `NanoBanana` (value: `'nano-banana'`)
@@ -44,6 +84,80 @@
 * `QwenImageEditPlus` (value: `'qwen-image-edit-plus'`)
 
 * `QwenImage` (value: `'qwen-image'`)
+
+* `QwenImageEdit` (value: `'qwen-image-edit'`)
+
+* `RecraftV4` (value: `'recraft-v4'`)
+
+* `RecraftV4Pro` (value: `'recraft-v4-pro'`)
+
+* `RecraftV4Svg` (value: `'recraft-v4-svg'`)
+
+* `RecraftV4ProSvg` (value: `'recraft-v4-pro-svg'`)
+
+* `RecraftV3` (value: `'recraft-v3'`)
+
+* `RecraftV3Svg` (value: `'recraft-v3-svg'`)
+
+* `Seedream45` (value: `'seedream-4.5'`)
+
+* `Seedream4` (value: `'seedream-4'`)
+
+* `Seedream3` (value: `'seedream-3'`)
+
+* `Photon` (value: `'photon'`)
+
+* `PhotonFlash` (value: `'photon-flash'`)
+
+* `GrokImagineImage` (value: `'grok-imagine-image'`)
+
+* `HunyuanImage3` (value: `'hunyuan-image-3'`)
+
+* `MinimaxImage01` (value: `'minimax-image-01'`)
+
+* `ZImageTurbo` (value: `'z-image-turbo'`)
+
+* `PImage` (value: `'p-image'`)
+
+* `PImageLora` (value: `'p-image-lora'`)
+
+* `PImageEdit` (value: `'p-image-edit'`)
+
+* `SdxlLightning` (value: `'sdxl-lightning'`)
+
+* `Wan22Image` (value: `'wan-2.2-image'`)
+
+* `GrokImagineVideo` (value: `'grok-imagine-video'`)
+
+* `Gen45` (value: `'gen-4.5'`)
+
+* `KlingV3Video` (value: `'kling-v3-video'`)
+
+* `KlingV3OmniVideo` (value: `'kling-v3-omni-video'`)
+
+* `KlingO1` (value: `'kling-o1'`)
+
+* `KlingV26` (value: `'kling-v2.6'`)
+
+* `KlingV25TurboPro` (value: `'kling-v2.5-turbo-pro'`)
+
+* `KlingV21Master` (value: `'kling-v2.1-master'`)
+
+* `KlingV21` (value: `'kling-v2.1'`)
+
+* `KlingV20` (value: `'kling-v2.0'`)
+
+* `KlingV16Pro` (value: `'kling-v1.6-pro'`)
+
+* `KlingV16Standard` (value: `'kling-v1.6-standard'`)
+
+* `DreamactorM20` (value: `'dreamactor-m2.0'`)
+
+* `Seedance1Pro` (value: `'seedance-1-pro'`)
+
+* `Seedance1Lite` (value: `'seedance-1-lite'`)
+
+* `Seedance1ProFast` (value: `'seedance-1-pro-fast'`)
 
 * `Wan22AnimateReplace` (value: `'wan-2.2-animate-replace'`)
 

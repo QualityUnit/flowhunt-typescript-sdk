@@ -3,7 +3,7 @@
 
 ## Enum
 
-* `ClaudeSonnet45` (value: `'Claude Sonnet 4.5'`)
+* `ClaudeSonnet46` (value: `'Claude Sonnet 4.6'`)
 
 * `Gpt41` (value: `'GPT4.1'`)
 
