@@ -13,8 +13,9 @@ Name | Type | Description | Notes
 **category** | **string** | Tool category (e.g., \&#39;data_processing\&#39;, \&#39;airtable\&#39;) | [default to undefined]
 **icon** | **string** | Icon identifier | [default to undefined]
 **beta** | **boolean** | Whether this tool is in beta | [optional] [default to false]
-**available_plans** | **Array&lt;string&gt;** | List of subscription plans this tool is available on | [optional] [default to undefined]
+**available_plans** | **Array&lt;string | null&gt;** | List of subscription plans this tool is available on | [optional] [default to undefined]
 **is_hitl** | **boolean** | Whether this tool requires human-in-the-loop approval | [optional] [default to false]
+**returns_example** | **{ [key: string]: any; }** |  | [optional] [default to undefined]
 **parameters** | [**Array&lt;V3ToolParameterResponse&gt;**](V3ToolParameterResponse.md) | Tool parameters | [optional] [default to undefined]
 **exclusive_groups** | [**{ [key: string]: V3ExclusiveGroupResponse; }**](V3ExclusiveGroupResponse.md) |  | [optional] [default to undefined]
 
@@ -33,6 +34,7 @@ const instance: V3ToolResponse = {
     beta,
     available_plans,
     is_hitl,
+    returns_example,
     parameters,
     exclusive_groups,
 };

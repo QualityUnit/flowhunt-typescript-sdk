@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **status** | [**FlowCronStatus**](FlowCronStatus.md) |  | [default to undefined]
 **input_text** | **string** |  | [optional] [default to undefined]
 **variables** | **{ [key: string]: any; }** |  | [optional] [default to undefined]
-**interval_settings** | **string** |  | [default to undefined]
+**interval_settings** | **string** | Cron expression, optionally led by CRON_TZ&#x3D;&lt;IANA zone&gt;. Evaluated in UTC without the prefix. | [default to undefined]
 **cron_name** | **string** |  | [default to undefined]
 
 ## Example

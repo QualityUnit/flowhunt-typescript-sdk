@@ -14,6 +14,9 @@ Name | Type | Description | Notes
 **semantic_search_enabled** | **boolean** | Whether semantic search is enabled | [default to undefined]
 **created_at** | **string** | Creation timestamp | [default to undefined]
 **updated_at** | **string** | Last update timestamp | [default to undefined]
+**row_count** | **number** |  | [optional] [default to undefined]
+**free_row_allowance** | **number** |  | [optional] [default to undefined]
+**projected_monthly_overage_credits** | **number** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -29,6 +32,9 @@ const instance: AgentGridResponse = {
     semantic_search_enabled,
     created_at,
     updated_at,
+    row_count,
+    free_row_allowance,
+    projected_monthly_overage_credits,
 };
 ```
 

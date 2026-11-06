@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **transaction_type** | [**TransactionType**](TransactionType.md) |  | [optional] [default to undefined]
 **context_id** | **string** |  | [optional] [default to undefined]
 **context_desc** | **string** |  | [optional] [default to undefined]
+**flow_id** | **string** |  | [optional] [default to undefined]
 **limit** | **number** |  | [optional] [default to undefined]
 **pagination** | [**Pagination**](Pagination.md) |  | [optional] [default to undefined]
 
@@ -26,6 +27,7 @@ const instance: CreditTransactionSearchRequest = {
     transaction_type,
     context_id,
     context_desc,
+    flow_id,
     limit,
     pagination,
 };

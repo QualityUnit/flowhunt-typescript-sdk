@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **string** |  | [optional] [default to undefined]
 **workspace_id** | **string** |  | [optional] [default to undefined]
+**role** | [**Role**](Role.md) |  | [optional] [default to undefined]
 **pagination** | [**Pagination**](Pagination.md) |  | [optional] [default to undefined]
 **limit** | **number** |  | [optional] [default to undefined]
 
@@ -18,6 +19,7 @@ import { WorkspaceSearchRequest } from 'flowhunt';
 const instance: WorkspaceSearchRequest = {
     name,
     workspace_id,
+    role,
     pagination,
     limit,
 };

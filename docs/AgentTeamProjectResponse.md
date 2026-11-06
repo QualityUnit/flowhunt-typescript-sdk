@@ -22,9 +22,11 @@ Name | Type | Description | Notes
 **hitl_mode** | **string** | Tool approval mode: \&#39;disabled\&#39;, \&#39;side_effects_only\&#39;, or \&#39;all_third_party\&#39; | [optional] [default to 'disabled']
 **hitl_approved_tools** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 **model_options** | **{ [key: string]: Array&lt;string&gt;; }** |  | [optional] [default to undefined]
+**reasoning_effort_options** | **{ [key: string]: Array&lt;string&gt;; }** |  | [optional] [default to undefined]
 **sandbox_enabled** | **boolean** | Whether agents run inside an isolated sandbox container. | [optional] [default to false]
 **sandbox_clone_url** | **string** |  | [optional] [default to undefined]
 **sandbox_clone_ref** | **string** |  | [optional] [default to undefined]
+**runner_priority** | [**Array&lt;RunnerPriorityEntryResponse&gt;**](RunnerPriorityEntryResponse.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -49,9 +51,11 @@ const instance: AgentTeamProjectResponse = {
     hitl_mode,
     hitl_approved_tools,
     model_options,
+    reasoning_effort_options,
     sandbox_enabled,
     sandbox_clone_url,
     sandbox_clone_ref,
+    runner_priority,
 };
 ```
 

@@ -22,6 +22,8 @@ Name | Type | Description | Notes
 **created_by** | **string** | Created by user ID | [default to undefined]
 **run_user_comment_id** | **string** |  | [optional] [default to undefined]
 **session_id** | **string** |  | [optional] [default to undefined]
+**runner_id** | **string** |  | [optional] [default to undefined]
+**preferred_harness** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -46,6 +48,8 @@ const instance: ProjectIssueResponse = {
     created_by,
     run_user_comment_id,
     session_id,
+    runner_id,
+    preferred_harness,
 };
 ```
 

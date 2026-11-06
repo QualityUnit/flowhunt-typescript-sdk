@@ -4,73 +4,15 @@ All URIs are relative to *https://api.flowhunt.io*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
-|[**createImageFt**](#createimageft) | **POST** /v2/photo_ai/images/ | Create Image Ft|
 |[**deleteFileFt**](#deletefileft) | **DELETE** /v2/photo_ai/files/{file_key} | Delete File Ft|
-|[**deleteImageFt**](#deleteimageft) | **DELETE** /v2/photo_ai/images/{ft_id} | Delete Image Ft|
 |[**generateImagePrompt**](#generateimageprompt) | **POST** /v2/photo_ai/inference/images/generate-prompt | Generate Image Prompt|
 |[**generateImages**](#generateimages) | **POST** /v2/photo_ai/inference/images | Generate Images|
 |[**getFileFt**](#getfileft) | **GET** /v2/photo_ai/files/{file_key} | Get File Ft|
 |[**getInferenceResults**](#getinferenceresults) | **GET** /v2/photo_ai/inference/results/{inference_id} | Get Inference Results|
-|[**handleReplicateWebhook**](#handlereplicatewebhook) | **POST** /v2/photo_ai/webhooks/replicate | Handle Replicate Webhook|
-|[**searchImageFts**](#searchimagefts) | **POST** /v2/photo_ai/images/search | Search Image Fts|
+|[**handleReplicateInferenceWebhook**](#handlereplicateinferencewebhook) | **POST** /v2/photo_ai/webhooks/replicate/inference | Handle Replicate Inference Webhook|
 |[**searchInferenceHistory**](#searchinferencehistory) | **POST** /v2/photo_ai/inference/history | Search Inference History|
-|[**updateImageFt**](#updateimageft) | **PUT** /v2/photo_ai/images/{ft_id} | Update Image Ft|
+|[**uploadGeneratedVideoToVimeo**](#uploadgeneratedvideotovimeo) | **POST** /v2/photo_ai/inference/upload-to-vimeo | Upload Generated Video To Vimeo|
 |[**uploadImageFt**](#uploadimageft) | **POST** /v2/photo_ai/files/{ft_type}/upload | Upload Image Ft|
-
-# **createImageFt**
-> ImageFTResponse createImageFt(imageFTCreateRequest)
-
-
-### Example
-
-```typescript
-import {
-    FineTuningsApi,
-    Configuration,
-    ImageFTCreateRequest
-} from 'flowhunt';
-
-const configuration = new Configuration();
-const apiInstance = new FineTuningsApi(configuration);
-
-let workspaceId: string; // (default to undefined)
-let imageFTCreateRequest: ImageFTCreateRequest; //
-
-const { status, data } = await apiInstance.createImageFt(
-    workspaceId,
-    imageFTCreateRequest
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **imageFTCreateRequest** | **ImageFTCreateRequest**|  | |
-| **workspaceId** | [**string**] |  | defaults to undefined|
-
-
-### Return type
-
-**ImageFTResponse**
-
-### Authorization
-
-[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**200** | Successful Response |  -  |
-|**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **deleteFileFt**
 > any deleteFileFt()
@@ -110,60 +52,6 @@ const { status, data } = await apiInstance.deleteFileFt(
 ### Return type
 
 **any**
-
-### Authorization
-
-[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**200** | Successful Response |  -  |
-|**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **deleteImageFt**
-> Completed deleteImageFt()
-
-
-### Example
-
-```typescript
-import {
-    FineTuningsApi,
-    Configuration
-} from 'flowhunt';
-
-const configuration = new Configuration();
-const apiInstance = new FineTuningsApi(configuration);
-
-let ftId: string; // (default to undefined)
-let workspaceId: string; // (default to undefined)
-
-const { status, data } = await apiInstance.deleteImageFt(
-    ftId,
-    workspaceId
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **ftId** | [**string**] |  | defaults to undefined|
-| **workspaceId** | [**string**] |  | defaults to undefined|
-
-
-### Return type
-
-**Completed**
 
 ### Authorization
 
@@ -404,9 +292,10 @@ const { status, data } = await apiInstance.getInferenceResults(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **handleReplicateWebhook**
-> Completed handleReplicateWebhook()
+# **handleReplicateInferenceWebhook**
+> Completed handleReplicateInferenceWebhook()
 
+Receive Replicate ``completed`` events for async video/image predictions.  Public, unauthenticated endpoint — protected by Replicate\'s Svix HMAC over the raw request body. On signature mismatch we return 401 without touching the inference row so a spoofed caller cannot mark a pending inference SUCCESS or trigger a spurious charge.
 
 ### Example
 
@@ -420,11 +309,11 @@ const configuration = new Configuration();
 const apiInstance = new FineTuningsApi(configuration);
 
 let workspaceId: string; // (default to undefined)
-let ftId: string; // (default to undefined)
+let inferenceId: string; // (default to undefined)
 
-const { status, data } = await apiInstance.handleReplicateWebhook(
+const { status, data } = await apiInstance.handleReplicateInferenceWebhook(
     workspaceId,
-    ftId
+    inferenceId
 );
 ```
 
@@ -433,7 +322,7 @@ const { status, data } = await apiInstance.handleReplicateWebhook(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **workspaceId** | [**string**] |  | defaults to undefined|
-| **ftId** | [**string**] |  | defaults to undefined|
+| **inferenceId** | [**string**] |  | defaults to undefined|
 
 
 ### Return type
@@ -447,61 +336,6 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**200** | Successful Response |  -  |
-|**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **searchImageFts**
-> Array<ImageFTResponse> searchImageFts(imageFTSearchRequest)
-
-
-### Example
-
-```typescript
-import {
-    FineTuningsApi,
-    Configuration,
-    ImageFTSearchRequest
-} from 'flowhunt';
-
-const configuration = new Configuration();
-const apiInstance = new FineTuningsApi(configuration);
-
-let workspaceId: string; // (default to undefined)
-let imageFTSearchRequest: ImageFTSearchRequest; //
-
-const { status, data } = await apiInstance.searchImageFts(
-    workspaceId,
-    imageFTSearchRequest
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **imageFTSearchRequest** | **ImageFTSearchRequest**|  | |
-| **workspaceId** | [**string**] |  | defaults to undefined|
-
-
-### Return type
-
-**Array<ImageFTResponse>**
-
-### Authorization
-
-[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -568,9 +402,10 @@ const { status, data } = await apiInstance.searchInferenceHistory(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **updateImageFt**
-> ImageFTResponse updateImageFt(imageFTUpdateRequest)
+# **uploadGeneratedVideoToVimeo**
+> VimeoUploadResponse uploadGeneratedVideoToVimeo(vimeoUploadRequest)
 
+Upload a generated video to the workspace\'s connected Vimeo account.
 
 ### Example
 
@@ -578,20 +413,18 @@ const { status, data } = await apiInstance.searchInferenceHistory(
 import {
     FineTuningsApi,
     Configuration,
-    ImageFTUpdateRequest
+    VimeoUploadRequest
 } from 'flowhunt';
 
 const configuration = new Configuration();
 const apiInstance = new FineTuningsApi(configuration);
 
-let ftId: string; // (default to undefined)
 let workspaceId: string; // (default to undefined)
-let imageFTUpdateRequest: ImageFTUpdateRequest; //
+let vimeoUploadRequest: VimeoUploadRequest; //
 
-const { status, data } = await apiInstance.updateImageFt(
-    ftId,
+const { status, data } = await apiInstance.uploadGeneratedVideoToVimeo(
     workspaceId,
-    imageFTUpdateRequest
+    vimeoUploadRequest
 );
 ```
 
@@ -599,14 +432,13 @@ const { status, data } = await apiInstance.updateImageFt(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **imageFTUpdateRequest** | **ImageFTUpdateRequest**|  | |
-| **ftId** | [**string**] |  | defaults to undefined|
+| **vimeoUploadRequest** | **VimeoUploadRequest**|  | |
 | **workspaceId** | [**string**] |  | defaults to undefined|
 
 
 ### Return type
 
-**ImageFTResponse**
+**VimeoUploadResponse**
 
 ### Authorization
 

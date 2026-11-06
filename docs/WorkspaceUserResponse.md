@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **name** | **string** | Name of the user | [default to undefined]
 **avatar_url** | **string** |  | [optional] [default to undefined]
 **role** | [**Role**](Role.md) | Role of the user (A - Admin, E - Editor, M - member, G - Guest) | [default to undefined]
+**activated** | **boolean** | Whether the user has activated their FlowHunt account. Unactivated members can be stored as e.g. AmICited uptime alert recipients but do not receive notifications until they activate. | [optional] [default to false]
 
 ## Example
 
@@ -22,6 +23,7 @@ const instance: WorkspaceUserResponse = {
     name,
     avatar_url,
     role,
+    activated,
 };
 ```
 

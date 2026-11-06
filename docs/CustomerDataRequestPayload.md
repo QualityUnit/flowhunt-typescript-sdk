@@ -1,5 +1,6 @@
 # CustomerDataRequestPayload
 
+Body of Shopify\'s ``customers/data_request`` compliance webhook.
 
 ## Properties
 
@@ -7,9 +8,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **shop_id** | **number** |  | [default to undefined]
 **shop_domain** | **string** |  | [default to undefined]
-**orders_requested** | **Array&lt;number&gt;** |  | [default to undefined]
-**customer** | **{ [key: string]: any; }** |  | [default to undefined]
-**data_request** | **{ [key: string]: any; }** |  | [default to undefined]
+**orders_requested** | **Array&lt;number | null&gt;** |  | [optional] [default to undefined]
+**customer** | **{ [key: string]: any; }** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -21,7 +21,6 @@ const instance: CustomerDataRequestPayload = {
     shop_domain,
     orders_requested,
     customer,
-    data_request,
 };
 ```
 

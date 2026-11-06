@@ -5,13 +5,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**supports_loras** | **boolean** |  | [optional] [default to false]
 **supports_guidance** | **boolean** |  | [optional] [default to false]
 **supports_cfg** | **boolean** |  | [optional] [default to false]
 **supports_steps** | **boolean** |  | [optional] [default to false]
 **supports_multiple_outputs** | **boolean** |  | [optional] [default to false]
 **supports_aspect_ratio** | **boolean** |  | [optional] [default to true]
-**supports_characters** | **boolean** |  | [optional] [default to false]
 **supports_resolution** | **boolean** |  | [optional] [default to false]
 **supports_duration** | **boolean** |  | [optional] [default to false]
 **supports_audio** | **boolean** |  | [optional] [default to false]
@@ -30,13 +28,11 @@ Name | Type | Description | Notes
 import { ModelCapabilitiesResponse } from 'flowhunt';
 
 const instance: ModelCapabilitiesResponse = {
-    supports_loras,
     supports_guidance,
     supports_cfg,
     supports_steps,
     supports_multiple_outputs,
     supports_aspect_ratio,
-    supports_characters,
     supports_resolution,
     supports_duration,
     supports_audio,

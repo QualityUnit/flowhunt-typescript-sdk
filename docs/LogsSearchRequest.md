@@ -16,6 +16,8 @@ Name | Type | Description | Notes
 **page_size** | **number** | Number of results per page | [optional] [default to 50]
 **sort_by** | **string** | Field to sort results by | [optional] [default to 'created_at']
 **sort_direction** | [**SortDirection**](SortDirection.md) | Sort direction (asc or desc) | [optional] [default to undefined]
+**cursor_created_at** | **string** |  | [optional] [default to undefined]
+**cursor_log_id** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -33,6 +35,8 @@ const instance: LogsSearchRequest = {
     page_size,
     sort_by,
     sort_direction,
+    cursor_created_at,
+    cursor_log_id,
 };
 ```
 

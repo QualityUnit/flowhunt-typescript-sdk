@@ -1,0 +1,26 @@
+# AmICitedComparisonAmICitedSpendReconciliation
+
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**current** | [**AmICitedSpendReconciliation**](AmICitedSpendReconciliation.md) |  | [default to undefined]
+**previous** | [**AmICitedSpendReconciliation**](AmICitedSpendReconciliation.md) |  | [default to undefined]
+**changes** | [**{ [key: string]: AvgPositionsValue; }**](AvgPositionsValue.md) |  | [default to undefined]
+**status** | **string** |  | [optional] [default to undefined]
+
+## Example
+
+```typescript
+import { AmICitedComparisonAmICitedSpendReconciliation } from 'flowhunt';
+
+const instance: AmICitedComparisonAmICitedSpendReconciliation = {
+    current,
+    previous,
+    changes,
+    status,
+};
+```
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -1,0 +1,15 @@
+# LinkResourceType
+
+The shop content types the apply job writes into.
+
+## Enum
+
+* `Product` (value: `'product'`)
+
+* `Collection` (value: `'collection'`)
+
+* `Page` (value: `'page'`)
+
+* `Article` (value: `'article'`)
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

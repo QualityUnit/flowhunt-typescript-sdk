@@ -16,7 +16,7 @@ All URIs are relative to *https://api.flowhunt.io*
 |[**serpClusterSplitToSubClusters**](#serpclustersplittosubclusters) | **POST** /v2/serp/clusters/split_sub_clusters | Serp Cluster Split To Sub Clusters|
 |[**serpSearch**](#serpsearch) | **POST** /v2/serp/serp/search | Serp Search|
 |[**serpVolumes**](#serpvolumes) | **POST** /v2/serp/serp/volumes | Serp Volumes|
-|[**serpVolumesPingback**](#serpvolumespingback) | **GET** /v2/serp/serp/volumes/pingback/{id}/{tag} | Serp Volumes Pingback|
+|[**serpVolumesPingback**](#serpvolumespingback) | **GET** /v2/serp/serp/volumes/pingback/{token}/{id}/{tag} | Serp Volumes Pingback|
 
 # **searchClusterQuery**
 > Array<SerpClusterKeywordResponse> searchClusterQuery(serpClusterGroupSearchRequest)
@@ -717,10 +717,12 @@ import {
 const configuration = new Configuration();
 const apiInstance = new SERPApi(configuration);
 
+let token: string; // (default to undefined)
 let id: string; // (default to undefined)
 let tag: string; // (default to undefined)
 
 const { status, data } = await apiInstance.serpVolumesPingback(
+    token,
     id,
     tag
 );
@@ -730,6 +732,7 @@ const { status, data } = await apiInstance.serpVolumesPingback(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
+| **token** | [**string**] |  | defaults to undefined|
 | **id** | [**string**] |  | defaults to undefined|
 | **tag** | [**string**] |  | defaults to undefined|
 

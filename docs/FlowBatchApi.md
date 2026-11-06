@@ -18,10 +18,12 @@ All URIs are relative to *https://api.flowhunt.io*
 |[**executeFiltered_0**](#executefiltered_0) | **POST** /v2/flows/{flow_id}/batch/{batch_run_id}/execute-filtered | Execute Filtered|
 |[**executeRow**](#executerow) | **POST** /v2/flows/{flow_id}/batch/{batch_run_id}/rows/{row_id}/execute | Execute Row|
 |[**executeRow_0**](#executerow_0) | **POST** /v2/flows/{flow_id}/batch/{batch_run_id}/rows/{row_id}/execute | Execute Row|
-|[**exportCsv**](#exportcsv) | **GET** /v2/flows/{flow_id}/batch/{batch_run_id}/export-csv | Export Csv|
-|[**exportCsv_0**](#exportcsv_0) | **GET** /v2/flows/{flow_id}/batch/{batch_run_id}/export-csv | Export Csv|
+|[**exportXlsx**](#exportxlsx) | **GET** /v2/flows/{flow_id}/batch/{batch_run_id}/export-xlsx | Export Xlsx|
+|[**exportXlsx_0**](#exportxlsx_0) | **GET** /v2/flows/{flow_id}/batch/{batch_run_id}/export-xlsx | Export Xlsx|
 |[**getBatchRun**](#getbatchrun) | **GET** /v2/flows/{flow_id}/batch/{batch_run_id} | Get Batch Run|
 |[**getBatchRun_0**](#getbatchrun_0) | **GET** /v2/flows/{flow_id}/batch/{batch_run_id} | Get Batch Run|
+|[**getExportCsvStatus**](#getexportcsvstatus) | **GET** /v2/flows/{flow_id}/batch/{batch_run_id}/export-csv/{task_id} | Get Export Csv Status|
+|[**getExportCsvStatus_0**](#getexportcsvstatus_0) | **GET** /v2/flows/{flow_id}/batch/{batch_run_id}/export-csv/{task_id} | Get Export Csv Status|
 |[**getExportZipStatus**](#getexportzipstatus) | **GET** /v2/flows/{flow_id}/batch/{batch_run_id}/export-zip/{task_id} | Get Export Zip Status|
 |[**getExportZipStatus_0**](#getexportzipstatus_0) | **GET** /v2/flows/{flow_id}/batch/{batch_run_id}/export-zip/{task_id} | Get Export Zip Status|
 |[**importCsv**](#importcsv) | **POST** /v2/flows/{flow_id}/batch/{batch_run_id}/import-csv | Import Csv|
@@ -30,6 +32,8 @@ All URIs are relative to *https://api.flowhunt.io*
 |[**listBatchRuns_0**](#listbatchruns_0) | **GET** /v2/flows/{flow_id}/batch | List Batch Runs|
 |[**searchBatchRun**](#searchbatchrun) | **POST** /v2/flows/{flow_id}/batch/{batch_run_id}/search | Search Batch Run|
 |[**searchBatchRun_0**](#searchbatchrun_0) | **POST** /v2/flows/{flow_id}/batch/{batch_run_id}/search | Search Batch Run|
+|[**startExportCsv**](#startexportcsv) | **POST** /v2/flows/{flow_id}/batch/{batch_run_id}/export-csv | Start Export Csv|
+|[**startExportCsv_0**](#startexportcsv_0) | **POST** /v2/flows/{flow_id}/batch/{batch_run_id}/export-csv | Start Export Csv|
 |[**startExportZip**](#startexportzip) | **POST** /v2/flows/{flow_id}/batch/{batch_run_id}/export-zip | Start Export Zip|
 |[**startExportZip_0**](#startexportzip_0) | **POST** /v2/flows/{flow_id}/batch/{batch_run_id}/export-zip | Start Export Zip|
 |[**stopAllRows**](#stopallrows) | **POST** /v2/flows/{flow_id}/batch/{batch_run_id}/stop-all | Stop All Rows|
@@ -522,16 +526,17 @@ const { status, data } = await apiInstance.deleteRow_0(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **executeBatch**
-> FlowBatchRunResponse executeBatch()
+> FlowBatchRunResponse executeBatch(flowBatchExecuteRequest)
 
-Execute pending rows (or all non-running rows when rerun_all=true) in the batch run.
+Execute rows in the batch run.  Body fields all default, so ``{}`` runs only pending rows: - default — run only **pending** rows. - ``rerun_all=true`` — re-run all non-running rows (pending/completed/failed). - ``rerun_statuses`` — re-run only rows in those statuses (e.g.   ``{\"rerun_statuses\": [\"failed\"]}``); takes precedence over ``rerun_all``.
 
 ### Example
 
 ```typescript
 import {
     FlowBatchApi,
-    Configuration
+    Configuration,
+    FlowBatchExecuteRequest
 } from 'flowhunt';
 
 const configuration = new Configuration();
@@ -540,13 +545,13 @@ const apiInstance = new FlowBatchApi(configuration);
 let flowId: string; // (default to undefined)
 let batchRunId: string; // (default to undefined)
 let workspaceId: string; // (default to undefined)
-let rerunAll: boolean; // (optional) (default to false)
+let flowBatchExecuteRequest: FlowBatchExecuteRequest; //
 
 const { status, data } = await apiInstance.executeBatch(
     flowId,
     batchRunId,
     workspaceId,
-    rerunAll
+    flowBatchExecuteRequest
 );
 ```
 
@@ -554,10 +559,10 @@ const { status, data } = await apiInstance.executeBatch(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
+| **flowBatchExecuteRequest** | **FlowBatchExecuteRequest**|  | |
 | **flowId** | [**string**] |  | defaults to undefined|
 | **batchRunId** | [**string**] |  | defaults to undefined|
 | **workspaceId** | [**string**] |  | defaults to undefined|
-| **rerunAll** | [**boolean**] |  | (optional) defaults to false|
 
 
 ### Return type
@@ -570,7 +575,7 @@ const { status, data } = await apiInstance.executeBatch(
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -583,16 +588,17 @@ const { status, data } = await apiInstance.executeBatch(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **executeBatch_0**
-> FlowBatchRunResponse executeBatch_0()
+> FlowBatchRunResponse executeBatch_0(flowBatchExecuteRequest)
 
-Execute pending rows (or all non-running rows when rerun_all=true) in the batch run.
+Execute rows in the batch run.  Body fields all default, so ``{}`` runs only pending rows: - default — run only **pending** rows. - ``rerun_all=true`` — re-run all non-running rows (pending/completed/failed). - ``rerun_statuses`` — re-run only rows in those statuses (e.g.   ``{\"rerun_statuses\": [\"failed\"]}``); takes precedence over ``rerun_all``.
 
 ### Example
 
 ```typescript
 import {
     FlowBatchApi,
-    Configuration
+    Configuration,
+    FlowBatchExecuteRequest
 } from 'flowhunt';
 
 const configuration = new Configuration();
@@ -601,13 +607,13 @@ const apiInstance = new FlowBatchApi(configuration);
 let flowId: string; // (default to undefined)
 let batchRunId: string; // (default to undefined)
 let workspaceId: string; // (default to undefined)
-let rerunAll: boolean; // (optional) (default to false)
+let flowBatchExecuteRequest: FlowBatchExecuteRequest; //
 
 const { status, data } = await apiInstance.executeBatch_0(
     flowId,
     batchRunId,
     workspaceId,
-    rerunAll
+    flowBatchExecuteRequest
 );
 ```
 
@@ -615,10 +621,10 @@ const { status, data } = await apiInstance.executeBatch_0(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
+| **flowBatchExecuteRequest** | **FlowBatchExecuteRequest**|  | |
 | **flowId** | [**string**] |  | defaults to undefined|
 | **batchRunId** | [**string**] |  | defaults to undefined|
 | **workspaceId** | [**string**] |  | defaults to undefined|
-| **rerunAll** | [**boolean**] |  | (optional) defaults to false|
 
 
 ### Return type
@@ -631,7 +637,7 @@ const { status, data } = await apiInstance.executeBatch_0(
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -889,10 +895,10 @@ const { status, data } = await apiInstance.executeRow_0(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **exportCsv**
-> any exportCsv()
+# **exportXlsx**
+> any exportXlsx()
 
-Export batch results as CSV.
+Export batch results as an XLSX spreadsheet.
 
 ### Example
 
@@ -908,11 +914,13 @@ const apiInstance = new FlowBatchApi(configuration);
 let flowId: string; // (default to undefined)
 let batchRunId: string; // (default to undefined)
 let workspaceId: string; // (default to undefined)
+let excludeColumns: Array<string>; //Fieldnames to omit; omit the param to export all columns (optional) (default to undefined)
 
-const { status, data } = await apiInstance.exportCsv(
+const { status, data } = await apiInstance.exportXlsx(
     flowId,
     batchRunId,
-    workspaceId
+    workspaceId,
+    excludeColumns
 );
 ```
 
@@ -923,6 +931,7 @@ const { status, data } = await apiInstance.exportCsv(
 | **flowId** | [**string**] |  | defaults to undefined|
 | **batchRunId** | [**string**] |  | defaults to undefined|
 | **workspaceId** | [**string**] |  | defaults to undefined|
+| **excludeColumns** | **Array&lt;string&gt;** | Fieldnames to omit; omit the param to export all columns | (optional) defaults to undefined|
 
 
 ### Return type
@@ -947,10 +956,10 @@ const { status, data } = await apiInstance.exportCsv(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **exportCsv_0**
-> any exportCsv_0()
+# **exportXlsx_0**
+> any exportXlsx_0()
 
-Export batch results as CSV.
+Export batch results as an XLSX spreadsheet.
 
 ### Example
 
@@ -966,11 +975,13 @@ const apiInstance = new FlowBatchApi(configuration);
 let flowId: string; // (default to undefined)
 let batchRunId: string; // (default to undefined)
 let workspaceId: string; // (default to undefined)
+let excludeColumns: Array<string>; //Fieldnames to omit; omit the param to export all columns (optional) (default to undefined)
 
-const { status, data } = await apiInstance.exportCsv_0(
+const { status, data } = await apiInstance.exportXlsx_0(
     flowId,
     batchRunId,
-    workspaceId
+    workspaceId,
+    excludeColumns
 );
 ```
 
@@ -981,6 +992,7 @@ const { status, data } = await apiInstance.exportCsv_0(
 | **flowId** | [**string**] |  | defaults to undefined|
 | **batchRunId** | [**string**] |  | defaults to undefined|
 | **workspaceId** | [**string**] |  | defaults to undefined|
+| **excludeColumns** | **Array&lt;string&gt;** | Fieldnames to omit; omit the param to export all columns | (optional) defaults to undefined|
 
 
 ### Return type
@@ -1120,6 +1132,128 @@ const { status, data } = await apiInstance.getBatchRun_0(
 ### Return type
 
 **FlowBatchRunDetailResponse**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getExportCsvStatus**
+> TaskResponse getExportCsvStatus()
+
+Poll the status of a batch CSV export task. Returns a presigned URL on success.
+
+### Example
+
+```typescript
+import {
+    FlowBatchApi,
+    Configuration
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new FlowBatchApi(configuration);
+
+let flowId: string; // (default to undefined)
+let batchRunId: string; // (default to undefined)
+let taskId: string; // (default to undefined)
+let workspaceId: string; // (default to undefined)
+
+const { status, data } = await apiInstance.getExportCsvStatus(
+    flowId,
+    batchRunId,
+    taskId,
+    workspaceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **flowId** | [**string**] |  | defaults to undefined|
+| **batchRunId** | [**string**] |  | defaults to undefined|
+| **taskId** | [**string**] |  | defaults to undefined|
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**TaskResponse**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getExportCsvStatus_0**
+> TaskResponse getExportCsvStatus_0()
+
+Poll the status of a batch CSV export task. Returns a presigned URL on success.
+
+### Example
+
+```typescript
+import {
+    FlowBatchApi,
+    Configuration
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new FlowBatchApi(configuration);
+
+let flowId: string; // (default to undefined)
+let batchRunId: string; // (default to undefined)
+let taskId: string; // (default to undefined)
+let workspaceId: string; // (default to undefined)
+
+const { status, data } = await apiInstance.getExportCsvStatus_0(
+    flowId,
+    batchRunId,
+    taskId,
+    workspaceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **flowId** | [**string**] |  | defaults to undefined|
+| **batchRunId** | [**string**] |  | defaults to undefined|
+| **taskId** | [**string**] |  | defaults to undefined|
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**TaskResponse**
 
 ### Authorization
 
@@ -1629,17 +1763,18 @@ const { status, data } = await apiInstance.searchBatchRun_0(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **startExportZip**
-> TaskResponse startExportZip()
+# **startExportCsv**
+> TaskResponse startExportCsv()
 
-Start an async batch ZIP export. Returns a task ID for polling.
+Start an async batch CSV export. Returns a task ID for polling.
 
 ### Example
 
 ```typescript
 import {
     FlowBatchApi,
-    Configuration
+    Configuration,
+    FlowBatchCsvExportRequest
 } from 'flowhunt';
 
 const configuration = new Configuration();
@@ -1648,11 +1783,13 @@ const apiInstance = new FlowBatchApi(configuration);
 let flowId: string; // (default to undefined)
 let batchRunId: string; // (default to undefined)
 let workspaceId: string; // (default to undefined)
+let flowBatchCsvExportRequest: FlowBatchCsvExportRequest; // (optional)
 
-const { status, data } = await apiInstance.startExportZip(
+const { status, data } = await apiInstance.startExportCsv(
     flowId,
     batchRunId,
-    workspaceId
+    workspaceId,
+    flowBatchCsvExportRequest
 );
 ```
 
@@ -1660,6 +1797,7 @@ const { status, data } = await apiInstance.startExportZip(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
+| **flowBatchCsvExportRequest** | **FlowBatchCsvExportRequest**|  | |
 | **flowId** | [**string**] |  | defaults to undefined|
 | **batchRunId** | [**string**] |  | defaults to undefined|
 | **workspaceId** | [**string**] |  | defaults to undefined|
@@ -1675,7 +1813,131 @@ const { status, data } = await apiInstance.startExportZip(
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **startExportCsv_0**
+> TaskResponse startExportCsv_0()
+
+Start an async batch CSV export. Returns a task ID for polling.
+
+### Example
+
+```typescript
+import {
+    FlowBatchApi,
+    Configuration,
+    FlowBatchCsvExportRequest
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new FlowBatchApi(configuration);
+
+let flowId: string; // (default to undefined)
+let batchRunId: string; // (default to undefined)
+let workspaceId: string; // (default to undefined)
+let flowBatchCsvExportRequest: FlowBatchCsvExportRequest; // (optional)
+
+const { status, data } = await apiInstance.startExportCsv_0(
+    flowId,
+    batchRunId,
+    workspaceId,
+    flowBatchCsvExportRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **flowBatchCsvExportRequest** | **FlowBatchCsvExportRequest**|  | |
+| **flowId** | [**string**] |  | defaults to undefined|
+| **batchRunId** | [**string**] |  | defaults to undefined|
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**TaskResponse**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **startExportZip**
+> TaskResponse startExportZip()
+
+Start an async batch ZIP export. Returns a task ID for polling.
+
+### Example
+
+```typescript
+import {
+    FlowBatchApi,
+    Configuration,
+    FlowBatchExportRequest
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new FlowBatchApi(configuration);
+
+let flowId: string; // (default to undefined)
+let batchRunId: string; // (default to undefined)
+let workspaceId: string; // (default to undefined)
+let flowBatchExportRequest: FlowBatchExportRequest; // (optional)
+
+const { status, data } = await apiInstance.startExportZip(
+    flowId,
+    batchRunId,
+    workspaceId,
+    flowBatchExportRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **flowBatchExportRequest** | **FlowBatchExportRequest**|  | |
+| **flowId** | [**string**] |  | defaults to undefined|
+| **batchRunId** | [**string**] |  | defaults to undefined|
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**TaskResponse**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1697,7 +1959,8 @@ Start an async batch ZIP export. Returns a task ID for polling.
 ```typescript
 import {
     FlowBatchApi,
-    Configuration
+    Configuration,
+    FlowBatchExportRequest
 } from 'flowhunt';
 
 const configuration = new Configuration();
@@ -1706,11 +1969,13 @@ const apiInstance = new FlowBatchApi(configuration);
 let flowId: string; // (default to undefined)
 let batchRunId: string; // (default to undefined)
 let workspaceId: string; // (default to undefined)
+let flowBatchExportRequest: FlowBatchExportRequest; // (optional)
 
 const { status, data } = await apiInstance.startExportZip_0(
     flowId,
     batchRunId,
-    workspaceId
+    workspaceId,
+    flowBatchExportRequest
 );
 ```
 
@@ -1718,6 +1983,7 @@ const { status, data } = await apiInstance.startExportZip_0(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
+| **flowBatchExportRequest** | **FlowBatchExportRequest**|  | |
 | **flowId** | [**string**] |  | defaults to undefined|
 | **batchRunId** | [**string**] |  | defaults to undefined|
 | **workspaceId** | [**string**] |  | defaults to undefined|
@@ -1733,7 +1999,7 @@ const { status, data } = await apiInstance.startExportZip_0(
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1746,7 +2012,7 @@ const { status, data } = await apiInstance.startExportZip_0(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **stopAllRows**
-> Completed stopAllRows()
+> FlowBatchStopAllResponse stopAllRows()
 
 Stop all running rows in a batch run, resetting them to pending.
 
@@ -1783,7 +2049,7 @@ const { status, data } = await apiInstance.stopAllRows(
 
 ### Return type
 
-**Completed**
+**FlowBatchStopAllResponse**
 
 ### Authorization
 
@@ -1804,7 +2070,7 @@ const { status, data } = await apiInstance.stopAllRows(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **stopAllRows_0**
-> Completed stopAllRows_0()
+> FlowBatchStopAllResponse stopAllRows_0()
 
 Stop all running rows in a batch run, resetting them to pending.
 
@@ -1841,7 +2107,7 @@ const { status, data } = await apiInstance.stopAllRows_0(
 
 ### Return type
 
-**Completed**
+**FlowBatchStopAllResponse**
 
 ### Authorization
 

@@ -1,0 +1,33 @@
+# PageFamilyLanguageTotalSchema
+
+One family\'s traffic summed over the members declaring one language.
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**language** | **string** |  | [default to undefined]
+**members** | **number** |  | [default to undefined]
+**organic_clicks** | **number** |  | [default to undefined]
+**organic_impressions** | **number** |  | [default to undefined]
+**paid_clicks** | **number** |  | [default to undefined]
+**visits** | **number** |  | [default to undefined]
+**conversions** | **number** |  | [default to undefined]
+
+## Example
+
+```typescript
+import { PageFamilyLanguageTotalSchema } from 'flowhunt';
+
+const instance: PageFamilyLanguageTotalSchema = {
+    language,
+    members,
+    organic_clicks,
+    organic_impressions,
+    paid_clicks,
+    visits,
+    conversions,
+};
+```
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

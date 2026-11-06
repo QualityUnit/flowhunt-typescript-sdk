@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **client_secret** | **string** |  | [optional] [default to undefined]
 **scope** | **string** |  | [optional] [default to undefined]
 **grant_type** | **string** |  | [optional] [default to undefined]
+**provider_label** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -33,6 +34,7 @@ const instance: MCPConnectorAuthPayload = {
     client_secret,
     scope,
     grant_type,
+    provider_label,
 };
 ```
 

@@ -17,8 +17,6 @@
 
 * `OnGmailMessage` (value: `'on_gmail_message'`)
 
-* `OnEmailMessage` (value: `'on_email_message'`)
-
 * `OnOutlookMessage` (value: `'on_outlook_message'`)
 
 * `OnCalendarEventCreated` (value: `'on_calendar_event_created'`)

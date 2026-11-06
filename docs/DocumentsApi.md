@@ -698,10 +698,12 @@ const apiInstance = new DocumentsApi(configuration);
 
 let workspaceId: string; // (default to undefined)
 let file: string; // (default to undefined)
+let catId: string; // (optional) (default to undefined)
 
 const { status, data } = await apiInstance.importFaq(
     workspaceId,
-    file
+    file,
+    catId
 );
 ```
 
@@ -711,6 +713,7 @@ const { status, data } = await apiInstance.importFaq(
 |------------- | ------------- | ------------- | -------------|
 | **workspaceId** | [**string**] |  | defaults to undefined|
 | **file** | [**string**] |  | defaults to undefined|
+| **catId** | [**string**] |  | (optional) defaults to undefined|
 
 
 ### Return type

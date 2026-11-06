@@ -12,6 +12,9 @@ Name | Type | Description | Notes
 **frequency** | **string** |  | [optional] [default to undefined]
 **next_run** | **string** |  | [optional] [default to undefined]
 **tag_ids** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
+**runner_id** | **string** |  | [optional] [default to undefined]
+**preferred_harness** | **string** |  | [optional] [default to undefined]
+**defer_dispatch** | **boolean** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -26,6 +29,9 @@ const instance: ProjectIssueCreate = {
     frequency,
     next_run,
     tag_ids,
+    runner_id,
+    preferred_harness,
+    defer_dispatch,
 };
 ```
 

@@ -18,10 +18,13 @@ Name | Type | Description | Notes
 **flow_name** | **string** |  | [optional] [default to undefined]
 **ipaddress_filter** | **{ [key: string]: any; }** |  | [optional] [default to undefined]
 **pagination** | [**Pagination**](Pagination.md) |  | [optional] [default to undefined]
+**stable_session_cursor** | **boolean** | Use session_id as the unique cursor tie-breaker. When enabled, pagination.scroll_id must be the last returned session_id. | [optional] [default to false]
 **positive_feedback** | **number** |  | [optional] [default to undefined]
 **negative_feedback** | **number** |  | [optional] [default to undefined]
 **error_message** | **number** |  | [optional] [default to undefined]
 **status_filter** | **string** |  | [optional] [default to undefined]
+**escalated_filter** | **boolean** |  | [optional] [default to undefined]
+**exclude_tags** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -42,10 +45,13 @@ const instance: FlowSessionViewSearchRequest = {
     flow_name,
     ipaddress_filter,
     pagination,
+    stable_session_cursor,
     positive_feedback,
     negative_feedback,
     error_message,
     status_filter,
+    escalated_filter,
+    exclude_tags,
 };
 ```
 

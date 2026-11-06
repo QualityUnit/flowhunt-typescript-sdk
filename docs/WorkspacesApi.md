@@ -13,7 +13,6 @@ All URIs are relative to *https://api.flowhunt.io*
 |[**searchWorkspaceUsers**](#searchworkspaceusers) | **POST** /v2/workspaces/{workspace_id}/users | Search Workspace Users|
 |[**transferWorkspaceOwnership**](#transferworkspaceownership) | **POST** /v2/workspaces/{workspace_id}/transfer-ownership/{new_owner_user_id} | Transfer Workspace Ownership|
 |[**updateWorkspace**](#updateworkspace) | **PUT** /v2/workspaces/{workspace_id} | Update Workspace|
-|[**updateWorkspaceAutoRecharge**](#updateworkspaceautorecharge) | **PUT** /v2/workspaces/{workspace_id}/auto-recharge | Update Workspace Auto Recharge|
 |[**updateWorkspaceCreditAlertThreshold**](#updateworkspacecreditalertthreshold) | **PUT** /v2/workspaces/{workspace_id}/credit-alert-threshold | Update Workspace Credit Alert Threshold|
 |[**updateWorkspaceCreditLimit**](#updateworkspacecreditlimit) | **PUT** /v2/workspaces/{workspace_id}/credit-limit | Update Workspace Credit Limit|
 |[**updateWorkspaceUser**](#updateworkspaceuser) | **PUT** /v2/workspaces/{workspace_id}/{user_id} | Update Workspace User|
@@ -498,66 +497,10 @@ const { status, data } = await apiInstance.updateWorkspace(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **updateWorkspaceAutoRecharge**
-> WorkspaceResponse updateWorkspaceAutoRecharge(workspaceAutoRechargeRequest)
-
-Update the auto-recharge settings for a workspace.  When enabled, the workspace is automatically topped up with ``amount`` credits whenever the available balance drops below ``threshold``. Requires a paid subscription plan with a payment method on file. Only workspace owners and admins can update this setting.
-
-### Example
-
-```typescript
-import {
-    WorkspacesApi,
-    Configuration,
-    WorkspaceAutoRechargeRequest
-} from 'flowhunt';
-
-const configuration = new Configuration();
-const apiInstance = new WorkspacesApi(configuration);
-
-let workspaceId: string; // (default to undefined)
-let workspaceAutoRechargeRequest: WorkspaceAutoRechargeRequest; //
-
-const { status, data } = await apiInstance.updateWorkspaceAutoRecharge(
-    workspaceId,
-    workspaceAutoRechargeRequest
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **workspaceAutoRechargeRequest** | **WorkspaceAutoRechargeRequest**|  | |
-| **workspaceId** | [**string**] |  | defaults to undefined|
-
-
-### Return type
-
-**WorkspaceResponse**
-
-### Authorization
-
-[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**200** | Successful Response |  -  |
-|**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
 # **updateWorkspaceCreditAlertThreshold**
 > WorkspaceResponse updateWorkspaceCreditAlertThreshold(workspaceCreditAlertThresholdRequest)
 
-Update the credit alert threshold for a workspace. When the credit balance drops to or below the threshold, email and in-app notifications are sent. Set credit_alert_threshold to null to use the system default (10% of monthly plan value). Available to all plan tiers. Only workspace owners and admins can update this setting.
+Update the workspace-budget credit alert threshold. Used when the workspace has a credit limit: when the remaining workspace budget drops to or below the threshold, the low-credit email is sent, and the dashboard shows a banner when the threshold is above zero. Set credit_alert_threshold to null to turn the budget alert off, so the owner\'s own account alert applies. Only workspace owners and admins can update this setting. For the account-balance alert use PUT /v2/credits/alert.
 
 ### Example
 

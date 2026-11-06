@@ -4,14 +4,12 @@ All URIs are relative to *https://api.flowhunt.io*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
-|[**adminUi**](#adminui) | **POST** /v2/integrations/zendesk_channel/admin_ui | Admin Ui|
-|[**channelback**](#channelback) | **POST** /v2/integrations/zendesk_channel/channelback | Channelback|
+|[**contentUpdated**](#contentupdated) | **POST** /v2/integrations/shopify/webhooks/content | Content Updated|
 |[**createIntegration**](#createintegration) | **POST** /v2/integrations/{slug}/integrate | Create Integration|
 |[**customerDataRequest**](#customerdatarequest) | **POST** /v2/integrations/shopify/webhooks/customers/data_request | Customer Data Request|
 |[**customerRedact**](#customerredact) | **POST** /v2/integrations/shopify/webhooks/customers/redact | Customer Redact|
 |[**deleteIntegration**](#deleteintegration) | **DELETE** /v2/integrations/{slug}/{integration_id} | Delete Integration|
 |[**deleteJiraWebhook**](#deletejirawebhook) | **DELETE** /v2/integrations/atlassian/jira/webhooks/{webhook_id} | Delete Jira Webhook|
-|[**eventsCallback**](#eventscallback) | **POST** /v2/integrations/zendesk_channel/events | Events Callback|
 |[**getActors**](#getactors) | **GET** /v2/integrations/hubspot/actors/ | Get Actors|
 |[**getAirtableBases**](#getairtablebases) | **GET** /v2/integrations/airtable/ | Get Airtable Bases|
 |[**getAirtableTables**](#getairtabletables) | **GET** /v2/integrations/airtable/bases/{base_id}/tables | Get Airtable Tables|
@@ -49,85 +47,58 @@ All URIs are relative to *https://api.flowhunt.io*
 |[**getWordpressSites**](#getwordpresssites) | **GET** /v2/integrations/wordpress/sites | Get Wordpress Sites|
 |[**integrationCallback**](#integrationcallback) | **GET** /v2/integrations/{slug}/callback | Integration Callback|
 |[**listJiraWebhooks**](#listjirawebhooks) | **GET** /v2/integrations/atlassian/jira/webhooks | List Jira Webhooks|
+|[**listProductFruitsKbCategories**](#listproductfruitskbcategories) | **GET** /v2/integrations/product-fruits/kb/categories | List Product Fruits Kb Categories|
+|[**listProductFruitsKbLanguages**](#listproductfruitskblanguages) | **GET** /v2/integrations/product-fruits/kb/languages | List Product Fruits Kb Languages|
 |[**listZendeskKbCategories**](#listzendeskkbcategories) | **GET** /v2/integrations/zendesk/kb/categories | List Zendesk Kb Categories|
 |[**listZendeskKbLabels**](#listzendeskkblabels) | **GET** /v2/integrations/zendesk/kb/labels | List Zendesk Kb Labels|
+|[**listZendeskKbLocales**](#listzendeskkblocales) | **GET** /v2/integrations/zendesk/kb/locales | List Zendesk Kb Locales|
 |[**listZendeskKbSections**](#listzendeskkbsections) | **GET** /v2/integrations/zendesk/kb/sections | List Zendesk Kb Sections|
-|[**manifest**](#manifest) | **GET** /v2/integrations/zendesk_channel/manifest.json | Manifest|
 |[**messagingWebhook**](#messagingwebhook) | **POST** /v2/integrations/zendesk_channel/messaging_webhook | Messaging Webhook|
 |[**messagingWebhookHead**](#messagingwebhookhead) | **HEAD** /v2/integrations/zendesk_channel/messaging_webhook | Messaging Webhook Head|
 |[**resolveIntegrationGatewayToken**](#resolveintegrationgatewaytoken) | **GET** /v2/integrations/integrate/gateway/{token} | Resolve an integration gateway token|
 |[**searchIntegrations**](#searchintegrations) | **POST** /v2/integrations/{slug} | Search Integrations|
 |[**shopRedact**](#shopredact) | **POST** /v2/integrations/shopify/webhooks/shop/redact | Shop Redact|
-|[**subscriptionCancel**](#subscriptioncancel) | **POST** /v2/integrations/shopify/webhooks/billing/subscription_cancel | Subscription Cancel|
-|[**subscriptionUpdate**](#subscriptionupdate) | **POST** /v2/integrations/shopify/webhooks/billing/subscription_update | Subscription Update|
 |[**updateAdminConsent**](#updateadminconsent) | **POST** /v2/integrations/microsoft_entra_id/admin_consent | Update Admin Consent|
 |[**updateAllowedDirectories**](#updatealloweddirectories) | **PUT** /v2/integrations/google/allowed_directories | Update Allowed Directories|
 
-# **adminUi**
-> string adminUi()
+# **contentUpdated**
+> any contentUpdated(contentUpdatePayload)
 
-Zendesk Channel Framework admin UI callback.  Zendesk sends a URL-encoded form POST with account information.  We persist the push credentials on the matching integration record and return a small HTML page that auto-submits back to Zendesk\'s ``return_url``.
-
-### Example
-
-```typescript
-import {
-    IntegrationsApi,
-    Configuration
-} from 'flowhunt';
-
-const configuration = new Configuration();
-const apiInstance = new IntegrationsApi(configuration);
-
-const { status, data } = await apiInstance.adminUi();
-```
-
-### Parameters
-This endpoint does not have any parameters.
-
-
-### Return type
-
-**string**
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: text/html
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**200** | Successful Response |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **channelback**
-> any channelback()
-
-Zendesk Channel Framework channelback endpoint.  Called by Zendesk when an agent replies to a ticket that was created via the Channel Framework push API.  The agent\'s message is routed back to the originating chat session.
+Queue a re-apply for a product, collection, page or article that changed.  An unknown topic is acknowledged and dropped rather than refused, so a subscription added on the Shopify side ahead of a deploy does not pile up retries.
 
 ### Example
 
 ```typescript
 import {
     IntegrationsApi,
-    Configuration
+    Configuration,
+    ContentUpdatePayload
 } from 'flowhunt';
 
 const configuration = new Configuration();
 const apiInstance = new IntegrationsApi(configuration);
 
-const { status, data } = await apiInstance.channelback();
+let contentUpdatePayload: ContentUpdatePayload; //
+let xShopifyTopic: string; // (optional) (default to '')
+let xShopifyShopDomain: string; // (optional) (default to '')
+let xShopifyHmacSha256: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.contentUpdated(
+    contentUpdatePayload,
+    xShopifyTopic,
+    xShopifyShopDomain,
+    xShopifyHmacSha256
+);
 ```
 
 ### Parameters
-This endpoint does not have any parameters.
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **contentUpdatePayload** | **ContentUpdatePayload**|  | |
+| **xShopifyTopic** | [**string**] |  | (optional) defaults to ''|
+| **xShopifyShopDomain** | [**string**] |  | (optional) defaults to ''|
+| **xShopifyHmacSha256** | [**string**] |  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -140,7 +111,7 @@ No authorization required
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -148,6 +119,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -211,7 +183,7 @@ const { status, data } = await apiInstance.createIntegration(
 # **customerDataRequest**
 > any customerDataRequest(customerDataRequestPayload)
 
-Handle customer data request webhooks from Shopify.  This endpoint is called when a customer requests their data from a Shopify store.  Args:     request: The FastAPI request object     payload: The webhook payload  Returns:     A 200 OK response if the webhook is valid and processed successfully
+Handle a ``customers/data_request`` webhook from Shopify.  Called when a shopper asks the store owner for the data an app holds on them.
 
 ### Example
 
@@ -226,9 +198,11 @@ const configuration = new Configuration();
 const apiInstance = new IntegrationsApi(configuration);
 
 let customerDataRequestPayload: CustomerDataRequestPayload; //
+let xShopifyHmacSha256: string; // (optional) (default to undefined)
 
 const { status, data } = await apiInstance.customerDataRequest(
-    customerDataRequestPayload
+    customerDataRequestPayload,
+    xShopifyHmacSha256
 );
 ```
 
@@ -237,6 +211,7 @@ const { status, data } = await apiInstance.customerDataRequest(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **customerDataRequestPayload** | **CustomerDataRequestPayload**|  | |
+| **xShopifyHmacSha256** | [**string**] |  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -245,7 +220,7 @@ const { status, data } = await apiInstance.customerDataRequest(
 
 ### Authorization
 
-[HTTPBearer](../README.md#HTTPBearer)
+No authorization required
 
 ### HTTP request headers
 
@@ -264,7 +239,7 @@ const { status, data } = await apiInstance.customerDataRequest(
 # **customerRedact**
 > any customerRedact(customerRedactPayload)
 
-Handle customer redact webhooks from Shopify.  This endpoint is called when a customer requests their data to be deleted from a Shopify store.  Args:     request: The FastAPI request object     payload: The webhook payload  Returns:     A 200 OK response if the webhook is valid and processed successfully
+Handle a ``customers/redact`` webhook from Shopify.  Called when a shopper asks for their data to be erased.
 
 ### Example
 
@@ -279,9 +254,11 @@ const configuration = new Configuration();
 const apiInstance = new IntegrationsApi(configuration);
 
 let customerRedactPayload: CustomerRedactPayload; //
+let xShopifyHmacSha256: string; // (optional) (default to undefined)
 
 const { status, data } = await apiInstance.customerRedact(
-    customerRedactPayload
+    customerRedactPayload,
+    xShopifyHmacSha256
 );
 ```
 
@@ -290,6 +267,7 @@ const { status, data } = await apiInstance.customerRedact(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **customerRedactPayload** | **CustomerRedactPayload**|  | |
+| **xShopifyHmacSha256** | [**string**] |  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -298,7 +276,7 @@ const { status, data } = await apiInstance.customerRedact(
 
 ### Authorization
 
-[HTTPBearer](../README.md#HTTPBearer)
+No authorization required
 
 ### HTTP request headers
 
@@ -423,50 +401,6 @@ void (empty response body)
 |-------------|-------------|------------------|
 |**204** | Successful Response |  -  |
 |**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **eventsCallback**
-> any eventsCallback()
-
-Zendesk Channel Framework event callback.  Receives event notifications from Zendesk (e.g. resource lifecycle events).  Logged for debugging and acknowledged with 200 OK.
-
-### Example
-
-```typescript
-import {
-    IntegrationsApi,
-    Configuration
-} from 'flowhunt';
-
-const configuration = new Configuration();
-const apiInstance = new IntegrationsApi(configuration);
-
-const { status, data } = await apiInstance.eventsCallback();
-```
-
-### Parameters
-This endpoint does not have any parameters.
-
-
-### Return type
-
-**any**
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**200** | Successful Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2412,9 +2346,114 @@ const { status, data } = await apiInstance.listJiraWebhooks(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **listProductFruitsKbCategories**
+> Array<ProductFruitsKBCategoryResponse> listProductFruitsKbCategories()
+
+List the workspace\'s Product Fruits knowledge base categories.
+
+### Example
+
+```typescript
+import {
+    IntegrationsApi,
+    Configuration
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new IntegrationsApi(configuration);
+
+let workspaceId: string; // (default to undefined)
+
+const { status, data } = await apiInstance.listProductFruitsKbCategories(
+    workspaceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**Array<ProductFruitsKBCategoryResponse>**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **listProductFruitsKbLanguages**
+> ProductFruitsKBLanguagesResponse listProductFruitsKbLanguages()
+
+List the language codes the workspace\'s knowledge base publishes in.
+
+### Example
+
+```typescript
+import {
+    IntegrationsApi,
+    Configuration
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new IntegrationsApi(configuration);
+
+let workspaceId: string; // (default to undefined)
+
+const { status, data } = await apiInstance.listProductFruitsKbLanguages(
+    workspaceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**ProductFruitsKBLanguagesResponse**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **listZendeskKbCategories**
 > Array<ZendeskKBCategoryResponse> listZendeskKbCategories()
 
+List the workspace\'s Zendesk knowledge base categories.
 
 ### Example
 
@@ -2469,6 +2508,7 @@ const { status, data } = await apiInstance.listZendeskKbCategories(
 # **listZendeskKbLabels**
 > Array<ZendeskKBLabelResponse> listZendeskKbLabels()
 
+List the labels the workspace\'s Zendesk knowledge base articles use.
 
 ### Example
 
@@ -2517,9 +2557,62 @@ const { status, data } = await apiInstance.listZendeskKbLabels(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **listZendeskKbLocales**
+> ZendeskKBLocalesResponse listZendeskKbLocales()
+
+List the locales the workspace\'s Zendesk knowledge base publishes in.
+
+### Example
+
+```typescript
+import {
+    IntegrationsApi,
+    Configuration
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new IntegrationsApi(configuration);
+
+let workspaceId: string; // (default to undefined)
+
+const { status, data } = await apiInstance.listZendeskKbLocales(
+    workspaceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**ZendeskKBLocalesResponse**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **listZendeskKbSections**
 > Array<ZendeskKBSectionResponse> listZendeskKbSections()
 
+List the workspace\'s Zendesk knowledge base sections.
 
 ### Example
 
@@ -2568,50 +2661,6 @@ const { status, data } = await apiInstance.listZendeskKbSections(
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
 |**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **manifest**
-> any manifest()
-
-Return the Zendesk Channel Framework manifest.
-
-### Example
-
-```typescript
-import {
-    IntegrationsApi,
-    Configuration
-} from 'flowhunt';
-
-const configuration = new Configuration();
-const apiInstance = new IntegrationsApi(configuration);
-
-const { status, data } = await apiInstance.manifest();
-```
-
-### Parameters
-This endpoint does not have any parameters.
-
-
-### Return type
-
-**any**
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**200** | Successful Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2816,7 +2865,7 @@ const { status, data } = await apiInstance.searchIntegrations(
 # **shopRedact**
 > any shopRedact(shopRedactPayload)
 
-Handle shop redact webhooks from Shopify.  This endpoint is called 48 hours after a store owner uninstalls the app.  Args:     request: The FastAPI request object     payload: The webhook payload  Returns:     A 200 OK response if the webhook is valid and processed successfully
+Handle a ``shop/redact`` webhook from Shopify.  Sent 48 hours after a store owner uninstalls the app.
 
 ### Example
 
@@ -2831,9 +2880,11 @@ const configuration = new Configuration();
 const apiInstance = new IntegrationsApi(configuration);
 
 let shopRedactPayload: ShopRedactPayload; //
+let xShopifyHmacSha256: string; // (optional) (default to undefined)
 
 const { status, data } = await apiInstance.shopRedact(
-    shopRedactPayload
+    shopRedactPayload,
+    xShopifyHmacSha256
 );
 ```
 
@@ -2842,6 +2893,7 @@ const { status, data } = await apiInstance.shopRedact(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **shopRedactPayload** | **ShopRedactPayload**|  | |
+| **xShopifyHmacSha256** | [**string**] |  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -2850,121 +2902,11 @@ const { status, data } = await apiInstance.shopRedact(
 
 ### Authorization
 
-[HTTPBearer](../README.md#HTTPBearer)
+No authorization required
 
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**200** | Successful Response |  -  |
-|**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **subscriptionCancel**
-> any subscriptionCancel()
-
-Handle subscription cancellation webhooks from Shopify.
-
-### Example
-
-```typescript
-import {
-    IntegrationsApi,
-    Configuration
-} from 'flowhunt';
-
-const configuration = new Configuration();
-const apiInstance = new IntegrationsApi(configuration);
-
-let xShopifyHmacSha256: string; // (optional) (default to undefined)
-let xShopifyTopic: string; // (optional) (default to undefined)
-
-const { status, data } = await apiInstance.subscriptionCancel(
-    xShopifyHmacSha256,
-    xShopifyTopic
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **xShopifyHmacSha256** | [**string**] |  | (optional) defaults to undefined|
-| **xShopifyTopic** | [**string**] |  | (optional) defaults to undefined|
-
-
-### Return type
-
-**any**
-
-### Authorization
-
-[HTTPBearer](../README.md#HTTPBearer)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**200** | Successful Response |  -  |
-|**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **subscriptionUpdate**
-> any subscriptionUpdate()
-
-Handle subscription update webhooks from Shopify.  This is called when a subscription is created, updated, or activated.
-
-### Example
-
-```typescript
-import {
-    IntegrationsApi,
-    Configuration
-} from 'flowhunt';
-
-const configuration = new Configuration();
-const apiInstance = new IntegrationsApi(configuration);
-
-let xShopifyHmacSha256: string; // (optional) (default to undefined)
-let xShopifyTopic: string; // (optional) (default to undefined)
-
-const { status, data } = await apiInstance.subscriptionUpdate(
-    xShopifyHmacSha256,
-    xShopifyTopic
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **xShopifyHmacSha256** | [**string**] |  | (optional) defaults to undefined|
-| **xShopifyTopic** | [**string**] |  | (optional) defaults to undefined|
-
-
-### Return type
-
-**any**
-
-### Authorization
-
-[HTTPBearer](../README.md#HTTPBearer)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
  - **Accept**: application/json
 
 

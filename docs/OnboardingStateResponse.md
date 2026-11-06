@@ -9,6 +9,9 @@ Name | Type | Description | Notes
 **completed** | **boolean** | Whether the user finished the welcome screen. | [default to undefined]
 **primary_goal** | [**OnboardingPrimaryGoal**](OnboardingPrimaryGoal.md) |  | [optional] [default to undefined]
 **completed_at** | **string** |  | [optional] [default to undefined]
+**amicited_integrations** | [**Array&lt;AmICitedOnboardingIntegration&gt;**](AmICitedOnboardingIntegration.md) | Integrations the user asked for in the AmICited wizard. | [optional] [default to undefined]
+**aistudio_integrations** | [**Array&lt;AIStudioOnboardingIntegration&gt;**](AIStudioOnboardingIntegration.md) | Systems the user asked their chatbot to reach in the AI Studio wizard. | [optional] [default to undefined]
+**aistudio_completed** | **boolean** | Whether the user finished the AI Studio chatbot wizard. | [optional] [default to false]
 
 ## Example
 
@@ -19,6 +22,9 @@ const instance: OnboardingStateResponse = {
     completed,
     primary_goal,
     completed_at,
+    amicited_integrations,
+    aistudio_integrations,
+    aistudio_completed,
 };
 ```
 

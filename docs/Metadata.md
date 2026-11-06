@@ -39,6 +39,11 @@ Name | Type | Description | Notes
 **hook_id** | **string** | Hook ID for resuming the hook | [default to undefined]
 **hook_name** | **string** | Internal pyworkflow hook name | [default to undefined]
 **prompt_message** | **string** | Message to show the user | [default to undefined]
+**can_go_back** | **boolean** | Whether the visitor can go back to the previous anchor | [default to undefined]
+**back_keywords** | **Array&lt;string&gt;** | The current anchor\&#39;s Back Keywords, empty when it does not allow Back. The chat disables buttons that send one of them while &#x60;&#x60;can_go_back&#x60;&#x60; is false | [optional] [default to undefined]
+**went_back** | **boolean** | True when a step back emitted the event. The chat ends the turn here unless &#x60;&#x60;asks_again&#x60;&#x60; is set | [optional] [default to false]
+**asks_again** | **boolean** | True when a run follows the step back to ask the previous anchor\&#39;s question again, so the chat keeps waiting for it | [optional] [default to false]
+**replay_message_ids** | **Array&lt;string&gt;** | On a step back that does not ask again, the &#x60;&#x60;message_id&#x60;&#x60; of each message the bot sent right after the previous anchor, in order. The chat shows those messages again; no copies are sent | [optional] [default to undefined]
 **script** | **string** | JS expression to evaluate in the visitor\&#39;s browser | [default to undefined]
 **timeout_ms** | **number** | Maximum time the widget should wait before returning a timeout error | [optional] [default to 5000]
 **request_id** | **string** | Correlates the request with the response posted back from the widget | [default to undefined]
@@ -67,6 +72,12 @@ Name | Type | Description | Notes
 **slug** | **string** | Integration slug that is missing | [default to undefined]
 **integration_url** | **string** | URL for the user to set up the integration | [default to undefined]
 **document_id** | **string** | ID of the document requiring access | [default to undefined]
+**auth_request_id** | **string** |  | [default to undefined]
+**connector_id** | **string** |  | [default to undefined]
+**connector_name** | **string** |  | [default to undefined]
+**provider_label** | **string** |  | [optional] [default to undefined]
+**authorization_url** | **string** |  | [optional] [default to '']
+**expires_at** | **string** |  | [default to undefined]
 
 ## Example
 
@@ -107,6 +118,11 @@ const instance: Metadata = {
     hook_id,
     hook_name,
     prompt_message,
+    can_go_back,
+    back_keywords,
+    went_back,
+    asks_again,
+    replay_message_ids,
     script,
     timeout_ms,
     request_id,
@@ -135,6 +151,12 @@ const instance: Metadata = {
     slug,
     integration_url,
     document_id,
+    auth_request_id,
+    connector_id,
+    connector_name,
+    provider_label,
+    authorization_url,
+    expires_at,
 };
 ```
 

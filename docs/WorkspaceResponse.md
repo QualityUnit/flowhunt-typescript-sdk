@@ -10,9 +10,6 @@ Name | Type | Description | Notes
 **credit_limit** | **number** |  | [optional] [default to undefined]
 **credits_consumed** | **number** |  | [optional] [default to undefined]
 **credit_alert_threshold** | **number** |  | [optional] [default to undefined]
-**auto_recharge_enabled** | **boolean** | Whether auto-recharge is enabled for this workspace. | [optional] [default to false]
-**auto_recharge_threshold** | **number** |  | [optional] [default to undefined]
-**auto_recharge_amount** | **number** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -25,9 +22,6 @@ const instance: WorkspaceResponse = {
     credit_limit,
     credits_consumed,
     credit_alert_threshold,
-    auto_recharge_enabled,
-    auto_recharge_threshold,
-    auto_recharge_amount,
 };
 ```
 

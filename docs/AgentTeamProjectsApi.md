@@ -408,7 +408,7 @@ const { status, data } = await apiInstance.getSuggestions(
 # **hitlRespond**
 > Completed hitlRespond(hITLRespondRequest)
 
-Respond to an HITL tool approval request from the dashboard UI.  Emits a ``task.hitl_resolved`` signal on the ``agent_team_comms`` stream so the stream step resumes and the router can re-spawn the agent. This is durable and works across process restarts / multiple nodes.
+Respond to an HITL tool approval request from the dashboard UI.  Resumes the run\'s approval hook so the suspended supervisor step re-executes with the answer. This is durable and works across process restarts / multiple nodes.  The caller needs UPDATE permission in the workspace, and the pending request must belong to this workspace and project (#9426); otherwise it is a 404.
 
 ### Example
 
@@ -484,7 +484,7 @@ const apiInstance = new AgentTeamProjectsApi(configuration);
 
 let projectId: string; // (default to undefined)
 let sessionId: string; // (default to undefined)
-let fromTimestamp: string; // (default to undefined)
+let fromTimestamp: number; // (default to undefined)
 let workspaceId: string; // (default to undefined)
 
 const { status, data } = await apiInstance.pollChat(
@@ -501,7 +501,7 @@ const { status, data } = await apiInstance.pollChat(
 |------------- | ------------- | ------------- | -------------|
 | **projectId** | [**string**] |  | defaults to undefined|
 | **sessionId** | [**string**] |  | defaults to undefined|
-| **fromTimestamp** | [**string**] |  | defaults to undefined|
+| **fromTimestamp** | [**number**] |  | defaults to undefined|
 | **workspaceId** | [**string**] |  | defaults to undefined|
 
 
@@ -543,7 +543,7 @@ const configuration = new Configuration();
 const apiInstance = new AgentTeamProjectsApi(configuration);
 
 let sessionId: string; // (default to undefined)
-let fromTimestamp: string; // (default to undefined)
+let fromTimestamp: number; // (default to undefined)
 let workspaceId: string; // (default to undefined)
 
 const { status, data } = await apiInstance.pollGenerateAgentConfig(
@@ -558,7 +558,7 @@ const { status, data } = await apiInstance.pollGenerateAgentConfig(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **sessionId** | [**string**] |  | defaults to undefined|
-| **fromTimestamp** | [**string**] |  | defaults to undefined|
+| **fromTimestamp** | [**number**] |  | defaults to undefined|
 | **workspaceId** | [**string**] |  | defaults to undefined|
 
 

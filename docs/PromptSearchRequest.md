@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **prompt_text** | **string** |  | [optional] [default to undefined]
 **prompt_url** | **string** |  | [optional] [default to undefined]
 **limit** | **number** |  | [optional] [default to undefined]
+**offset** | **number** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -26,6 +27,7 @@ const instance: PromptSearchRequest = {
     prompt_text,
     prompt_url,
     limit,
+    offset,
 };
 ```
 

@@ -6,7 +6,9 @@ Request to validate an entire V3 flow.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**nodes** | [**Array&lt;FlowNode&gt;**](FlowNode.md) | List of nodes to validate | [default to undefined]
+**nodes** | [**Array&lt;FlowNode&gt;**](FlowNode.md) | List of nodes to validate (max 1000) | [default to undefined]
+**workspace_id** | **string** |  | [optional] [default to undefined]
+**branch** | **string** | Branch used when resolving nested flow references | [optional] [default to 'D']
 
 ## Example
 
@@ -15,6 +17,8 @@ import { FlowValidateRequest } from 'flowhunt';
 
 const instance: FlowValidateRequest = {
     nodes,
+    workspace_id,
+    branch,
 };
 ```
 

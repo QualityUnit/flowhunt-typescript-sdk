@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **context_id** | **string** | Context ID - identification of transaction context - eg chatbot id | [default to undefined]
 **context_desc** | **string** | Context description - description of transaction context | [optional] [default to undefined]
 **amount** | **number** | Amount of credits | [default to undefined]
+**flow_id** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -28,6 +29,7 @@ const instance: CreditTransactionResponse = {
     context_id,
     context_desc,
     amount,
+    flow_id,
 };
 ```
 

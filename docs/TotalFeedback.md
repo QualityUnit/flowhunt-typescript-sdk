@@ -5,12 +5,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**positive** | **number** | Total count of positive feedback | [optional] [default to 0]
-**negative** | **number** | Total count of negative feedback | [optional] [default to 0]
-**session_count** | **number** | Total count of unique sessions (visitor count) | [optional] [default to 0]
-**human_message_count** | **number** | Average human messages per session | [optional] [default to 0.0]
-**tool_calling_count** | **number** | Average tool calls per session | [optional] [default to 0.0]
-**avg_error_message** | **number** | Average error messages per session | [optional] [default to 0.0]
+**positive** | **number** | Total positive feedback events | [optional] [default to 0]
+**negative** | **number** | Total negative feedback events | [optional] [default to 0]
+**error** | **number** | Total error messages | [optional] [default to 0]
+**session_count** | **number** | Total sessions created in the range | [optional] [default to 0]
+**avg_messages_per_session** | **number** | Average end-user messages per session in the range | [optional] [default to 0.0]
+**avg_cost_per_session** | **number** | Average credits spent per session in the range | [optional] [default to 0.0]
+**escalated** | **number** | Total sessions escalated to a human | [optional] [default to 0]
 
 ## Example
 
@@ -20,10 +21,11 @@ import { TotalFeedback } from 'flowhunt';
 const instance: TotalFeedback = {
     positive,
     negative,
+    error,
     session_count,
-    human_message_count,
-    tool_calling_count,
-    avg_error_message,
+    avg_messages_per_session,
+    avg_cost_per_session,
+    escalated,
 };
 ```
 

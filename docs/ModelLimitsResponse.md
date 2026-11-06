@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **step_options** | **Array&lt;number&gt;** |  | [optional] [default to undefined]
 **guidance_options** | **Array&lt;number&gt;** |  | [optional] [default to undefined]
 **duration_options** | **Array&lt;number&gt;** |  | [optional] [default to undefined]
+**aspect_ratio_options** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 **default_steps** | **number** |  | [optional] [default to undefined]
 **min_steps** | **number** |  | [optional] [default to undefined]
 **max_steps** | **number** |  | [optional] [default to undefined]
@@ -25,6 +26,7 @@ const instance: ModelLimitsResponse = {
     step_options,
     guidance_options,
     duration_options,
+    aspect_ratio_options,
     default_steps,
     min_steps,
     max_steps,

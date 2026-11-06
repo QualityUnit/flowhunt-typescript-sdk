@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **cat_name** | **string** |  | [optional] [default to undefined]
 **description** | **string** |  | [optional] [default to undefined]
 **limit** | **number** |  | [optional] [default to undefined]
+**offset** | **number** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -20,6 +21,7 @@ const instance: PromptCategorySearchRequest = {
     cat_name,
     description,
     limit,
+    offset,
 };
 ```
 

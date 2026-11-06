@@ -30,8 +30,13 @@ Name | Type | Description | Notes
 **keywords** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 **doc_type** | [**DocumentType**](DocumentType.md) |  | [optional] [default to undefined]
 **credits** | **number** |  | [optional] [default to undefined]
+**llm_credits** | **number** |  | [optional] [default to undefined]
+**llm_credits_multiplier** | **string** |  | [optional] [default to undefined]
 **url_content** | **{ [key: string]: any; }** |  | [optional] [default to undefined]
 **merchant_metadata** | [**MerchantMetadata**](MerchantMetadata.md) |  | [optional] [default to undefined]
+**etag** | **string** |  | [optional] [default to undefined]
+**http_last_modified** | **string** |  | [optional] [default to undefined]
+**variant_key** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -64,8 +69,13 @@ const instance: DocumentContent = {
     keywords,
     doc_type,
     credits,
+    llm_credits,
+    llm_credits_multiplier,
     url_content,
     merchant_metadata,
+    etag,
+    http_last_modified,
+    variant_key,
 };
 ```
 

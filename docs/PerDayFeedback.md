@@ -1,17 +1,17 @@
 # PerDayFeedback
 
+Per-day feedback event breakdown for the sessions chart.  Each signal segment sums the day\'s deduplicated per-message counts into an event total — a message toggled down→up→down contributes once, in its final state — so several signals on one session each add to their own segment. ``session_count`` is the day\'s session total and is rendered as its own chart segment. ``escalated`` counts sessions rather than events — a session that reached a human is one escalation however many assist steps ran.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **date** | **string** | Date in YYYY-MM-DD format | [default to undefined]
-**positive** | **number** | Count of positive feedback | [optional] [default to 0]
-**negative** | **number** | Count of negative feedback | [optional] [default to 0]
-**session_count** | **number** | Count of unique sessions (visitor count) | [optional] [default to 0]
-**human_message_count** | **number** | Count of human messages | [optional] [default to 0]
-**tool_calling_count** | **number** | Count of tool calls | [optional] [default to undefined]
-**error_message_count** | **number** | Count of error messages | [optional] [default to 0]
+**positive** | **number** | Count of positive feedback events | [optional] [default to 0]
+**negative** | **number** | Count of negative feedback events | [optional] [default to 0]
+**error** | **number** | Count of error messages | [optional] [default to 0]
+**session_count** | **number** | Total sessions created that day | [optional] [default to 0]
+**escalated** | **number** | Count of sessions escalated to a human | [optional] [default to 0]
 
 ## Example
 
@@ -22,10 +22,9 @@ const instance: PerDayFeedback = {
     date,
     positive,
     negative,
+    error,
     session_count,
-    human_message_count,
-    tool_calling_count,
-    error_message_count,
+    escalated,
 };
 ```
 

@@ -7,9 +7,9 @@ Schema for searching rows in an agent grid.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **query** | **string** |  | [optional] [default to undefined]
-**filters** | [**{ [key: string]: AgentGridSearchRequestFiltersValue; }**](AgentGridSearchRequestFiltersValue.md) |  | [optional] [default to undefined]
+**filters** | [**{ [key: string]: AgentGridExportCsvRequestFiltersValue; }**](AgentGridExportCsvRequestFiltersValue.md) |  | [optional] [default to undefined]
 **limit** | **number** | Maximum number of rows to return | [optional] [default to 50]
-**offset** | **number** | Number of rows to skip | [optional] [default to 0]
+**pagination** | [**Pagination**](Pagination.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -20,7 +20,7 @@ const instance: AgentGridSearchRequest = {
     query,
     filters,
     limit,
-    offset,
+    pagination,
 };
 ```
 

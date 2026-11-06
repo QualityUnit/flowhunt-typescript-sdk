@@ -5,14 +5,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**name** | **string** | The agent name | [default to undefined]
-**description** | **string** | The agent description | [default to undefined]
+**name** | **string** |  | [optional] [default to undefined]
+**description** | **string** |  | [optional] [default to undefined]
 **detailed_description** | **string** |  | [optional] [default to undefined]
-**config** | [**FlowConfig**](FlowConfig.md) | The agent configuration | [default to undefined]
+**config** | [**FlowConfig**](FlowConfig.md) |  | [optional] [default to undefined]
 **category_id** | **string** |  | [optional] [default to undefined]
 **engine_version** | [**FlowEngineVersion**](FlowEngineVersion.md) |  | [optional] [default to undefined]
 **try_flow_input_placeholder** | **string** |  | [optional] [default to undefined]
-**disable_text_input** | **boolean** | Disable the text input area in the chatbot for this flow | [optional] [default to false]
+**disable_text_input** | **boolean** |  | [optional] [default to undefined]
 **branch** | [**FlowBranch**](FlowBranch.md) | The agent branch | [optional] [default to undefined]
 **enable_cache** | **boolean** |  | [optional] [default to undefined]
 **version_nr** | **number** |  | [optional] [default to undefined]

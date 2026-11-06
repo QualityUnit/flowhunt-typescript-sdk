@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **sandbox_enabled** | **boolean** |  | [optional] [default to undefined]
 **sandbox_clone_url** | **string** |  | [optional] [default to undefined]
 **sandbox_clone_ref** | **string** |  | [optional] [default to undefined]
+**runner_priority** | [**Array&lt;RunnerPriorityEntry&gt;**](RunnerPriorityEntry.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -40,6 +41,7 @@ const instance: AgentTeamProjectUpdate = {
     sandbox_enabled,
     sandbox_clone_url,
     sandbox_clone_ref,
+    runner_priority,
 };
 ```
 

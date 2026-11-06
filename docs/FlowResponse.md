@@ -8,14 +8,13 @@ Name | Type | Description | Notes
 **id** | **string** | Agent ID | [default to undefined]
 **name** | **string** | Agent name | [default to undefined]
 **description** | **string** | Agent description | [default to undefined]
-**flow_type** | [**FlowType**](FlowType.md) | Agent type | [default to undefined]
-**component_count** | **number** | Component count | [default to undefined]
+**flow_type** | [**FlowType**](FlowType.md) | Agent type. &#x60;p&#x60; is a public agent from the FlowHunt library; &#x60;v&#x60; is a private agent that belongs to a workspace. | [default to undefined]
+**component_count** | **number** | Number of components (nodes) on the published version. Edits made in the draft are not counted until the agent is published. | [default to undefined]
 **executed_at** | **string** |  | [optional] [default to undefined]
 **category_id** | **string** |  | [optional] [default to undefined]
 **enable_cache** | **boolean** | Enable cache | [default to undefined]
 **last_modified** | **string** |  | [optional] [default to undefined]
 **engine_version** | **string** |  | [optional] [default to undefined]
-**integration_slugs** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -33,7 +32,6 @@ const instance: FlowResponse = {
     enable_cache,
     last_modified,
     engine_version,
-    integration_slugs,
 };
 ```
 

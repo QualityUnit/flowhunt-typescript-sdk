@@ -79,6 +79,10 @@
 
 * `NanoBananaPro` (value: `'nano-banana-pro'`)
 
+* `NanoBanana2` (value: `'nano-banana-2'`)
+
+* `NanoBanana2Lite` (value: `'nano-banana-2-lite'`)
+
 * `Gemini25Flash` (value: `'gemini-2.5-flash'`)
 
 * `QwenImageEditPlus` (value: `'qwen-image-edit-plus'`)
@@ -159,6 +163,8 @@
 
 * `Seedance1ProFast` (value: `'seedance-1-pro-fast'`)
 
+* `Seedance20` (value: `'seedance-2.0'`)
+
 * `Wan22AnimateReplace` (value: `'wan-2.2-animate-replace'`)
 
 * `Wan25T2vFast` (value: `'wan-2.5-t2v-fast'`)
@@ -168,6 +174,8 @@
 * `Wan25I2vFast` (value: `'wan-2.5-i2v-fast'`)
 
 * `Wan25I2v` (value: `'wan-2.5-i2v'`)
+
+* `Happyhorse10` (value: `'happyhorse-1.0'`)
 
 * `Veo31` (value: `'veo-3.1'`)
 

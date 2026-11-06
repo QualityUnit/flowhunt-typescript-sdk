@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **cat_name** | **string** |  | [optional] [default to undefined]
 **limit** | **number** |  | [optional] [default to undefined]
+**offset** | **number** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -16,6 +17,7 @@ import { FlowCategorySearchRequest } from 'flowhunt';
 const instance: FlowCategorySearchRequest = {
     cat_name,
     limit,
+    offset,
 };
 ```
 

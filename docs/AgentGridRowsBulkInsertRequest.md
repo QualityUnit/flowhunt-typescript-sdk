@@ -6,7 +6,7 @@ Schema for bulk inserting rows into an agent grid.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**rows** | **Array&lt;{ [key: string]: any; } | null&gt;** | List of rows to insert | [default to undefined]
+**rows** | **Array&lt;{ [key: string]: any; }&gt;** | List of rows to insert | [default to undefined]
 
 ## Example
 

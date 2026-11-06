@@ -4,11 +4,12 @@ All URIs are relative to *https://api.flowhunt.io*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
+|[**bulkDeleteAgentGridRows**](#bulkdeleteagentgridrows) | **POST** /v2/agent_grids/{agent_grid_id}/rows/bulk-delete | Bulk-delete rows|
 |[**createAgentGrid**](#createagentgrid) | **POST** /v2/agent_grids/ | Create a Flow Table|
 |[**deleteAgentGrid**](#deleteagentgrid) | **DELETE** /v2/agent_grids/{agent_grid_id} | Delete a Flow Table|
 |[**deleteAgentGridRow**](#deleteagentgridrow) | **DELETE** /v2/agent_grids/{agent_grid_id}/rows/{row_id} | Delete a row|
 |[**getAgentGrid**](#getagentgrid) | **GET** /v2/agent_grids/{agent_grid_id} | Get a Flow Table|
-|[**getAgentGridPreview**](#getagentgridpreview) | **GET** /v2/agent_grids/{agent_grid_id}/preview | Get Flow Table preview|
+|[**getAgentGridCsvExportStatus**](#getagentgridcsvexportstatus) | **GET** /v2/agent_grids/{agent_grid_id}/export-csv/{task_id} | Poll async CSV export status|
 |[**getImportStatus**](#getimportstatus) | **GET** /v2/agent_grids/{agent_grid_id}/import-status/{import_id} | Get import status|
 |[**importAgentGridCsv**](#importagentgridcsv) | **POST** /v2/agent_grids/{agent_grid_id}/import-csv | Import CSV|
 |[**insertRow**](#insertrow) | **POST** /v2/agent_grids/{agent_grid_id}/rows | Insert a row|
@@ -16,6 +17,68 @@ All URIs are relative to *https://api.flowhunt.io*
 |[**listAgentGrids**](#listagentgrids) | **GET** /v2/agent_grids/ | List all Flow Tables|
 |[**searchAgentGrids**](#searchagentgrids) | **POST** /v2/agent_grids/search | Search Flow Tables|
 |[**searchRows**](#searchrows) | **POST** /v2/agent_grids/{agent_grid_id}/search | Search rows|
+|[**startAgentGridCsvExport**](#startagentgridcsvexport) | **POST** /v2/agent_grids/{agent_grid_id}/export-csv | Start async CSV export|
+|[**updateAgentGrid**](#updateagentgrid) | **PUT** /v2/agent_grids/{agent_grid_id} | Update a Flow Table|
+|[**updateAgentGridRow**](#updateagentgridrow) | **PUT** /v2/agent_grids/{agent_grid_id}/rows/{row_id} | Update a row|
+
+# **bulkDeleteAgentGridRows**
+> AgentGridBulkDeleteResponse bulkDeleteAgentGridRows(agentGridRowsBulkDeleteRequest)
+
+Deletes multiple rows from the Flow Table. Accepts either an explicit ``row_ids`` list (max 1000) or a ``filters`` contract matching the search endpoint — exactly one of the two is required. A single call processes at most a fixed number of matched rows; if the filter matches more, the surplus rows remain in the table.
+
+### Example
+
+```typescript
+import {
+    AgentGridsApi,
+    Configuration,
+    AgentGridRowsBulkDeleteRequest
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new AgentGridsApi(configuration);
+
+let agentGridId: string; // (default to undefined)
+let workspaceId: string; // (default to undefined)
+let agentGridRowsBulkDeleteRequest: AgentGridRowsBulkDeleteRequest; //
+
+const { status, data } = await apiInstance.bulkDeleteAgentGridRows(
+    agentGridId,
+    workspaceId,
+    agentGridRowsBulkDeleteRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **agentGridRowsBulkDeleteRequest** | **AgentGridRowsBulkDeleteRequest**|  | |
+| **agentGridId** | [**string**] |  | defaults to undefined|
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**AgentGridBulkDeleteResponse**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **createAgentGrid**
 > AgentGridResponse createAgentGrid(agentGridCreateRequest)
@@ -241,10 +304,10 @@ const { status, data } = await apiInstance.getAgentGrid(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **getAgentGridPreview**
-> AgentGridPreviewResponse getAgentGridPreview()
+# **getAgentGridCsvExportStatus**
+> TaskResponse getAgentGridCsvExportStatus()
 
-Returns the first N rows of a Flow Table.
+Poll the status of an async CSV export task. On SUCCESS the ``result`` field carries a public URL to the generated CSV.
 
 ### Example
 
@@ -258,13 +321,13 @@ const configuration = new Configuration();
 const apiInstance = new AgentGridsApi(configuration);
 
 let agentGridId: string; // (default to undefined)
+let taskId: string; // (default to undefined)
 let workspaceId: string; // (default to undefined)
-let limit: number; //Number of rows to return (optional) (default to 50)
 
-const { status, data } = await apiInstance.getAgentGridPreview(
+const { status, data } = await apiInstance.getAgentGridCsvExportStatus(
     agentGridId,
-    workspaceId,
-    limit
+    taskId,
+    workspaceId
 );
 ```
 
@@ -273,13 +336,13 @@ const { status, data } = await apiInstance.getAgentGridPreview(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **agentGridId** | [**string**] |  | defaults to undefined|
+| **taskId** | [**string**] |  | defaults to undefined|
 | **workspaceId** | [**string**] |  | defaults to undefined|
-| **limit** | [**number**] | Number of rows to return | (optional) defaults to 50|
 
 
 ### Return type
 
-**AgentGridPreviewResponse**
+**TaskResponse**
 
 ### Authorization
 
@@ -681,6 +744,186 @@ const { status, data } = await apiInstance.searchRows(
 ### Return type
 
 **AgentGridSearchResponse**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **startAgentGridCsvExport**
+> TaskResponse startAgentGridCsvExport(agentGridExportCsvRequest)
+
+Kick off an async CSV export of the Flow Table\'s rows honoring the active filter contract. Returns a task ID; poll ``GET /export-csv/{task_id}`` for the presigned download URL. Column order follows the grid\'s schema_definition so the export round-trips through Import CSV. Capped at 100,000 rows.
+
+### Example
+
+```typescript
+import {
+    AgentGridsApi,
+    Configuration,
+    AgentGridExportCsvRequest
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new AgentGridsApi(configuration);
+
+let agentGridId: string; // (default to undefined)
+let workspaceId: string; // (default to undefined)
+let agentGridExportCsvRequest: AgentGridExportCsvRequest; //
+
+const { status, data } = await apiInstance.startAgentGridCsvExport(
+    agentGridId,
+    workspaceId,
+    agentGridExportCsvRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **agentGridExportCsvRequest** | **AgentGridExportCsvRequest**|  | |
+| **agentGridId** | [**string**] |  | defaults to undefined|
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**TaskResponse**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **updateAgentGrid**
+> AgentGridResponse updateAgentGrid(agentGridUpdateRequest)
+
+Updates a Flow Table\'s name and/or description. Both body fields are optional; only the provided fields are applied. The schema itself is immutable after creation.
+
+### Example
+
+```typescript
+import {
+    AgentGridsApi,
+    Configuration,
+    AgentGridUpdateRequest
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new AgentGridsApi(configuration);
+
+let agentGridId: string; // (default to undefined)
+let workspaceId: string; // (default to undefined)
+let agentGridUpdateRequest: AgentGridUpdateRequest; //
+
+const { status, data } = await apiInstance.updateAgentGrid(
+    agentGridId,
+    workspaceId,
+    agentGridUpdateRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **agentGridUpdateRequest** | **AgentGridUpdateRequest**|  | |
+| **agentGridId** | [**string**] |  | defaults to undefined|
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**AgentGridResponse**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **updateAgentGridRow**
+> { [key: string]: any; } updateAgentGridRow(agentGridRowUpdateRequest)
+
+Partial-update a row\'s cells (inline edit). Only fields present in the ``data`` body are written; the rest of the row stays untouched. Unique-key fields cannot be edited in place — delete and re-insert the row instead.
+
+### Example
+
+```typescript
+import {
+    AgentGridsApi,
+    Configuration,
+    AgentGridRowUpdateRequest
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new AgentGridsApi(configuration);
+
+let agentGridId: string; // (default to undefined)
+let rowId: string; // (default to undefined)
+let workspaceId: string; // (default to undefined)
+let agentGridRowUpdateRequest: AgentGridRowUpdateRequest; //
+
+const { status, data } = await apiInstance.updateAgentGridRow(
+    agentGridId,
+    rowId,
+    workspaceId,
+    agentGridRowUpdateRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **agentGridRowUpdateRequest** | **AgentGridRowUpdateRequest**|  | |
+| **agentGridId** | [**string**] |  | defaults to undefined|
+| **rowId** | [**string**] |  | defaults to undefined|
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**{ [key: string]: any; }**
 
 ### Authorization
 

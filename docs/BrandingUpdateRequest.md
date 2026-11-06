@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **show_ads_ai** | **boolean** |  | [optional] [default to undefined]
 **show_photomatic_ai** | **boolean** |  | [optional] [default to undefined]
 **show_ai_factory** | **boolean** |  | [optional] [default to undefined]
+**show_amicited** | **boolean** |  | [optional] [default to undefined]
 **custom_my_agents_label** | **string** |  | [optional] [default to undefined]
 **custom_my_assistants_label** | **string** |  | [optional] [default to undefined]
 **custom_active_services_label** | **string** |  | [optional] [default to undefined]
@@ -41,6 +42,7 @@ const instance: BrandingUpdateRequest = {
     show_ads_ai,
     show_photomatic_ai,
     show_ai_factory,
+    show_amicited,
     custom_my_agents_label,
     custom_my_assistants_label,
     custom_active_services_label,

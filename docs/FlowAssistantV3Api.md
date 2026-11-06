@@ -6,7 +6,9 @@ All URIs are relative to *https://api.flowhunt.io*
 |------------- | ------------- | -------------|
 |[**createV3FlowAssistantSession**](#createv3flowassistantsession) | **POST** /v3/flow-assistants/create | Create V3 Flow Assistant Session|
 |[**invokeV3FlowAssistantResponse**](#invokev3flowassistantresponse) | **POST** /v3/flow-assistants/{session_id}/invoke | Invoke V3 Flow Assistant Response|
+|[**pollUiElementAssistant**](#polluielementassistant) | **POST** /v3/flow-assistants/ui-element/{session_id}/events/{from_timestamp} | Poll Ui Element Assistant|
 |[**pollV3FlowAssistantResponse**](#pollv3flowassistantresponse) | **POST** /v3/flow-assistants/{session_id}/invocation_response/{from_timestamp} | Poll V3 Flow Assistant Response|
+|[**startUiElementAssistant**](#startuielementassistant) | **POST** /v3/flow-assistants/ui-element | Start Ui Element Assistant|
 
 # **createV3FlowAssistantSession**
 > FlowSessionResponse createV3FlowAssistantSession(flowAssistantSessionCreateRequest)
@@ -104,11 +106,69 @@ const { status, data } = await apiInstance.invokeV3FlowAssistantResponse(
 
 ### Authorization
 
-No authorization required
+[HTTPBearer](../README.md#HTTPBearer)
 
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **pollUiElementAssistant**
+> Array<FlowSessionEvent> pollUiElementAssistant()
+
+Poll the UI element assistant\'s events after the given timestamp.
+
+### Example
+
+```typescript
+import {
+    FlowAssistantV3Api,
+    Configuration
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new FlowAssistantV3Api(configuration);
+
+let sessionId: string; // (default to undefined)
+let fromTimestamp: number; // (default to undefined)
+let workspaceId: string; // (default to undefined)
+
+const { status, data } = await apiInstance.pollUiElementAssistant(
+    sessionId,
+    fromTimestamp,
+    workspaceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **sessionId** | [**string**] |  | defaults to undefined|
+| **fromTimestamp** | [**number**] |  | defaults to undefined|
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**Array<FlowSessionEvent>**
+
+### Authorization
+
+[HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 
@@ -137,7 +197,7 @@ const configuration = new Configuration();
 const apiInstance = new FlowAssistantV3Api(configuration);
 
 let sessionId: string; // (default to undefined)
-let fromTimestamp: string; // (default to undefined)
+let fromTimestamp: number; // (default to undefined)
 
 const { status, data } = await apiInstance.pollV3FlowAssistantResponse(
     sessionId,
@@ -150,7 +210,7 @@ const { status, data } = await apiInstance.pollV3FlowAssistantResponse(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **sessionId** | [**string**] |  | defaults to undefined|
-| **fromTimestamp** | [**string**] |  | defaults to undefined|
+| **fromTimestamp** | [**number**] |  | defaults to undefined|
 
 
 ### Return type
@@ -159,7 +219,7 @@ const { status, data } = await apiInstance.pollV3FlowAssistantResponse(
 
 ### Authorization
 
-No authorization required
+[HTTPBearer](../README.md#HTTPBearer)
 
 ### HTTP request headers
 
@@ -171,6 +231,62 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **startUiElementAssistant**
+> FlowSessionResponse startUiElementAssistant(uiElementAssistantRequest)
+
+Start writing a UI Element step\'s element from a description.  Returns immediately - client polls the events endpoint for the element.
+
+### Example
+
+```typescript
+import {
+    FlowAssistantV3Api,
+    Configuration,
+    UiElementAssistantRequest
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new FlowAssistantV3Api(configuration);
+
+let workspaceId: string; // (default to undefined)
+let uiElementAssistantRequest: UiElementAssistantRequest; //
+
+const { status, data } = await apiInstance.startUiElementAssistant(
+    workspaceId,
+    uiElementAssistantRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **uiElementAssistantRequest** | **UiElementAssistantRequest**|  | |
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**FlowSessionResponse**
+
+### Authorization
+
+[HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**201** | Successful Response |  -  |
 |**422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

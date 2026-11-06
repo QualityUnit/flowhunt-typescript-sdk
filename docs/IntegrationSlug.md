@@ -1,5 +1,6 @@
 # IntegrationSlug
 
+A workspace integration\'s wire identifier.  ``str(slug)`` and ``f\"{slug}\"`` yield the value, not ``\"IntegrationSlug.NAME\"``. Python 3.11 changed ``Enum.__str__`` for mixin enums, which silently turned every f-string of a member into a Python repr — that is how ~20 integration handlers ended up putting ``?integration=IntegrationSlug.SHOPIFY_INTEGRATION`` in their redirect URLs, and how #5637 broke the post-OAuth modal. Restoring ``str`` semantics here fixes those sites and any added later, instead of asking every caller to remember ``.value``.
 
 ## Enum
 
@@ -42,6 +43,14 @@
 * `AtlassianOauthIntegration` (value: `'atlassian_oauth_integration'`)
 
 * `BizniswebIntegration` (value: `'biznisweb_integration'`)
+
+* `WoocommerceIntegration` (value: `'woocommerce_integration'`)
+
+* `StripeIntegration` (value: `'stripe_integration'`)
+
+* `PrestashopIntegration` (value: `'prestashop_integration'`)
+
+* `ShoptetIntegration` (value: `'shoptet_integration'`)
 
 * `Bitrix24Integration` (value: `'bitrix24_integration'`)
 
@@ -91,9 +100,23 @@
 
 * `FinstatIntegration` (value: `'finstat_integration'`)
 
+* `VimeoIntegration` (value: `'vimeo_integration'`)
+
+* `ProductFruitsIntegration` (value: `'product_fruits_integration'`)
+
+* `FacebookAdsIntegration` (value: `'facebook_ads_integration'`)
+
 * `KlaviyoIntegration` (value: `'klaviyo_integration'`)
 
 * `SmtpMailIntegration` (value: `'smtp_mail_integration'`)
+
+* `S3Integration` (value: `'s3_integration'`)
+
+* `OpenaiAdsIntegration` (value: `'openai_ads_integration'`)
+
+* `BingWebmastersIntegration` (value: `'bing_webmasters_integration'`)
+
+* `BingAdsIntegration` (value: `'bing_ads_integration'`)
 
 * `GoogleCalendarIntegration` (value: `'google_calendar_integration'`)
 

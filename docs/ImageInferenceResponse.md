@@ -15,6 +15,8 @@ Name | Type | Description | Notes
 **ai_model** | **string** | The AI model used for the inference | [default to undefined]
 **status** | **string** | The status of the inference | [default to undefined]
 **error_msg** | **string** |  | [optional] [default to undefined]
+**created_by** | [**InferenceUserResponse**](InferenceUserResponse.md) |  | [optional] [default to undefined]
+**created_by_flow** | [**InferenceFlowResponse**](InferenceFlowResponse.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -32,6 +34,8 @@ const instance: ImageInferenceResponse = {
     ai_model,
     status,
     error_msg,
+    created_by,
+    created_by_flow,
 };
 ```
 

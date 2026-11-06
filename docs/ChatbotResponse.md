@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **chatbot_id** | **string** | Chatbot id | [default to undefined]
 **title** | **string** | Tenant name | [default to undefined]
 **description** | **string** |  | [optional] [default to undefined]
-**flow_id** | **string** | Agent ID | [default to undefined]
+**flow_id** | **string** |  | [optional] [default to undefined]
 **status** | [**ChatbotStatus**](ChatbotStatus.md) |  | [default to undefined]
 **url_suffix** | **string** |  | [optional] [default to undefined]
 **theme** | **string** |  | [optional] [default to undefined]
@@ -34,6 +34,16 @@ Name | Type | Description | Notes
 **assistant_avatar_image_url** | **string** |  | [optional] [default to undefined]
 **remove_branding** | **boolean** |  | [optional] [default to undefined]
 **chatbot_style** | **string** |  | [optional] [default to undefined]
+**search_button_text** | **string** |  | [optional] [default to undefined]
+**search_input_placeholder** | **string** |  | [optional] [default to undefined]
+**search_button_inside_input** | **boolean** |  | [optional] [default to undefined]
+**search_input_border_color** | **string** |  | [optional] [default to undefined]
+**search_input_background_color** | **string** |  | [optional] [default to undefined]
+**search_input_text_color** | **string** |  | [optional] [default to undefined]
+**search_input_border_radius** | **number** |  | [optional] [default to undefined]
+**search_button_background_color** | **string** |  | [optional] [default to undefined]
+**search_button_text_color** | **string** |  | [optional] [default to undefined]
+**search_sample_queries** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 **session_message_history** | **boolean** |  | [optional] [default to undefined]
 **show_embed_close_button** | **boolean** |  | [optional] [default to undefined]
 **chatbot_bubble_size** | **number** |  | [optional] [default to undefined]
@@ -78,6 +88,16 @@ const instance: ChatbotResponse = {
     assistant_avatar_image_url,
     remove_branding,
     chatbot_style,
+    search_button_text,
+    search_input_placeholder,
+    search_button_inside_input,
+    search_input_border_color,
+    search_input_background_color,
+    search_input_text_color,
+    search_input_border_radius,
+    search_button_background_color,
+    search_button_text_color,
+    search_sample_queries,
     session_message_history,
     show_embed_close_button,
     chatbot_bubble_size,

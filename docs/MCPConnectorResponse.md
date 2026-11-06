@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **transport** | **string** |  | [default to undefined]
 **auth_type** | **string** |  | [default to undefined]
 **has_credentials** | **boolean** | True if encrypted credentials are stored on this connector | [default to undefined]
+**provider_label** | **string** |  | [optional] [default to undefined]
 **headers** | **{ [key: string]: string; }** |  | [optional] [default to undefined]
 **created_at** | **string** |  | [default to undefined]
 **updated_at** | **string** |  | [optional] [default to undefined]
@@ -30,6 +31,7 @@ const instance: MCPConnectorResponse = {
     transport,
     auth_type,
     has_credentials,
+    provider_label,
     headers,
     created_at,
     updated_at,

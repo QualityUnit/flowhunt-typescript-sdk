@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **user_id** | **string** | Current User ID | [default to undefined]
 **credits** | **number** | Amount of remaining credits | [default to undefined]
+**credit_allowance** | **number** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -16,6 +17,7 @@ import { CreditBalanceResponse } from 'flowhunt';
 const instance: CreditBalanceResponse = {
     user_id,
     credits,
+    credit_allowance,
 };
 ```
 
