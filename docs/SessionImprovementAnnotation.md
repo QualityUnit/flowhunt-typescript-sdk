@@ -9,6 +9,8 @@ Name | Type | Description | Notes
 **annotation** | **string** |  | [default to undefined]
 **user_id** | **string** |  | [default to undefined]
 **created_at** | **string** |  | [default to undefined]
+**applied_version_nr** | **number** |  | [optional] [default to undefined]
+**applied_agent_id** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -19,6 +21,8 @@ const instance: SessionImprovementAnnotation = {
     annotation,
     user_id,
     created_at,
+    applied_version_nr,
+    applied_agent_id,
 };
 ```
 

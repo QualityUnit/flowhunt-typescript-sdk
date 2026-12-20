@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **priority** | **boolean** | Use DataForSEO\&#39;s high-priority queue (results in ~5 min instead of ~45, billed double per result page). Newly created prompts on active domains are dispatched immediately; omit this for the standard provider queue. | [optional] [default to false]
 **country** | **string** | ISO alpha-2 tracking country | [optional] [default to 'US']
 **providers** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
+**update_duplicates** | **boolean** | Also apply schedule, providers, tag and semantic map to prompts that already exist with the same text and country. | [optional] [default to false]
 
 ## Example
 
@@ -29,6 +30,7 @@ const instance: AmICitedPromptBulkCreateRequest = {
     priority,
     country,
     providers,
+    update_duplicates,
 };
 ```
 

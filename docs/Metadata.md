@@ -69,6 +69,7 @@ Name | Type | Description | Notes
 **file_name** | **string** | File name | [default to undefined]
 **file_type** | **string** |  | [optional] [default to undefined]
 **document_type** | **string** | Type of document (e.g., google_sheets) | [default to undefined]
+**_private** | **boolean** | Stored in the private bucket | [optional] [default to false]
 **slug** | **string** | Integration slug that is missing | [default to undefined]
 **integration_url** | **string** | URL for the user to set up the integration | [default to undefined]
 **document_id** | **string** | ID of the document requiring access | [default to undefined]
@@ -148,6 +149,7 @@ const instance: Metadata = {
     file_name,
     file_type,
     document_type,
+    _private,
     slug,
     integration_url,
     document_id,

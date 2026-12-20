@@ -5,7 +5,6 @@ All URIs are relative to *https://api.flowhunt.io*
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
 |[**cancelFlowSessionV3**](#cancelflowsessionv3) | **POST** /v3/flows/sessions/cancel | Cancel Flow Session V3|
-|[**checkMigrationReadiness**](#checkmigrationreadiness) | **GET** /v3/flows/{flow_id}/migration-readiness | Check Migration Readiness|
 |[**createChatbotSessionV3**](#createchatbotsessionv3) | **POST** /v3/flows/sessions/create | Create Chatbot Session V3|
 |[**createFlowSessionV3**](#createflowsessionv3) | **POST** /v3/flows/sessions/from_flow/create | Create Flow Session V3|
 |[**createMessageFeedbackV3**](#createmessagefeedbackv3) | **POST** /v3/flows/sessions/feedback | Create Message Feedback V3|
@@ -23,7 +22,6 @@ All URIs are relative to *https://api.flowhunt.io*
 |[**invokeSearchV3**](#invokesearchv3) | **POST** /v3/flows/sessions/search | Invoke Search V3|
 |[**invokeV3FlowAssistantResponse**](#invokev3flowassistantresponse) | **POST** /v3/flow-assistants/{session_id}/invoke | Invoke V3 Flow Assistant Response|
 |[**listTools**](#listtools) | **GET** /v3/tools | List Tools|
-|[**migrateFlowToV3**](#migrateflowtov3) | **POST** /v3/flows/{flow_id}/migrate-to-v3 | Migrate Flow To V3|
 |[**pollFlowResponseV3**](#pollflowresponsev3) | **POST** /v3/flows/sessions/invocation_response/{from_timestamp} | Poll Flow Response V3|
 |[**pollUiElementAssistant**](#polluielementassistant) | **POST** /v3/flow-assistants/ui-element/{session_id}/events/{from_timestamp} | Poll Ui Element Assistant|
 |[**pollV3FlowAssistantResponse**](#pollv3flowassistantresponse) | **POST** /v3/flow-assistants/{session_id}/invocation_response/{from_timestamp} | Poll V3 Flow Assistant Response|
@@ -67,61 +65,6 @@ const { status, data } = await apiInstance.cancelFlowSessionV3(
 ### Return type
 
 **Completed**
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**200** | Successful Response |  -  |
-|**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **checkMigrationReadiness**
-> { [key: string]: any; } checkMigrationReadiness()
-
-Check if a flow is ready to be migrated to v3.  Returns information about: - Whether the flow can be migrated - Current engine version - Incompatible components (if any) - List of available v3 components  Args:     workspace_id: The workspace ID     flow_id: The flow ID to check     flow_v3_controller: Injected controller     user: Current authenticated user  Returns:     Dict with migration readiness information
-
-### Example
-
-```typescript
-import {
-    V3Api,
-    Configuration
-} from 'flowhunt';
-
-const configuration = new Configuration();
-const apiInstance = new V3Api(configuration);
-
-let flowId: string; // (default to undefined)
-let workspaceId: string; // (default to undefined)
-
-const { status, data } = await apiInstance.checkMigrationReadiness(
-    flowId,
-    workspaceId
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **flowId** | [**string**] |  | defaults to undefined|
-| **workspaceId** | [**string**] |  | defaults to undefined|
-
-
-### Return type
-
-**{ [key: string]: any; }**
 
 ### Authorization
 
@@ -1066,67 +1009,6 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **migrateFlowToV3**
-> FlowDetailResponse migrateFlowToV3()
-
-Migrate a v2 flow to v3 engine.  This endpoint: 1. Validates that all components in the flow are v3-compatible 2. Creates a new draft version of the flow with engine_version=\'v3\' 3. Returns the migrated flow details  Args:     workspace_id: The workspace ID     flow_id: The flow ID to migrate     force: If True, skip compatibility check (dangerous!)     remove_incompatible: If True, remove incompatible components instead of failing     flow_v3_controller: Injected controller     user: Current authenticated user  Returns:     FlowDetailResponse with the migrated flow
-
-### Example
-
-```typescript
-import {
-    V3Api,
-    Configuration
-} from 'flowhunt';
-
-const configuration = new Configuration();
-const apiInstance = new V3Api(configuration);
-
-let flowId: string; // (default to undefined)
-let workspaceId: string; // (default to undefined)
-let force: boolean; //Skip compatibility check if True (optional) (default to false)
-let removeIncompatible: boolean; //Remove incompatible components instead of failing (optional) (default to false)
-
-const { status, data } = await apiInstance.migrateFlowToV3(
-    flowId,
-    workspaceId,
-    force,
-    removeIncompatible
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **flowId** | [**string**] |  | defaults to undefined|
-| **workspaceId** | [**string**] |  | defaults to undefined|
-| **force** | [**boolean**] | Skip compatibility check if True | (optional) defaults to false|
-| **removeIncompatible** | [**boolean**] | Remove incompatible components instead of failing | (optional) defaults to false|
-
-
-### Return type
-
-**FlowDetailResponse**
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**200** | Successful Response |  -  |
-|**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
 # **pollFlowResponseV3**
 > Array<FlowSessionEvent> pollFlowResponseV3()
 
@@ -1480,7 +1362,7 @@ const configuration = new Configuration();
 const apiInstance = new V3Api(configuration);
 
 let xFhSessionId: string; // (default to undefined)
-let file: string; // (default to undefined)
+let file: File; // (default to undefined)
 
 const { status, data } = await apiInstance.uploadAttachmentsV3(
     xFhSessionId,
@@ -1493,7 +1375,7 @@ const { status, data } = await apiInstance.uploadAttachmentsV3(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **xFhSessionId** | [**string**] |  | defaults to undefined|
-| **file** | [**string**] |  | defaults to undefined|
+| **file** | [**File**] |  | defaults to undefined|
 
 
 ### Return type

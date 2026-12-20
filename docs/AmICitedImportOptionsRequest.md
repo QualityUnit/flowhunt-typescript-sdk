@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **integration_id** | **string** |  | [default to undefined]
 **external_account_id** | **string** |  | [optional] [default to undefined]
+**external_account_ids** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 **external_property** | **string** |  | [optional] [default to undefined]
 
 ## Example
@@ -18,6 +19,7 @@ import { AmICitedImportOptionsRequest } from 'flowhunt';
 const instance: AmICitedImportOptionsRequest = {
     integration_id,
     external_account_id,
+    external_account_ids,
     external_property,
 };
 ```

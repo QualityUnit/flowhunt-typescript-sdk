@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **file_name** | **string** | File name | [default to undefined]
 **file_type** | **string** |  | [optional] [default to undefined]
 **document_type** | [**DocumentType**](DocumentType.md) |  | [optional] [default to undefined]
+**_private** | **boolean** | Stored in the private bucket | [optional] [default to false]
 
 ## Example
 
@@ -20,6 +21,7 @@ const instance: FlowSessionAttachmentMetadata = {
     file_name,
     file_type,
     document_type,
+    _private,
 };
 ```
 

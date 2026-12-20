@@ -38,4 +38,10 @@ Ad-blocker-safe platform identifiers used only in REST paths.
 
 * `CmsWix` (value: `'cms-wix'`)
 
+* `CmsUpgates` (value: `'cms-upgates'`)
+
+* `UxAnalytics` (value: `'ux-analytics'`)
+
+* `SocialInsights` (value: `'social-insights'`)
+
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

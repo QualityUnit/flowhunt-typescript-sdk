@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **word_count** | **number** |  | [optional] [default to undefined]
 **tag_id** | **string** |  | [optional] [default to undefined]
 **generation_settings** | **{ [key: string]: any; }** |  | [optional] [default to undefined]
+**post_type** | [**AmICitedArticlePostType**](AmICitedArticlePostType.md) |  | [optional] [default to undefined]
 **public_share_id** | **string** |  | [optional] [default to undefined]
 **public_share_consent_at** | **string** |  | [optional] [default to undefined]
 **created_at** | **string** |  | [default to undefined]
@@ -47,6 +48,7 @@ const instance: AmICitedArticleResponse = {
     word_count,
     tag_id,
     generation_settings,
+    post_type,
     public_share_id,
     public_share_consent_at,
     created_at,

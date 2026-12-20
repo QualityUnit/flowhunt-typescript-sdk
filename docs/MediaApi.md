@@ -24,7 +24,7 @@ const configuration = new Configuration();
 const apiInstance = new MediaApi(configuration);
 
 let workspaceId: string; // (default to undefined)
-let file: string; // (default to undefined)
+let file: File; // (default to undefined)
 let postbackUrl: string; //The post back URL where to send the response in body (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getTranscript(
@@ -39,7 +39,7 @@ const { status, data } = await apiInstance.getTranscript(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **workspaceId** | [**string**] |  | defaults to undefined|
-| **file** | [**string**] |  | defaults to undefined|
+| **file** | [**File**] |  | defaults to undefined|
 | **postbackUrl** | [**string**] | The post back URL where to send the response in body | (optional) defaults to undefined|
 
 

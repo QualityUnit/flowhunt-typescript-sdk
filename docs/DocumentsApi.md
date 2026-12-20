@@ -697,7 +697,7 @@ const configuration = new Configuration();
 const apiInstance = new DocumentsApi(configuration);
 
 let workspaceId: string; // (default to undefined)
-let file: string; // (default to undefined)
+let file: File; // (default to undefined)
 let catId: string; // (optional) (default to undefined)
 
 const { status, data } = await apiInstance.importFaq(
@@ -712,7 +712,7 @@ const { status, data } = await apiInstance.importFaq(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **workspaceId** | [**string**] |  | defaults to undefined|
-| **file** | [**string**] |  | defaults to undefined|
+| **file** | [**File**] |  | defaults to undefined|
 | **catId** | [**string**] |  | (optional) defaults to undefined|
 
 
@@ -1152,7 +1152,7 @@ const apiInstance = new DocumentsApi(configuration);
 
 let catId: string; // (default to undefined)
 let workspaceId: string; // (default to undefined)
-let file: string; // (default to undefined)
+let file: File; // (default to undefined)
 
 const { status, data } = await apiInstance.uploadMemoryDocument(
     catId,
@@ -1167,7 +1167,7 @@ const { status, data } = await apiInstance.uploadMemoryDocument(
 |------------- | ------------- | ------------- | -------------|
 | **catId** | [**string**] |  | defaults to undefined|
 | **workspaceId** | [**string**] |  | defaults to undefined|
-| **file** | [**string**] |  | defaults to undefined|
+| **file** | [**File**] |  | defaults to undefined|
 
 
 ### Return type

@@ -1,4 +1,4 @@
-## flowhunt@4.0.0
+## flowhunt@4.1.0
 
 This generator creates TypeScript/JavaScript client that utilizes [axios](https://github.com/axios/axios). The generated Node module can be used in the following environments:
 
@@ -36,7 +36,7 @@ navigate to the folder of your consuming project and run one of the following co
 _published:_
 
 ```
-npm install flowhunt@4.0.0 --save
+npm install flowhunt@4.1.0 --save
 ```
 
 _unPublished (not recommended):_
@@ -119,6 +119,7 @@ Class | Method | HTTP request | Description
 *AmICitedAnalyticsApi* | [**getSetupStatus**](docs/AmICitedAnalyticsApi.md#getsetupstatus) | **GET** /v2/amicited/analytics/setup-status | Get Setup Status
 *AmICitedAnalyticsApi* | [**getShoppingMetrics**](docs/AmICitedAnalyticsApi.md#getshoppingmetrics) | **GET** /v2/amicited/analytics/shopping | Get Shopping Metrics
 *AmICitedAnalyticsApi* | [**getSourceDetail**](docs/AmICitedAnalyticsApi.md#getsourcedetail) | **GET** /v2/amicited/analytics/source-detail | Get Source Detail
+*AmICitedAnalyticsApi* | [**getSourceGroups**](docs/AmICitedAnalyticsApi.md#getsourcegroups) | **GET** /v2/amicited/analytics/sources-metrics/groups | Get Source Groups
 *AmICitedAnalyticsApi* | [**getSourceUrls**](docs/AmICitedAnalyticsApi.md#getsourceurls) | **GET** /v2/amicited/analytics/sources-metrics/urls | Get Source Urls
 *AmICitedAnalyticsApi* | [**getSourcesMetrics**](docs/AmICitedAnalyticsApi.md#getsourcesmetrics) | **GET** /v2/amicited/analytics/sources-metrics | Get Sources Metrics
 *AmICitedAnalyticsApi* | [**listPromptCitationReports**](docs/AmICitedAnalyticsApi.md#listpromptcitationreports) | **GET** /v2/amicited/analytics/prompt-citation-analysis/reports | List Prompt Citation Reports
@@ -132,6 +133,7 @@ Class | Method | HTTP request | Description
 *AmICitedAnnotationsApi* | [**createAnnotation**](docs/AmICitedAnnotationsApi.md#createannotation) | **POST** /v2/amicited/annotations | Create Annotation
 *AmICitedAnnotationsApi* | [**deleteAnnotation**](docs/AmICitedAnnotationsApi.md#deleteannotation) | **DELETE** /v2/amicited/annotations/{annotation_id} | Delete Annotation
 *AmICitedAnnotationsApi* | [**getAnnotation**](docs/AmICitedAnnotationsApi.md#getannotation) | **GET** /v2/amicited/annotations/{annotation_id} | Get Annotation
+*AmICitedAnnotationsApi* | [**getAnnotationBehaviour**](docs/AmICitedAnnotationsApi.md#getannotationbehaviour) | **GET** /v2/amicited/annotations/{annotation_id}/behaviour | Get Annotation Behaviour
 *AmICitedAnnotationsApi* | [**getAnnotationMetricRegistry**](docs/AmICitedAnnotationsApi.md#getannotationmetricregistry) | **GET** /v2/amicited/annotations/metric-registry | Get Annotation Metric Registry
 *AmICitedAnnotationsApi* | [**getAnnotationOverlay**](docs/AmICitedAnnotationsApi.md#getannotationoverlay) | **GET** /v2/amicited/annotations/overlay | Get Annotation Overlay
 *AmICitedAnnotationsApi* | [**getAnnotationProgress**](docs/AmICitedAnnotationsApi.md#getannotationprogress) | **GET** /v2/amicited/annotations/{annotation_id}/progress | Get Annotation Progress
@@ -149,6 +151,7 @@ Class | Method | HTTP request | Description
 *AmICitedArticlesApi* | [**retryAmicitedArticle**](docs/AmICitedArticlesApi.md#retryamicitedarticle) | **POST** /v2/amicited/articles/{article_id}/retry | Retry Amicited Article
 *AmICitedArticlesApi* | [**setAmicitedArticlePublicShare**](docs/AmICitedArticlesApi.md#setamicitedarticlepublicshare) | **PATCH** /v2/amicited/articles/{article_id}/public-share | Set Amicited Article Public Share
 *AmICitedArticlesApi* | [**updateAmicitedArticle**](docs/AmICitedArticlesApi.md#updateamicitedarticle) | **PATCH** /v2/amicited/articles/{article_id} | Update Amicited Article
+*AmICitedBacklinksApi* | [**bulkBacklinkAction**](docs/AmICitedBacklinksApi.md#bulkbacklinkaction) | **POST** /v2/amicited/domains/{domain_id}/backlinks/bulk-action | Bulk Backlink Action
 *AmICitedBacklinksApi* | [**createBacklink**](docs/AmICitedBacklinksApi.md#createbacklink) | **POST** /v2/amicited/domains/{domain_id}/backlinks | Create Backlink
 *AmICitedBacklinksApi* | [**createBacklinksBulk**](docs/AmICitedBacklinksApi.md#createbacklinksbulk) | **POST** /v2/amicited/domains/{domain_id}/backlinks/bulk | Create Backlinks Bulk
 *AmICitedBacklinksApi* | [**deleteBacklink**](docs/AmICitedBacklinksApi.md#deletebacklink) | **DELETE** /v2/amicited/domains/{domain_id}/backlinks/{backlink_id} | Delete Backlink
@@ -156,9 +159,12 @@ Class | Method | HTTP request | Description
 *AmICitedBacklinksApi* | [**getBacklinkOrganicTimeseries**](docs/AmICitedBacklinksApi.md#getbacklinkorganictimeseries) | **GET** /v2/amicited/domains/{domain_id}/backlinks/organic-timeseries | Get Backlink Organic Timeseries
 *AmICitedBacklinksApi* | [**getBacklinkOrganicTotals**](docs/AmICitedBacklinksApi.md#getbacklinkorganictotals) | **GET** /v2/amicited/domains/{domain_id}/backlinks/organic-totals | Get Backlink Organic Totals
 *AmICitedBacklinksApi* | [**getBacklinkSourceMetrics**](docs/AmICitedBacklinksApi.md#getbacklinksourcemetrics) | **GET** /v2/amicited/domains/{domain_id}/backlinks/{backlink_id}/source-metrics | Get Backlink Source Metrics
+*AmICitedBacklinksApi* | [**getBacklinkStatistics**](docs/AmICitedBacklinksApi.md#getbacklinkstatistics) | **GET** /v2/amicited/domains/{domain_id}/backlinks/statistics | Get Backlink Statistics
+*AmICitedBacklinksApi* | [**getBacklinkStatusHistory**](docs/AmICitedBacklinksApi.md#getbacklinkstatushistory) | **GET** /v2/amicited/domains/{domain_id}/backlinks/status-history | Get Backlink Status History
 *AmICitedBacklinksApi* | [**getBacklinkTraffic**](docs/AmICitedBacklinksApi.md#getbacklinktraffic) | **GET** /v2/amicited/domains/{domain_id}/backlinks/traffic | Get Backlink Traffic
 *AmICitedBacklinksApi* | [**getChecks**](docs/AmICitedBacklinksApi.md#getchecks) | **GET** /v2/amicited/domains/{domain_id}/backlinks/{backlink_id}/checks | Get Checks
 *AmICitedBacklinksApi* | [**getDailyStatus**](docs/AmICitedBacklinksApi.md#getdailystatus) | **GET** /v2/amicited/domains/{domain_id}/backlinks/daily | Get Daily Status
+*AmICitedBacklinksApi* | [**listBacklinkIds**](docs/AmICitedBacklinksApi.md#listbacklinkids) | **GET** /v2/amicited/domains/{domain_id}/backlinks/ids | List Backlink Ids
 *AmICitedBacklinksApi* | [**listBacklinks**](docs/AmICitedBacklinksApi.md#listbacklinks) | **GET** /v2/amicited/domains/{domain_id}/backlinks | List Backlinks
 *AmICitedBacklinksApi* | [**pauseBacklink**](docs/AmICitedBacklinksApi.md#pausebacklink) | **POST** /v2/amicited/domains/{domain_id}/backlinks/{backlink_id}/pause | Pause Backlink
 *AmICitedBacklinksApi* | [**refreshBacklinkSourceMetrics**](docs/AmICitedBacklinksApi.md#refreshbacklinksourcemetrics) | **POST** /v2/amicited/domains/{domain_id}/backlinks/{backlink_id}/source-metrics/refresh | Refresh Backlink Source Metrics
@@ -191,7 +197,10 @@ Class | Method | HTTP request | Description
 *AmICitedBrandBookApi* | [**deleteBrandBookSection**](docs/AmICitedBrandBookApi.md#deletebrandbooksection) | **DELETE** /v2/amicited/brand-book/sections/{section_id} | Delete Brand Book Section
 *AmICitedBrandBookApi* | [**getBrandBook**](docs/AmICitedBrandBookApi.md#getbrandbook) | **GET** /v2/amicited/brand-book | Get Brand Book
 *AmICitedBrandBookApi* | [**getBrandBookSection**](docs/AmICitedBrandBookApi.md#getbrandbooksection) | **GET** /v2/amicited/brand-book/sections/{section_id} | Get Brand Book Section
+*AmICitedBrandBookApi* | [**getBrandBookSectionVersion**](docs/AmICitedBrandBookApi.md#getbrandbooksectionversion) | **GET** /v2/amicited/brand-book/sections/{section_id}/versions/{version_id} | Get Brand Book Section Version
 *AmICitedBrandBookApi* | [**getBrandBookSkill**](docs/AmICitedBrandBookApi.md#getbrandbookskill) | **GET** /v2/amicited/brand-book/skill | Get Brand Book Skill
+*AmICitedBrandBookApi* | [**listBrandBookSectionVersions**](docs/AmICitedBrandBookApi.md#listbrandbooksectionversions) | **GET** /v2/amicited/brand-book/sections/{section_id}/versions | List Brand Book Section Versions
+*AmICitedBrandBookApi* | [**restoreBrandBookSectionVersion**](docs/AmICitedBrandBookApi.md#restorebrandbooksectionversion) | **POST** /v2/amicited/brand-book/sections/{section_id}/versions/{version_id}/restore | Restore Brand Book Section Version
 *AmICitedBrandBookApi* | [**saveBrandBookSource**](docs/AmICitedBrandBookApi.md#savebrandbooksource) | **POST** /v2/amicited/brand-book/source | Save Brand Book Source
 *AmICitedBrandBookApi* | [**updateBrandBookSection**](docs/AmICitedBrandBookApi.md#updatebrandbooksection) | **PATCH** /v2/amicited/brand-book/sections/{section_id} | Update Brand Book Section
 *AmICitedCMSApi* | [**createCmsContent**](docs/AmICitedCMSApi.md#createcmscontent) | **POST** /v2/amicited/cms/domains/{domain_id}/content | Create Cms Content
@@ -265,16 +274,16 @@ Class | Method | HTTP request | Description
 *AmICitedCrUXApi* | [**getPromptPerformanceImpact**](docs/AmICitedCrUXApi.md#getpromptperformanceimpact) | **GET** /v2/amicited/crux/prompts/{prompt_id}/performance-impact | Get Prompt Performance Impact
 *AmICitedCrUXApi* | [**getUrlWebVitals**](docs/AmICitedCrUXApi.md#geturlwebvitals) | **GET** /v2/amicited/crux/domains/{domain_id}/url-web-vitals | Get Url Web Vitals
 *AmICitedCrUXApi* | [**triggerDomainImport**](docs/AmICitedCrUXApi.md#triggerdomainimport) | **POST** /v2/amicited/crux/domains/{domain_id}/import | Trigger Domain Import
+*AmICitedDashboardUsageApi* | [**reportDashboardUsage**](docs/AmICitedDashboardUsageApi.md#reportdashboardusage) | **POST** /v2/amicited/dashboard/usage | Report Dashboard Usage
 *AmICitedDataChatApi* | [**cancelAmicitedDataChat**](docs/AmICitedDataChatApi.md#cancelamiciteddatachat) | **POST** /v2/amicited/data-chat/{session_id}/cancel | Cancel Amicited Data Chat
 *AmICitedDataChatApi* | [**listAmicitedDataChatSessions**](docs/AmICitedDataChatApi.md#listamiciteddatachatsessions) | **GET** /v2/amicited/data-chat/sessions | List Amicited Data Chat Sessions
 *AmICitedDataChatApi* | [**pollAmicitedDataChat**](docs/AmICitedDataChatApi.md#pollamiciteddatachat) | **POST** /v2/amicited/data-chat/{session_id}/events/{from_timestamp} | Poll Amicited Data Chat
 *AmICitedDataChatApi* | [**startAmicitedDataChat**](docs/AmICitedDataChatApi.md#startamiciteddatachat) | **POST** /v2/amicited/data-chat | Start Amicited Data Chat
 *AmICitedDecayApi* | [**getDecayAttribution**](docs/AmICitedDecayApi.md#getdecayattribution) | **GET** /v2/amicited/decay/attribution | Get Decay Attribution
+*AmICitedDesktopApi* | [**reportDesktopUsage**](docs/AmICitedDesktopApi.md#reportdesktopusage) | **POST** /v2/amicited/desktop/usage | Report Desktop Usage
 *AmICitedDirectoriesApi* | [**getDirectoryTree**](docs/AmICitedDirectoriesApi.md#getdirectorytree) | **GET** /v2/amicited/directories | Get Directory Tree
-*AmICitedDomainsApi* | [**activateAmicitedDomain**](docs/AmICitedDomainsApi.md#activateamiciteddomain) | **POST** /v2/amicited/domains/{domain_id}/activate | Activate Amicited Domain
 *AmICitedDomainsApi* | [**createAmicitedDomain**](docs/AmICitedDomainsApi.md#createamiciteddomain) | **POST** /v2/amicited/domains | Create Amicited Domain
 *AmICitedDomainsApi* | [**deleteAmicitedDomain**](docs/AmICitedDomainsApi.md#deleteamiciteddomain) | **DELETE** /v2/amicited/domains/{domain_id} | Delete Amicited Domain
-*AmICitedDomainsApi* | [**getActiveAmicitedDomain**](docs/AmICitedDomainsApi.md#getactiveamiciteddomain) | **GET** /v2/amicited/domains/active | Get Active Amicited Domain
 *AmICitedDomainsApi* | [**getAmicitedDomain**](docs/AmICitedDomainsApi.md#getamiciteddomain) | **GET** /v2/amicited/domains/{domain_id} | Get Amicited Domain
 *AmICitedDomainsApi* | [**listAmicitedDomains**](docs/AmICitedDomainsApi.md#listamiciteddomains) | **GET** /v2/amicited/domains | List Amicited Domains
 *AmICitedDomainsApi* | [**reactivateAmicitedDomain**](docs/AmICitedDomainsApi.md#reactivateamiciteddomain) | **POST** /v2/amicited/domains/{domain_id}/reactivate | Reactivate Amicited Domain
@@ -399,10 +408,12 @@ Class | Method | HTTP request | Description
 *AmICitedGooglePPCApi* | [**getGooglePpcOverview**](docs/AmICitedGooglePPCApi.md#getgoogleppcoverview) | **GET** /v2/amicited/google-ppc-platform/overview | Get Google Ppc Overview
 *AmICitedGooglePPCApi* | [**getGooglePpcSearchTerms**](docs/AmICitedGooglePPCApi.md#getgoogleppcsearchterms) | **GET** /v2/amicited/google-ppc-platform/search-terms | Get Google Ppc Search Terms
 *AmICitedGoogleSearchConsoleApi* | [**deleteGscSitemap**](docs/AmICitedGoogleSearchConsoleApi.md#deletegscsitemap) | **DELETE** /v2/amicited/google-search-platform/sitemaps | Delete Gsc Sitemap
+*AmICitedGoogleSearchConsoleApi* | [**getGscAdvancedReport**](docs/AmICitedGoogleSearchConsoleApi.md#getgscadvancedreport) | **GET** /v2/amicited/google-search-platform/advanced | Get Gsc Advanced Report
 *AmICitedGoogleSearchConsoleApi* | [**getGscCountries**](docs/AmICitedGoogleSearchConsoleApi.md#getgsccountries) | **GET** /v2/amicited/google-search-platform/countries | Get Gsc Countries
 *AmICitedGoogleSearchConsoleApi* | [**getGscCountryInsights**](docs/AmICitedGoogleSearchConsoleApi.md#getgsccountryinsights) | **GET** /v2/amicited/google-search-platform/countries/insights | Get Gsc Country Insights
 *AmICitedGoogleSearchConsoleApi* | [**getGscDevices**](docs/AmICitedGoogleSearchConsoleApi.md#getgscdevices) | **GET** /v2/amicited/google-search-platform/devices | Get Gsc Devices
 *AmICitedGoogleSearchConsoleApi* | [**getGscDirectories**](docs/AmICitedGoogleSearchConsoleApi.md#getgscdirectories) | **GET** /v2/amicited/google-search-platform/directories | Get Gsc Directories
+*AmICitedGoogleSearchConsoleApi* | [**getGscHourlyInsight**](docs/AmICitedGoogleSearchConsoleApi.md#getgschourlyinsight) | **GET** /v2/amicited/google-search-platform/hourly-insights | Get Gsc Hourly Insight
 *AmICitedGoogleSearchConsoleApi* | [**getGscIndexCoverage**](docs/AmICitedGoogleSearchConsoleApi.md#getgscindexcoverage) | **GET** /v2/amicited/google-search-platform/index-coverage | Get Gsc Index Coverage
 *AmICitedGoogleSearchConsoleApi* | [**getGscOverview**](docs/AmICitedGoogleSearchConsoleApi.md#getgscoverview) | **GET** /v2/amicited/google-search-platform/overview | Get Gsc Overview
 *AmICitedGoogleSearchConsoleApi* | [**getGscPages**](docs/AmICitedGoogleSearchConsoleApi.md#getgscpages) | **GET** /v2/amicited/google-search-platform/pages | Get Gsc Pages
@@ -430,6 +441,27 @@ Class | Method | HTTP request | Description
 *AmICitedInboxApi* | [**markAmicitedInboxEntryRead**](docs/AmICitedInboxApi.md#markamicitedinboxentryread) | **POST** /v2/amicited/inbox/{entry_id}/read | Mark Amicited Inbox Entry Read
 *AmICitedInboxApi* | [**markKindsRead**](docs/AmICitedInboxApi.md#markkindsread) | **POST** /v2/amicited/inbox/read-kinds | Mark Kinds Read
 *AmICitedInboxApi* | [**markWorkspaceAllRead**](docs/AmICitedInboxApi.md#markworkspaceallread) | **POST** /v2/amicited/inbox/workspace/read-all | Mark Workspace All Read
+*AmICitedInstagramApi* | [**getInstagramReport**](docs/AmICitedInstagramApi.md#getinstagramreport) | **GET** /v2/amicited/social-insights/report | Get Instagram Report
+*AmICitedIssuesApi* | [**listIssues**](docs/AmICitedIssuesApi.md#listissues) | **GET** /v2/amicited/issues | List Issues
+*AmICitedIssuesApi* | [**setIssueStatus**](docs/AmICitedIssuesApi.md#setissuestatus) | **PATCH** /v2/amicited/issues/{issue_id} | Set Issue Status
+*AmICitedIssuesApi* | [**startIssueScan**](docs/AmICitedIssuesApi.md#startissuescan) | **POST** /v2/amicited/issues/scan | Start Issue Scan
+*AmICitedIssuesApi* | [**turnOnWeeklyAgent**](docs/AmICitedIssuesApi.md#turnonweeklyagent) | **POST** /v2/amicited/issues/weekly-agent | Turn On Weekly Agent
+*AmICitedKeywordListsApi* | [**addKeywordsToList**](docs/AmICitedKeywordListsApi.md#addkeywordstolist) | **POST** /v2/amicited/keyword-lists/{list_id}/keywords | Add Keywords To List
+*AmICitedKeywordListsApi* | [**createKeywordList**](docs/AmICitedKeywordListsApi.md#createkeywordlist) | **POST** /v2/amicited/keyword-lists | Create Keyword List
+*AmICitedKeywordListsApi* | [**deleteKeywordList**](docs/AmICitedKeywordListsApi.md#deletekeywordlist) | **DELETE** /v2/amicited/keyword-lists/{list_id} | Delete Keyword List
+*AmICitedKeywordListsApi* | [**getKeywordList**](docs/AmICitedKeywordListsApi.md#getkeywordlist) | **GET** /v2/amicited/keyword-lists/{list_id} | Get Keyword List
+*AmICitedKeywordListsApi* | [**listKeywordLists**](docs/AmICitedKeywordListsApi.md#listkeywordlists) | **GET** /v2/amicited/keyword-lists | List Keyword Lists
+*AmICitedKeywordListsApi* | [**removeKeywordsFromList**](docs/AmICitedKeywordListsApi.md#removekeywordsfromlist) | **POST** /v2/amicited/keyword-lists/{list_id}/keywords/remove | Remove Keywords From List
+*AmICitedKeywordListsApi* | [**updateKeywordList**](docs/AmICitedKeywordListsApi.md#updatekeywordlist) | **PATCH** /v2/amicited/keyword-lists/{list_id} | Update Keyword List
+*AmICitedKeywordPlannerApi* | [**discoverKeywordIdeas**](docs/AmICitedKeywordPlannerApi.md#discoverkeywordideas) | **POST** /v2/amicited/keyword-planner/ideas | Discover Keyword Ideas
+*AmICitedKeywordPlannerApi* | [**getKeywordPlannerDemand**](docs/AmICitedKeywordPlannerApi.md#getkeywordplannerdemand) | **POST** /v2/amicited/keyword-planner/demand | Get Keyword Planner Demand
+*AmICitedKeywordPlannerApi* | [**getKeywordPlannerStatus**](docs/AmICitedKeywordPlannerApi.md#getkeywordplannerstatus) | **GET** /v2/amicited/keyword-planner/status | Get Keyword Planner Status
+*AmICitedKeywordPlannerApi* | [**getPromptKeywordResearch**](docs/AmICitedKeywordPlannerApi.md#getpromptkeywordresearch) | **GET** /v2/amicited/keyword-planner/prompt-research | Get Prompt Keyword Research
+*AmICitedKeywordPlannerApi* | [**researchPromptKeywords**](docs/AmICitedKeywordPlannerApi.md#researchpromptkeywords) | **POST** /v2/amicited/keyword-planner/prompt-research | Research Prompt Keywords
+*AmICitedKeywordResearchApi* | [**getKeywordResearchHistoryItem**](docs/AmICitedKeywordResearchApi.md#getkeywordresearchhistoryitem) | **GET** /v2/amicited/keyword-research/history/{search_id} | Get Keyword Research History Item
+*AmICitedKeywordResearchApi* | [**listKeywordResearchHistory**](docs/AmICitedKeywordResearchApi.md#listkeywordresearchhistory) | **GET** /v2/amicited/keyword-research/history | List Keyword Research History
+*AmICitedKeywordResearchApi* | [**searchKeywords**](docs/AmICitedKeywordResearchApi.md#searchkeywords) | **POST** /v2/amicited/keyword-research/search | Search Keywords
+*AmICitedKeywordResearchApi* | [**suggestSeedKeywords**](docs/AmICitedKeywordResearchApi.md#suggestseedkeywords) | **POST** /v2/amicited/keyword-research/seed-suggestions | Suggest Seed Keywords
 *AmICitedKeywordsApi* | [**aiKeywordSearchVolume**](docs/AmICitedKeywordsApi.md#aikeywordsearchvolume) | **POST** /v2/amicited/keywords/ai-search-volume | Ai Keyword Search Volume
 *AmICitedKeywordsApi* | [**getAiKeywordSearchVolume**](docs/AmICitedKeywordsApi.md#getaikeywordsearchvolume) | **GET** /v2/amicited/keywords/ai-search-volume/{request_id} | Get Ai Keyword Search Volume
 *AmICitedKeywordsApi* | [**getUnifiedKeywords**](docs/AmICitedKeywordsApi.md#getunifiedkeywords) | **GET** /v2/amicited/keywords/unified | Get Unified Keywords
@@ -456,6 +488,7 @@ Class | Method | HTTP request | Description
 *AmICitedLinkBuildingApi* | [**listSuggestions**](docs/AmICitedLinkBuildingApi.md#listsuggestions) | **GET** /v2/amicited/domains/{domain_id}/link-building/suggestions | List Suggestions
 *AmICitedLinkBuildingApi* | [**pauseRule**](docs/AmICitedLinkBuildingApi.md#pauserule) | **POST** /v2/amicited/domains/{domain_id}/link-building/rules/{rule_id}/pause | Pause Rule
 *AmICitedLinkBuildingApi* | [**previewUrl**](docs/AmICitedLinkBuildingApi.md#previewurl) | **GET** /v2/amicited/domains/{domain_id}/link-building/suggestions/preview | Preview Url
+*AmICitedLinkBuildingApi* | [**refreshPageSuggestions**](docs/AmICitedLinkBuildingApi.md#refreshpagesuggestions) | **POST** /v2/amicited/domains/{domain_id}/link-building/suggestions/pages/refresh | Refresh Page Suggestions
 *AmICitedLinkBuildingApi* | [**removeAll**](docs/AmICitedLinkBuildingApi.md#removeall) | **POST** /v2/amicited/domains/{domain_id}/link-building/remove | Remove All
 *AmICitedLinkBuildingApi* | [**resumeRule**](docs/AmICitedLinkBuildingApi.md#resumerule) | **POST** /v2/amicited/domains/{domain_id}/link-building/rules/{rule_id}/resume | Resume Rule
 *AmICitedLinkBuildingApi* | [**setRulesLocaleBulk**](docs/AmICitedLinkBuildingApi.md#setruleslocalebulk) | **POST** /v2/amicited/domains/{domain_id}/link-building/rules/bulk-locale | Set Rules Locale Bulk
@@ -464,6 +497,44 @@ Class | Method | HTTP request | Description
 *AmICitedLinkBuildingApi* | [**setSuggestionsEnabledBulk**](docs/AmICitedLinkBuildingApi.md#setsuggestionsenabledbulk) | **POST** /v2/amicited/domains/{domain_id}/link-building/suggestions/bulk-enabled | Set Suggestions Enabled Bulk
 *AmICitedLinkBuildingApi* | [**updateRule**](docs/AmICitedLinkBuildingApi.md#updaterule) | **PATCH** /v2/amicited/domains/{domain_id}/link-building/rules/{rule_id} | Update Rule
 *AmICitedLinkBuildingApi* | [**updateSettings**](docs/AmICitedLinkBuildingApi.md#updatesettings) | **PATCH** /v2/amicited/domains/{domain_id}/link-building/settings | Update Settings
+*AmICitedLinkExchangeApi* | [**analyseLinkOfferSource**](docs/AmICitedLinkExchangeApi.md#analyselinkoffersource) | **POST** /v2/amicited/domains/{domain_id}/link-exchange/offers/analyse-source | Analyse Link Offer Source
+*AmICitedLinkExchangeApi* | [**appendLinkPartnerDomains**](docs/AmICitedLinkExchangeApi.md#appendlinkpartnerdomains) | **POST** /v2/amicited/link-partners/{partner_id}/offered-domains | Append Link Partner Domains
+*AmICitedLinkExchangeApi* | [**appendLinkPublicProfileDomains**](docs/AmICitedLinkExchangeApi.md#appendlinkpublicprofiledomains) | **POST** /v2/amicited/link-partners/public-profile/offered-domains | Append Link Public Profile Domains
+*AmICitedLinkExchangeApi* | [**createFirstLinkTarget**](docs/AmICitedLinkExchangeApi.md#createfirstlinktarget) | **POST** /v2/amicited/domains/{domain_id}/link-exchange/targets/first | Create First Link Target
+*AmICitedLinkExchangeApi* | [**createLinkPartner**](docs/AmICitedLinkExchangeApi.md#createlinkpartner) | **POST** /v2/amicited/link-partners | Create Link Partner
+*AmICitedLinkExchangeApi* | [**createLinkPublicProfile**](docs/AmICitedLinkExchangeApi.md#createlinkpublicprofile) | **POST** /v2/amicited/link-partners/public-profile | Create Link Public Profile
+*AmICitedLinkExchangeApi* | [**createLinkTarget**](docs/AmICitedLinkExchangeApi.md#createlinktarget) | **POST** /v2/amicited/domains/{domain_id}/link-exchange/targets | Create Link Target
+*AmICitedLinkExchangeApi* | [**deleteLinkPartner**](docs/AmICitedLinkExchangeApi.md#deletelinkpartner) | **DELETE** /v2/amicited/link-partners/{partner_id} | Delete Link Partner
+*AmICitedLinkExchangeApi* | [**deleteLinkPartnerDomain**](docs/AmICitedLinkExchangeApi.md#deletelinkpartnerdomain) | **DELETE** /v2/amicited/link-partners/{partner_id}/offered-domains/{domain} | Delete Link Partner Domain
+*AmICitedLinkExchangeApi* | [**deleteLinkPublicProfile**](docs/AmICitedLinkExchangeApi.md#deletelinkpublicprofile) | **DELETE** /v2/amicited/link-partners/public-profile | Delete Link Public Profile
+*AmICitedLinkExchangeApi* | [**deleteLinkTarget**](docs/AmICitedLinkExchangeApi.md#deletelinktarget) | **DELETE** /v2/amicited/domains/{domain_id}/link-exchange/targets/{target_id} | Delete Link Target
+*AmICitedLinkExchangeApi* | [**evaluateLinkOffer**](docs/AmICitedLinkExchangeApi.md#evaluatelinkoffer) | **POST** /v2/amicited/domains/{domain_id}/link-exchange/offers/evaluate | Evaluate Link Offer
+*AmICitedLinkExchangeApi* | [**getLinkPartner**](docs/AmICitedLinkExchangeApi.md#getlinkpartner) | **GET** /v2/amicited/link-partners/{partner_id} | Get Link Partner
+*AmICitedLinkExchangeApi* | [**getLinkPublicProfile**](docs/AmICitedLinkExchangeApi.md#getlinkpublicprofile) | **GET** /v2/amicited/link-partners/public-profile | Get Link Public Profile
+*AmICitedLinkExchangeApi* | [**getLinkTargetAnchorMix**](docs/AmICitedLinkExchangeApi.md#getlinktargetanchormix) | **GET** /v2/amicited/domains/{domain_id}/link-exchange/targets/{target_id}/anchors | Get Link Target Anchor Mix
+*AmICitedLinkExchangeApi* | [**getLinkTargetImpact**](docs/AmICitedLinkExchangeApi.md#getlinktargetimpact) | **GET** /v2/amicited/domains/{domain_id}/link-exchange/targets/{target_id}/impact | Get Link Target Impact
+*AmICitedLinkExchangeApi* | [**listLinkPartnerPriceCurrencies**](docs/AmICitedLinkExchangeApi.md#listlinkpartnerpricecurrencies) | **GET** /v2/amicited/link-partners/currencies | List Link Partner Price Currencies
+*AmICitedLinkExchangeApi* | [**listLinkPartners**](docs/AmICitedLinkExchangeApi.md#listlinkpartners) | **GET** /v2/amicited/link-partners | List Link Partners
+*AmICitedLinkExchangeApi* | [**listLinkTargets**](docs/AmICitedLinkExchangeApi.md#listlinktargets) | **GET** /v2/amicited/domains/{domain_id}/link-exchange/targets | List Link Targets
+*AmICitedLinkExchangeApi* | [**suggestLinkTargets**](docs/AmICitedLinkExchangeApi.md#suggestlinktargets) | **GET** /v2/amicited/domains/{domain_id}/link-exchange/target-candidates | Suggest Link Targets
+*AmICitedLinkExchangeApi* | [**updateLinkPartner**](docs/AmICitedLinkExchangeApi.md#updatelinkpartner) | **PATCH** /v2/amicited/link-partners/{partner_id} | Update Link Partner
+*AmICitedLinkExchangeApi* | [**updateLinkPublicProfile**](docs/AmICitedLinkExchangeApi.md#updatelinkpublicprofile) | **PATCH** /v2/amicited/link-partners/public-profile | Update Link Public Profile
+*AmICitedLinkExchangeApi* | [**updateLinkTarget**](docs/AmICitedLinkExchangeApi.md#updatelinktarget) | **PATCH** /v2/amicited/domains/{domain_id}/link-exchange/targets/{target_id} | Update Link Target
+*AmICitedLinkResearchApi* | [**addLinkProspect**](docs/AmICitedLinkResearchApi.md#addlinkprospect) | **POST** /v2/amicited/domains/{domain_id}/link-research/prospects | Add Link Prospect
+*AmICitedLinkResearchApi* | [**getAuthorityFlow**](docs/AmICitedLinkResearchApi.md#getauthorityflow) | **GET** /v2/amicited/domains/{domain_id}/link-research/reclaim/authority-flow | Get Authority Flow
+*AmICitedLinkResearchApi* | [**getBrokenPages**](docs/AmICitedLinkResearchApi.md#getbrokenpages) | **GET** /v2/amicited/domains/{domain_id}/link-research/reclaim/broken-pages | Get Broken Pages
+*AmICitedLinkResearchApi* | [**getCompetitorBacklinks**](docs/AmICitedLinkResearchApi.md#getcompetitorbacklinks) | **GET** /v2/amicited/domains/{domain_id}/link-research/prospects/competitor-backlinks/report | Get Competitor Backlinks
+*AmICitedLinkResearchApi* | [**getCompetitorGap**](docs/AmICitedLinkResearchApi.md#getcompetitorgap) | **GET** /v2/amicited/domains/{domain_id}/link-research/prospects/competitor-gap | Get Competitor Gap
+*AmICitedLinkResearchApi* | [**getCompetitorGapPages**](docs/AmICitedLinkResearchApi.md#getcompetitorgappages) | **GET** /v2/amicited/domains/{domain_id}/link-research/prospects/competitor-gap/pages | Get Competitor Gap Pages
+*AmICitedLinkResearchApi* | [**getPartnerNetwork**](docs/AmICitedLinkResearchApi.md#getpartnernetwork) | **GET** /v2/amicited/domains/{domain_id}/link-research/partner-network | Get Partner Network
+*AmICitedLinkResearchApi* | [**listCitedProspects**](docs/AmICitedLinkResearchApi.md#listcitedprospects) | **GET** /v2/amicited/domains/{domain_id}/link-research/prospects/cited | List Cited Prospects
+*AmICitedLinkResearchApi* | [**listCompetitorBacklinkLookups**](docs/AmICitedLinkResearchApi.md#listcompetitorbacklinklookups) | **GET** /v2/amicited/domains/{domain_id}/link-research/prospects/competitor-backlinks | List Competitor Backlink Lookups
+*AmICitedLinkResearchApi* | [**listLostLinks**](docs/AmICitedLinkResearchApi.md#listlostlinks) | **GET** /v2/amicited/domains/{domain_id}/link-research/reclaim/lost-links | List Lost Links
+*AmICitedLinkResearchApi* | [**refreshBacklinkPages**](docs/AmICitedLinkResearchApi.md#refreshbacklinkpages) | **POST** /v2/amicited/domains/{domain_id}/link-research/reclaim/broken-pages | Refresh Backlink Pages
+*AmICitedLinkResearchApi* | [**runCompetitorBacklinks**](docs/AmICitedLinkResearchApi.md#runcompetitorbacklinks) | **POST** /v2/amicited/domains/{domain_id}/link-research/prospects/competitor-backlinks/report | Run Competitor Backlinks
+*AmICitedLinkResearchApi* | [**runCompetitorGap**](docs/AmICitedLinkResearchApi.md#runcompetitorgap) | **POST** /v2/amicited/domains/{domain_id}/link-research/prospects/competitor-gap | Run Competitor Gap
+*AmICitedLinkResearchApi* | [**runCompetitorGapPages**](docs/AmICitedLinkResearchApi.md#runcompetitorgappages) | **POST** /v2/amicited/domains/{domain_id}/link-research/prospects/competitor-gap/pages | Run Competitor Gap Pages
+*AmICitedLinkResearchApi* | [**runPartnerNetwork**](docs/AmICitedLinkResearchApi.md#runpartnernetwork) | **POST** /v2/amicited/domains/{domain_id}/link-research/partner-network | Run Partner Network
 *AmICitedLinkedInApi* | [**getAudience**](docs/AmICitedLinkedInApi.md#getaudience) | **GET** /v2/amicited/linkedin-platform/audience | Get Audience
 *AmICitedLinkedInApi* | [**getBudgets**](docs/AmICitedLinkedInApi.md#getbudgets) | **GET** /v2/amicited/linkedin-platform/budgets | Get Budgets
 *AmICitedLinkedInApi* | [**getCampaignGroups**](docs/AmICitedLinkedInApi.md#getcampaigngroups) | **GET** /v2/amicited/linkedin-platform/campaign-groups | Get Campaign Groups
@@ -482,6 +553,7 @@ Class | Method | HTTP request | Description
 *AmICitedLlmsTxtReviewApi* | [**getLlmsReviewLatest**](docs/AmICitedLlmsTxtReviewApi.md#getllmsreviewlatest) | **GET** /v2/amicited/domains/{domain_id}/llms-review/latest | Get Llms Review Latest
 *AmICitedLlmsTxtReviewApi* | [**regenerateLlmsReview**](docs/AmICitedLlmsTxtReviewApi.md#regeneratellmsreview) | **POST** /v2/amicited/domains/{domain_id}/llms-review/regenerate | Regenerate Llms Review
 *AmICitedLlmsTxtReviewApi* | [**reprocessCompetitorLlmsReviews**](docs/AmICitedLlmsTxtReviewApi.md#reprocesscompetitorllmsreviews) | **POST** /v2/amicited/domains/{domain_id}/llms-review/reprocess-competitors | Reprocess Competitor Llms Reviews
+*AmICitedLocalResultsApi* | [**submitAmicitedLocalResults**](docs/AmICitedLocalResultsApi.md#submitamicitedlocalresults) | **POST** /v2/amicited/local-results | Submit Amicited Local Results
 *AmICitedMCPApi* | [**getAmicitedMcpConnection**](docs/AmICitedMCPApi.md#getamicitedmcpconnection) | **GET** /v2/amicited/mcp | Get Amicited Mcp Connection
 *AmICitedMCPApi* | [**listAmicitedMcpConnections**](docs/AmICitedMCPApi.md#listamicitedmcpconnections) | **GET** /v2/amicited/mcp/connections | List Amicited Mcp Connections
 *AmICitedMCPApi* | [**revokeAmicitedMcpConnection**](docs/AmICitedMCPApi.md#revokeamicitedmcpconnection) | **DELETE** /v2/amicited/mcp/connections/{connection_id} | Revoke Amicited Mcp Connection
@@ -522,9 +594,12 @@ Class | Method | HTTP request | Description
 *AmICitedPlatformConnectionsApi* | [**listAvailablePlatformResources**](docs/AmICitedPlatformConnectionsApi.md#listavailableplatformresources) | **GET** /v2/amicited/platform-connections/resources/{platform} | List Available Platform Resources
 *AmICitedPlatformConnectionsApi* | [**listDomainPlatformConnections**](docs/AmICitedPlatformConnectionsApi.md#listdomainplatformconnections) | **GET** /v2/amicited/platform-connections/domains/{domain_id} | List Domain Platform Connections
 *AmICitedPlatformConnectionsApi* | [**listImportOptions**](docs/AmICitedPlatformConnectionsApi.md#listimportoptions) | **POST** /v2/amicited/platform-connections/domains/{domain_id}/{platform}/import-options | List Import Options
+*AmICitedPlatformConnectionsApi* | [**listMetaCampaigns**](docs/AmICitedPlatformConnectionsApi.md#listmetacampaigns) | **GET** /v2/amicited/platform-connections/domains/{domain_id}/meta/campaigns | List Meta Campaigns
 *AmICitedPlatformConnectionsApi* | [**listPlatformSyncStatuses**](docs/AmICitedPlatformConnectionsApi.md#listplatformsyncstatuses) | **GET** /v2/amicited/platform-connections/sync-status | List Platform Sync Statuses
+*AmICitedPlatformConnectionsApi* | [**previewMetaCampaigns**](docs/AmICitedPlatformConnectionsApi.md#previewmetacampaigns) | **POST** /v2/amicited/platform-connections/domains/{domain_id}/meta/campaigns/preview | Preview Meta Campaigns
 *AmICitedPlatformConnectionsApi* | [**reimportHistory**](docs/AmICitedPlatformConnectionsApi.md#reimporthistory) | **POST** /v2/amicited/platform-connections/domains/{domain_id}/{platform}/reimport-history | Reimport History
 *AmICitedPlatformConnectionsApi* | [**retryImport**](docs/AmICitedPlatformConnectionsApi.md#retryimport) | **POST** /v2/amicited/platform-connections/domains/{domain_id}/{platform}/retry-import | Retry Import
+*AmICitedPlatformConnectionsApi* | [**setMetaCampaignScope**](docs/AmICitedPlatformConnectionsApi.md#setmetacampaignscope) | **PUT** /v2/amicited/platform-connections/domains/{domain_id}/meta/campaign-scope | Set Meta Campaign Scope
 *AmICitedPlatformConnectionsApi* | [**upsertDomainPlatformConnection**](docs/AmICitedPlatformConnectionsApi.md#upsertdomainplatformconnection) | **PUT** /v2/amicited/platform-connections/domains/{domain_id}/{platform} | Upsert Domain Platform Connection
 *AmICitedPlatformReportsApi* | [**getPlatformReportPreviews**](docs/AmICitedPlatformReportsApi.md#getplatformreportpreviews) | **GET** /v2/amicited/platform-report-previews | Get Platform Report Previews
 *AmICitedPromptSuggestionsApi* | [**deleteAmicitedPromptSuggestion**](docs/AmICitedPromptSuggestionsApi.md#deleteamicitedpromptsuggestion) | **DELETE** /v2/amicited/domains/{domain_id}/prompt-suggestions/{suggestion_id} | Delete Amicited Prompt Suggestion
@@ -546,6 +621,7 @@ Class | Method | HTTP request | Description
 *AmICitedPromptsApi* | [**getAmicitedPromptMonitoringForecast**](docs/AmICitedPromptsApi.md#getamicitedpromptmonitoringforecast) | **GET** /v2/amicited/prompts/monitoring/forecast | Get Amicited Prompt Monitoring Forecast
 *AmICitedPromptsApi* | [**getAmicitedPromptsCsvExportStatus**](docs/AmICitedPromptsApi.md#getamicitedpromptscsvexportstatus) | **GET** /v2/amicited/prompts/export-csv/{task_id} | Get Amicited Prompts Csv Export Status
 *AmICitedPromptsApi* | [**listAmicitedPromptArticles**](docs/AmICitedPromptsApi.md#listamicitedpromptarticles) | **GET** /v2/amicited/domains/{domain_id}/prompts/{prompt_id}/articles | List Amicited Prompt Articles
+*AmICitedPromptsApi* | [**listAmicitedPromptFanoutSuggestions**](docs/AmICitedPromptsApi.md#listamicitedpromptfanoutsuggestions) | **GET** /v2/amicited/domains/{domain_id}/prompts/fan-out-suggestions | List Amicited Prompt Fanout Suggestions
 *AmICitedPromptsApi* | [**listAmicitedPrompts**](docs/AmICitedPromptsApi.md#listamicitedprompts) | **GET** /v2/amicited/prompts/ | List Amicited Prompts
 *AmICitedPromptsApi* | [**listAmicitedProviders**](docs/AmICitedPromptsApi.md#listamicitedproviders) | **GET** /v2/amicited/prompts/providers | List Amicited Providers
 *AmICitedPromptsApi* | [**lookupAmicitedPrompts**](docs/AmICitedPromptsApi.md#lookupamicitedprompts) | **POST** /v2/amicited/prompts/bulk-lookup | Lookup Amicited Prompts
@@ -554,6 +630,7 @@ Class | Method | HTTP request | Description
 *AmICitedPromptsApi* | [**reprocessAmicitedPrompt**](docs/AmICitedPromptsApi.md#reprocessamicitedprompt) | **POST** /v2/amicited/domains/{domain_id}/prompts/{prompt_id}/reprocess | Reprocess Amicited Prompt
 *AmICitedPromptsApi* | [**reprocessAmicitedPromptsBulk**](docs/AmICitedPromptsApi.md#reprocessamicitedpromptsbulk) | **POST** /v2/amicited/prompts/bulk-reprocess | Reprocess Amicited Prompts Bulk
 *AmICitedPromptsApi* | [**setAmicitedPromptCoverageOwner**](docs/AmICitedPromptsApi.md#setamicitedpromptcoverageowner) | **PUT** /v2/amicited/domains/{domain_id}/prompts/{prompt_id}/coverage/owner | Set Amicited Prompt Coverage Owner
+*AmICitedPromptsApi* | [**setAmicitedPromptsCountryBulk**](docs/AmICitedPromptsApi.md#setamicitedpromptscountrybulk) | **POST** /v2/amicited/prompts/bulk-country | Set Amicited Prompts Country Bulk
 *AmICitedPromptsApi* | [**setAmicitedPromptsProvidersBulk**](docs/AmICitedPromptsApi.md#setamicitedpromptsprovidersbulk) | **POST** /v2/amicited/prompts/bulk-providers | Set Amicited Prompts Providers Bulk
 *AmICitedPromptsApi* | [**setAmicitedPromptsScheduleBulk**](docs/AmICitedPromptsApi.md#setamicitedpromptsschedulebulk) | **POST** /v2/amicited/prompts/bulk-schedule | Set Amicited Prompts Schedule Bulk
 *AmICitedPromptsApi* | [**setAmicitedPromptsTagBulk**](docs/AmICitedPromptsApi.md#setamicitedpromptstagbulk) | **POST** /v2/amicited/prompts/bulk-tag | Set Amicited Prompts Tag Bulk
@@ -638,6 +715,7 @@ Class | Method | HTTP request | Description
 *AmICitedSiteAuditApi* | [**getSiteAuditAnchorAlignment**](docs/AmICitedSiteAuditApi.md#getsiteauditanchoralignment) | **GET** /v2/amicited/domains/{domain_id}/site-audit/anchor-alignment | Get Site Audit Anchor Alignment
 *AmICitedSiteAuditApi* | [**getSiteAuditAnchorTexts**](docs/AmICitedSiteAuditApi.md#getsiteauditanchortexts) | **GET** /v2/amicited/domains/{domain_id}/site-audit/anchor-texts | Get Site Audit Anchor Texts
 *AmICitedSiteAuditApi* | [**getSiteAuditInternalLinks**](docs/AmICitedSiteAuditApi.md#getsiteauditinternallinks) | **GET** /v2/amicited/domains/{domain_id}/site-audit/internal-links | Get Site Audit Internal Links
+*AmICitedSiteAuditApi* | [**getSiteAuditLiveResults**](docs/AmICitedSiteAuditApi.md#getsiteauditliveresults) | **GET** /v2/amicited/domains/{domain_id}/site-audit/runs/{run_id}/live | Get Site Audit Live Results
 *AmICitedSiteAuditApi* | [**getSiteAuditOverview**](docs/AmICitedSiteAuditApi.md#getsiteauditoverview) | **GET** /v2/amicited/domains/{domain_id}/site-audit/overview | Get Site Audit Overview
 *AmICitedSiteAuditApi* | [**getSiteAuditResponseTimes**](docs/AmICitedSiteAuditApi.md#getsiteauditresponsetimes) | **GET** /v2/amicited/domains/{domain_id}/site-audit/response-times | Get Site Audit Response Times
 *AmICitedSiteAuditApi* | [**getSiteAuditRuleLinkDrift**](docs/AmICitedSiteAuditApi.md#getsiteauditrulelinkdrift) | **GET** /v2/amicited/domains/{domain_id}/site-audit/rule-link-drift | Get Site Audit Rule Link Drift
@@ -655,7 +733,11 @@ Class | Method | HTTP request | Description
 *AmICitedSiteAuditApi* | [**listSiteAuditRuns**](docs/AmICitedSiteAuditApi.md#listsiteauditruns) | **GET** /v2/amicited/domains/{domain_id}/site-audit/runs | List Site Audit Runs
 *AmICitedSiteAuditApi* | [**quoteSiteAudit**](docs/AmICitedSiteAuditApi.md#quotesiteaudit) | **POST** /v2/amicited/domains/{domain_id}/site-audit/quotes | Quote Site Audit
 *AmICitedSiteAuditApi* | [**readSiteAuditSitemapDiscovery**](docs/AmICitedSiteAuditApi.md#readsiteauditsitemapdiscovery) | **POST** /v2/amicited/domains/{domain_id}/site-audit/sitemap-discoveries/{discovery_id}/read | Read Site Audit Sitemap Discovery
+*AmICitedSiteAuditApi* | [**runSiteAuditNow**](docs/AmICitedSiteAuditApi.md#runsiteauditnow) | **POST** /v2/amicited/domains/{domain_id}/site-audit/runs/{run_id}/run-now | Run Site Audit Now
 *AmICitedSiteAuditApi* | [**stopSiteAudit**](docs/AmICitedSiteAuditApi.md#stopsiteaudit) | **POST** /v2/amicited/domains/{domain_id}/site-audit/runs/{run_id}/stop | Stop Site Audit
+*AmICitedSiteAuditAnchorSearchApi* | [**getAnchorSearchAnalysis**](docs/AmICitedSiteAuditAnchorSearchApi.md#getanchorsearchanalysis) | **GET** /v2/amicited/domains/{domain_id}/site-audit/anchor-search-analyses/{analysis_id} | Get Anchor Search Analysis
+*AmICitedSiteAuditAnchorSearchApi* | [**getSiteAuditAnchorSearchReport**](docs/AmICitedSiteAuditAnchorSearchApi.md#getsiteauditanchorsearchreport) | **GET** /v2/amicited/domains/{domain_id}/site-audit/anchor-search-report | Get Site Audit Anchor Search Report
+*AmICitedSiteAuditAnchorSearchApi* | [**startAnchorSearchAnalysis**](docs/AmICitedSiteAuditAnchorSearchApi.md#startanchorsearchanalysis) | **POST** /v2/amicited/domains/{domain_id}/site-audit/anchor-search-analyses | Start Anchor Search Analysis
 *AmICitedSitemapFreshnessApi* | [**getFreshnessChanges**](docs/AmICitedSitemapFreshnessApi.md#getfreshnesschanges) | **GET** /v2/amicited/domains/{domain_id}/freshness/changes | Get Freshness Changes
 *AmICitedSitemapFreshnessApi* | [**getFreshnessDirectories**](docs/AmICitedSitemapFreshnessApi.md#getfreshnessdirectories) | **GET** /v2/amicited/domains/{domain_id}/freshness/directories | Get Freshness Directories
 *AmICitedSitemapFreshnessApi* | [**getFreshnessHosts**](docs/AmICitedSitemapFreshnessApi.md#getfreshnesshosts) | **GET** /v2/amicited/domains/{domain_id}/freshness/hosts | Get Freshness Hosts
@@ -685,6 +767,7 @@ Class | Method | HTTP request | Description
 *AmICitedUptimeApi* | [**deleteHeartbeatMonitor**](docs/AmICitedUptimeApi.md#deleteheartbeatmonitor) | **DELETE** /v2/amicited/domains/{domain_id}/uptime/heartbeats/{heartbeat_id} | Delete Heartbeat Monitor
 *AmICitedUptimeApi* | [**deleteMaintenanceWindow**](docs/AmICitedUptimeApi.md#deletemaintenancewindow) | **DELETE** /v2/amicited/uptime/maintenance-windows/{window_id} | Delete Maintenance Window
 *AmICitedUptimeApi* | [**deleteUptimeMonitor**](docs/AmICitedUptimeApi.md#deleteuptimemonitor) | **DELETE** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id} | Delete Uptime Monitor
+*AmICitedUptimeApi* | [**enableHeartbeatBadge**](docs/AmICitedUptimeApi.md#enableheartbeatbadge) | **POST** /v2/amicited/domains/{domain_id}/uptime/heartbeats/{heartbeat_id}/badge | Enable Heartbeat Badge
 *AmICitedUptimeApi* | [**enableUptimeBadge**](docs/AmICitedUptimeApi.md#enableuptimebadge) | **POST** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id}/badge | Enable Uptime Badge
 *AmICitedUptimeApi* | [**getDomainUptimeIncidents**](docs/AmICitedUptimeApi.md#getdomainuptimeincidents) | **GET** /v2/amicited/domains/{domain_id}/uptime/incidents | Get Domain Uptime Incidents
 *AmICitedUptimeApi* | [**getHeartbeatDaily**](docs/AmICitedUptimeApi.md#getheartbeatdaily) | **GET** /v2/amicited/domains/{domain_id}/uptime/heartbeats/{heartbeat_id}/daily | Get Heartbeat Daily
@@ -703,6 +786,9 @@ Class | Method | HTTP request | Description
 *AmICitedUptimeApi* | [**getUptimeSummary**](docs/AmICitedUptimeApi.md#getuptimesummary) | **GET** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id}/summary | Get Uptime Summary
 *AmICitedUptimeApi* | [**getUptimeTechnicalHealth**](docs/AmICitedUptimeApi.md#getuptimetechnicalhealth) | **GET** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id}/health | Get Uptime Technical Health
 *AmICitedUptimeApi* | [**getUptimeTimeseries**](docs/AmICitedUptimeApi.md#getuptimetimeseries) | **GET** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id}/timeseries | Get Uptime Timeseries
+*AmICitedUptimeApi* | [**heartbeatBadgeChart24h**](docs/AmICitedUptimeApi.md#heartbeatbadgechart24h) | **GET** /v2/amicited/heartbeat/badge/{badge_token}/chart-24h.svg | Heartbeat Badge Chart 24H
+*AmICitedUptimeApi* | [**heartbeatBadgeChart90d**](docs/AmICitedUptimeApi.md#heartbeatbadgechart90d) | **GET** /v2/amicited/heartbeat/badge/{badge_token}/chart-90d.svg | Heartbeat Badge Chart 90D
+*AmICitedUptimeApi* | [**heartbeatBadgeWidget**](docs/AmICitedUptimeApi.md#heartbeatbadgewidget) | **GET** /v2/amicited/heartbeat/badge/{badge_token}/widget.svg | Heartbeat Badge Widget
 *AmICitedUptimeApi* | [**heartbeatChart24h**](docs/AmICitedUptimeApi.md#heartbeatchart24h) | **GET** /v2/amicited/heartbeat/{ping_token}/chart-24h.svg | Heartbeat Chart 24H
 *AmICitedUptimeApi* | [**heartbeatChart90d**](docs/AmICitedUptimeApi.md#heartbeatchart90d) | **GET** /v2/amicited/heartbeat/{ping_token}/chart-90d.svg | Heartbeat Chart 90D
 *AmICitedUptimeApi* | [**heartbeatPixel**](docs/AmICitedUptimeApi.md#heartbeatpixel) | **GET** /v2/amicited/heartbeat/{ping_token}/pixel.gif | Heartbeat Pixel
@@ -715,6 +801,7 @@ Class | Method | HTTP request | Description
 *AmICitedUptimeApi* | [**pingHeartbeatPost**](docs/AmICitedUptimeApi.md#pingheartbeatpost) | **POST** /v2/amicited/heartbeat/{ping_token} | Ping Heartbeat Post
 *AmICitedUptimeApi* | [**resetHeartbeatToken**](docs/AmICitedUptimeApi.md#resetheartbeattoken) | **POST** /v2/amicited/domains/{domain_id}/uptime/heartbeats/{heartbeat_id}/reset-token | Reset Heartbeat Token
 *AmICitedUptimeApi* | [**resumeUptimeMonitor**](docs/AmICitedUptimeApi.md#resumeuptimemonitor) | **POST** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id}/resume | Resume Uptime Monitor
+*AmICitedUptimeApi* | [**revokeHeartbeatBadge**](docs/AmICitedUptimeApi.md#revokeheartbeatbadge) | **DELETE** /v2/amicited/domains/{domain_id}/uptime/heartbeats/{heartbeat_id}/badge | Revoke Heartbeat Badge
 *AmICitedUptimeApi* | [**revokeUptimeBadge**](docs/AmICitedUptimeApi.md#revokeuptimebadge) | **DELETE** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id}/badge | Revoke Uptime Badge
 *AmICitedUptimeApi* | [**setHeartbeatIncidentComment**](docs/AmICitedUptimeApi.md#setheartbeatincidentcomment) | **PATCH** /v2/amicited/domains/{domain_id}/uptime/heartbeats/{heartbeat_id}/incidents/{incident_id} | Set Heartbeat Incident Comment
 *AmICitedUptimeApi* | [**setUptimeIncidentComment**](docs/AmICitedUptimeApi.md#setuptimeincidentcomment) | **PATCH** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id}/incidents/{incident_id} | Set Uptime Incident Comment
@@ -724,6 +811,9 @@ Class | Method | HTTP request | Description
 *AmICitedUptimeApi* | [**updateMaintenanceWindow**](docs/AmICitedUptimeApi.md#updatemaintenancewindow) | **PATCH** /v2/amicited/uptime/maintenance-windows/{window_id} | Update Maintenance Window
 *AmICitedUptimeApi* | [**updateUptimeMonitor**](docs/AmICitedUptimeApi.md#updateuptimemonitor) | **PATCH** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id} | Update Uptime Monitor
 *AmICitedUsageApi* | [**getAmicitedUsage**](docs/AmICitedUsageApi.md#getamicitedusage) | **GET** /v2/amicited/usage | Get Amicited Usage
+*AmICitedVisitorBehaviourApi* | [**getClarityOverview**](docs/AmICitedVisitorBehaviourApi.md#getclarityoverview) | **GET** /v2/amicited/ux-analytics/overview | Get Clarity Overview
+*AmICitedVisitorBehaviourApi* | [**getClarityPageTrend**](docs/AmICitedVisitorBehaviourApi.md#getclaritypagetrend) | **GET** /v2/amicited/ux-analytics/page-trend | Get Clarity Page Trend
+*AmICitedVisitorBehaviourApi* | [**getClarityPages**](docs/AmICitedVisitorBehaviourApi.md#getclaritypages) | **GET** /v2/amicited/ux-analytics/pages | Get Clarity Pages
 *AmICitedWaterfallApi* | [**getClickWaterfall**](docs/AmICitedWaterfallApi.md#getclickwaterfall) | **GET** /v2/amicited/waterfall/clicks | Get Click Waterfall
 *AmICitedWorkspaceOverviewApi* | [**getAmicitedWorkspaceOverview**](docs/AmICitedWorkspaceOverviewApi.md#getamicitedworkspaceoverview) | **GET** /v2/amicited/workspace-overview | Get Amicited Workspace Overview
 *ApiKeysApi* | [**bulkDeleteApiKeys**](docs/ApiKeysApi.md#bulkdeleteapikeys) | **POST** /v2/api_keys/delete | Bulk Delete Api Keys
@@ -878,51 +968,42 @@ Class | Method | HTTP request | Description
 *FlowWebhooksApi* | [**executeWebhookTriggerGet**](docs/FlowWebhooksApi.md#executewebhooktriggerget) | **GET** /v2/flows/webhooks/trigger/{webhook_id} | Execute Webhook Trigger Get
 *FlowWebhooksApi* | [**executeWebhookTriggerPost**](docs/FlowWebhooksApi.md#executewebhooktriggerpost) | **POST** /v2/flows/webhooks/trigger/{webhook_id} | Execute Webhook Trigger Post
 *FlowWebhooksApi* | [**getInstallationMetadata**](docs/FlowWebhooksApi.md#getinstallationmetadata) | **GET** /v2/flows/webhooks/third_party_integrations/installation_metadata | Get Installation Metadata
+*FlowWebhooksApi* | [**listWebhookTriggerUrls**](docs/FlowWebhooksApi.md#listwebhooktriggerurls) | **GET** /v2/flows/webhooks/trigger_urls/{flow_id} | List Webhook Trigger Urls
+*FlowWebhooksApi* | [**rotateWebhookTriggerUrl**](docs/FlowWebhooksApi.md#rotatewebhooktriggerurl) | **POST** /v2/flows/webhooks/trigger_urls/{flow_id}/rotate | Rotate Webhook Trigger Url
 *FlowsApi* | [**bulkDeleteFlows**](docs/FlowsApi.md#bulkdeleteflows) | **POST** /v2/flows/delete | Bulk Delete Flows
 *FlowsApi* | [**bulkUpdateFlows**](docs/FlowsApi.md#bulkupdateflows) | **POST** /v2/flows/update | Bulk Update Flows
-*FlowsApi* | [**cancelFlowSession**](docs/FlowsApi.md#cancelflowsession) | **POST** /v2/flows/sessions/{session_id}/cancel | Cancel Flow Session
 *FlowsApi* | [**cancelFlowSessionV3**](docs/FlowsApi.md#cancelflowsessionv3) | **POST** /v3/flows/sessions/cancel | Cancel Flow Session V3
-*FlowsApi* | [**createChatbotSession**](docs/FlowsApi.md#createchatbotsession) | **POST** /v2/flows/sessions/create | Create Chatbot Session
 *FlowsApi* | [**createChatbotSessionV3**](docs/FlowsApi.md#createchatbotsessionv3) | **POST** /v3/flows/sessions/create | Create Chatbot Session V3
 *FlowsApi* | [**createFlow**](docs/FlowsApi.md#createflow) | **POST** /v2/flows/create | Create Flow
 *FlowsApi* | [**createFlowCategory**](docs/FlowsApi.md#createflowcategory) | **POST** /v2/flows/categories/create | Create Flow Category
 *FlowsApi* | [**createFlowCron**](docs/FlowsApi.md#createflowcron) | **POST** /v2/flows/crons/create | Create Flow Cron
-*FlowsApi* | [**createFlowSession**](docs/FlowsApi.md#createflowsession) | **POST** /v2/flows/sessions/from_flow/create | Create Flow Session
 *FlowsApi* | [**createFlowSessionV3**](docs/FlowsApi.md#createflowsessionv3) | **POST** /v3/flows/sessions/from_flow/create | Create Flow Session V3
-*FlowsApi* | [**createMessageFeedback**](docs/FlowsApi.md#createmessagefeedback) | **POST** /v2/flows/sessions/{session_id}/feedback | Create Message Feedback
 *FlowsApi* | [**createMessageFeedbackV3**](docs/FlowsApi.md#createmessagefeedbackv3) | **POST** /v3/flows/sessions/feedback | Create Message Feedback V3
-*FlowsApi* | [**deleteAttachment**](docs/FlowsApi.md#deleteattachment) | **DELETE** /v2/flows/sessions/{session_id}/attachments/{file_id} | Delete Attachment
 *FlowsApi* | [**deleteAttachmentV3**](docs/FlowsApi.md#deleteattachmentv3) | **DELETE** /v3/flows/sessions/attachments/{file_id} | Delete Attachment V3
 *FlowsApi* | [**deleteFlow**](docs/FlowsApi.md#deleteflow) | **DELETE** /v2/flows/{flow_id} | Delete Flow
 *FlowsApi* | [**deleteFlowCategory**](docs/FlowsApi.md#deleteflowcategory) | **DELETE** /v2/flows/categories/{cat_id} | Delete Flow Category
 *FlowsApi* | [**deleteFlowCron**](docs/FlowsApi.md#deleteflowcron) | **DELETE** /v2/flows/crons/{flow_id}/{cron_id} | Delete Flow Cron
 *FlowsApi* | [**downloadAttachment**](docs/FlowsApi.md#downloadattachment) | **GET** /v2/flows/sessions/{session_id}/attachments/{file_id} | Download attachment
 *FlowsApi* | [**executeFlowCron**](docs/FlowsApi.md#executeflowcron) | **POST** /v2/flows/crons/{flow_id}/{cron_id}/execute | Execute Flow Cron
-*FlowsApi* | [**fireChatHook**](docs/FlowsApi.md#firechathook) | **POST** /v2/flows/sessions/{session_id}/hook | Fire Chat Hook
 *FlowsApi* | [**fireChatHookV3**](docs/FlowsApi.md#firechathookv3) | **POST** /v3/flows/sessions/hook | Fire Chat Hook V3
 *FlowsApi* | [**generateCommitMessage**](docs/FlowsApi.md#generatecommitmessage) | **POST** /v2/flows/{flow_id}/generate-commit-msg | Generate Commit Message
 *FlowsApi* | [**get**](docs/FlowsApi.md#get) | **GET** /v2/flows/{flow_id} | Get
-*FlowsApi* | [**getAllComponents**](docs/FlowsApi.md#getallcomponents) | **GET** /v2/flows/components/all | Get All Components
-*FlowsApi* | [**getArtefactContent**](docs/FlowsApi.md#getartefactcontent) | **GET** /v2/flows/sessions/{session_id}/artefacts/{artefact_id} | Get artefact content
 *FlowsApi* | [**getArtefactContentV3**](docs/FlowsApi.md#getartefactcontentv3) | **GET** /v3/flows/sessions/artefacts/{artefact_id} | Get artefact content
-*FlowsApi* | [**getAttachments**](docs/FlowsApi.md#getattachments) | **GET** /v2/flows/sessions/{session_id}/attachments | Get Attachments
 *FlowsApi* | [**getAttachmentsV3**](docs/FlowsApi.md#getattachmentsv3) | **GET** /v3/flows/sessions/attachments | Get Attachments V3
+*FlowsApi* | [**getFlowVersionPromptChanges**](docs/FlowsApi.md#getflowversionpromptchanges) | **GET** /v2/flows/{flow_id}/version_history/{version_nr}/prompt_changes | Get Flow Version Prompt Changes
 *FlowsApi* | [**getFlowVersions**](docs/FlowsApi.md#getflowversions) | **GET** /v2/flows/{flow_id}/version_history | Get Flow Versions
 *FlowsApi* | [**getInvokedFlowResults**](docs/FlowsApi.md#getinvokedflowresults) | **GET** /v2/flows/{flow_id}/{task_id} | Get Invoked Flow Results
 *FlowsApi* | [**getPublicFlow**](docs/FlowsApi.md#getpublicflow) | **GET** /v2/flows/public/{flow_id} | Get Public Flow
 *FlowsApi* | [**getTriggerTypes**](docs/FlowsApi.md#gettriggertypes) | **POST** /v2/flows/{flow_id}/triggers | Get Trigger Types
-*FlowsApi* | [**goBack**](docs/FlowsApi.md#goback) | **POST** /v2/flows/sessions/{session_id}/back | Go Back
 *FlowsApi* | [**goBackV3**](docs/FlowsApi.md#gobackv3) | **POST** /v3/flows/sessions/back | Go Back V3
 *FlowsApi* | [**invokeFlow**](docs/FlowsApi.md#invokeflow) | **POST** /v2/flows/{flow_id}/invoke | Invoke Flow
-*FlowsApi* | [**invokeFlowResponse**](docs/FlowsApi.md#invokeflowresponse) | **POST** /v2/flows/sessions/{session_id}/invoke | Invoke Flow Response
 *FlowsApi* | [**invokeFlowResponseV3**](docs/FlowsApi.md#invokeflowresponsev3) | **POST** /v3/flows/sessions/invoke | Invoke Flow Response V3
 *FlowsApi* | [**invokeFlowSingleton**](docs/FlowsApi.md#invokeflowsingleton) | **POST** /v2/flows/{flow_id}/invoke_singleton | Invoke Flow Singleton
+*FlowsApi* | [**invokeFlowSync**](docs/FlowsApi.md#invokeflowsync) | **POST** /v2/flows/{flow_id}/invoke_sync | Invoke Flow Sync
 *FlowsApi* | [**invokeSearchV3**](docs/FlowsApi.md#invokesearchv3) | **POST** /v3/flows/sessions/search | Invoke Search V3
-*FlowsApi* | [**pollFlowResponse**](docs/FlowsApi.md#pollflowresponse) | **POST** /v2/flows/sessions/{session_id}/invocation_response/{from_timestamp} | Poll Flow Response
 *FlowsApi* | [**pollFlowResponseV3**](docs/FlowsApi.md#pollflowresponsev3) | **POST** /v3/flows/sessions/invocation_response/{from_timestamp} | Poll Flow Response V3
 *FlowsApi* | [**publishFlow**](docs/FlowsApi.md#publishflow) | **POST** /v2/flows/{flow_id}/publish | Publish Flow
 *FlowsApi* | [**restoreFlowVersion**](docs/FlowsApi.md#restoreflowversion) | **POST** /v2/flows/{flow_id}/version_history/{branch}/restore | Restore Flow Version
-*FlowsApi* | [**resumeHook**](docs/FlowsApi.md#resumehook) | **POST** /v2/flows/sessions/{session_id}/resume-hook | Resume Hook
 *FlowsApi* | [**resumeHookV3**](docs/FlowsApi.md#resumehookv3) | **POST** /v3/flows/sessions/resume-hook | Resume Hook V3
 *FlowsApi* | [**search**](docs/FlowsApi.md#search) | **POST** /v2/flows/ | Search
 *FlowsApi* | [**searchAll**](docs/FlowsApi.md#searchall) | **POST** /v2/flows/all | Search All
@@ -931,9 +1012,7 @@ Class | Method | HTTP request | Description
 *FlowsApi* | [**updateFlow**](docs/FlowsApi.md#updateflow) | **PUT** /v2/flows/{flow_id} | Update Flow
 *FlowsApi* | [**updateFlowCategory**](docs/FlowsApi.md#updateflowcategory) | **PUT** /v2/flows/categories/{cat_id} | Update Flow Category
 *FlowsApi* | [**updateFlowCron**](docs/FlowsApi.md#updateflowcron) | **PUT** /v2/flows/crons/{flow_id}/{cron_id} | Update Flow Cron
-*FlowsApi* | [**updateSessionVariables**](docs/FlowsApi.md#updatesessionvariables) | **PATCH** /v2/flows/sessions/{session_id}/variables | Update Session Variables
 *FlowsApi* | [**updateSessionVariablesV3**](docs/FlowsApi.md#updatesessionvariablesv3) | **PATCH** /v3/flows/sessions/variables | Update Session Variables V3
-*FlowsApi* | [**uploadAttachments**](docs/FlowsApi.md#uploadattachments) | **POST** /v2/flows/sessions/{session_id}/attachments | Upload Attachments
 *FlowsApi* | [**uploadAttachmentsV3**](docs/FlowsApi.md#uploadattachmentsv3) | **POST** /v3/flows/sessions/attachments | Upload Attachments V3
 *GatewayApi* | [**resolveIntegrationGatewayToken**](docs/GatewayApi.md#resolveintegrationgatewaytoken) | **GET** /v2/integrations/integrate/gateway/{token} | Resolve an integration gateway token
 *GitHubApi* | [**getRepos**](docs/GitHubApi.md#getrepos) | **GET** /v2/integrations/github/repos | Get Repos
@@ -945,24 +1024,12 @@ Class | Method | HTTP request | Description
 *GoogleApi* | [**getPickerToken**](docs/GoogleApi.md#getpickertoken) | **GET** /v2/integrations/google/picker_token | Get Picker Token
 *GoogleApi* | [**getSheets**](docs/GoogleApi.md#getsheets) | **GET** /v2/integrations/google/sheets/{document_id} | Get Sheets
 *GoogleApi* | [**updateAllowedDirectories**](docs/GoogleApi.md#updatealloweddirectories) | **PUT** /v2/integrations/google/allowed_directories | Update Allowed Directories
-*GoogleAdsApi* | [**addKeywordToGroup**](docs/GoogleAdsApi.md#addkeywordtogroup) | **POST** /v2/integrations/google_ads/keyword/add_to_group | Add Keyword To Group
-*GoogleAdsApi* | [**analyzeNotAssignedKeywords**](docs/GoogleAdsApi.md#analyzenotassignedkeywords) | **POST** /v2/integrations/google_ads/analyze_not_assigned_keywords | Analyze Not Assigned Keywords
-*GoogleAdsApi* | [**getGoogleAdsCampaigns**](docs/GoogleAdsApi.md#getgoogleadscampaigns) | **POST** /v2/integrations/google_ads/campaigns | Get Google Ads Campaigns
-*GoogleAdsApi* | [**getGoogleAdsCustomers**](docs/GoogleAdsApi.md#getgoogleadscustomers) | **POST** /v2/integrations/google_ads/customers | Get Google Ads Customers
-*GoogleAdsApi* | [**getGoogleAdsGroups**](docs/GoogleAdsApi.md#getgoogleadsgroups) | **POST** /v2/integrations/google_ads/groups | Get Google Ads Groups
-*GoogleAdsApi* | [**getRecommendations**](docs/GoogleAdsApi.md#getrecommendations) | **POST** /v2/integrations/google_ads/recommendations/ | Get Recommendations
-*GoogleAdsApi* | [**importGoogleAdsCampaigns**](docs/GoogleAdsApi.md#importgoogleadscampaigns) | **POST** /v2/integrations/google_ads/campaigns/import | Import Google Ads Campaigns
-*GoogleAdsApi* | [**importGoogleAdsCustomers**](docs/GoogleAdsApi.md#importgoogleadscustomers) | **POST** /v2/integrations/google_ads/customers/import | Import Google Ads Customers
-*GoogleAdsApi* | [**importGoogleAdsGroups**](docs/GoogleAdsApi.md#importgoogleadsgroups) | **POST** /v2/integrations/google_ads/groups/import | Import Google Ads Groups
-*GoogleAdsApi* | [**removeKeywordFromGroup**](docs/GoogleAdsApi.md#removekeywordfromgroup) | **POST** /v2/integrations/google_ads/keyword/remove_from_group | Remove Keyword From Group
-*GoogleAdsApi* | [**updateGoogleAdsCampaign**](docs/GoogleAdsApi.md#updategoogleadscampaign) | **PUT** /v2/integrations/google_ads/campaigns/{customer_id}/{campaign_id} | Update Google Ads Campaign
-*GoogleAdsApi* | [**updateGoogleAdsCustomerUpdate**](docs/GoogleAdsApi.md#updategoogleadscustomerupdate) | **PUT** /v2/integrations/google_ads/customers/{customer_id} | Update Google Ads Customer Update
-*GoogleAdsApi* | [**updateGoogleAdsGroup**](docs/GoogleAdsApi.md#updategoogleadsgroup) | **PUT** /v2/integrations/google_ads/groups/{customer_id}/{campaign_id}/{group_id} | Update Google Ads Group
 *HubSpotApi* | [**getActors**](docs/HubSpotApi.md#getactors) | **GET** /v2/integrations/hubspot/actors/ | Get Actors
 *ImagesApi* | [**convertImage**](docs/ImagesApi.md#convertimage) | **POST** /v2/images/convert | Convert Image
 *ImagesApi* | [**getScreenshot**](docs/ImagesApi.md#getscreenshot) | **POST** /v2/images/screenshot | Get Screenshot
 *ImagesApi* | [**optimizeImage**](docs/ImagesApi.md#optimizeimage) | **POST** /v2/images/optimize | Optimize Image
 *InstagramApi* | [**getProfileInformation**](docs/InstagramApi.md#getprofileinformation) | **GET** /v2/integrations/instagram/profile_information | Get Profile Information
+*IntegrationsApi* | [**completeIntegrationCallback**](docs/IntegrationsApi.md#completeintegrationcallback) | **POST** /v2/integrations/{slug}/complete | Complete Integration Callback
 *IntegrationsApi* | [**contentUpdated**](docs/IntegrationsApi.md#contentupdated) | **POST** /v2/integrations/shopify/webhooks/content | Content Updated
 *IntegrationsApi* | [**createIntegration**](docs/IntegrationsApi.md#createintegration) | **POST** /v2/integrations/{slug}/integrate | Create Integration
 *IntegrationsApi* | [**customerDataRequest**](docs/IntegrationsApi.md#customerdatarequest) | **POST** /v2/integrations/shopify/webhooks/customers/data_request | Customer Data Request
@@ -1004,6 +1071,7 @@ Class | Method | HTTP request | Description
 *IntegrationsApi* | [**getWordpressPostCategories**](docs/IntegrationsApi.md#getwordpresspostcategories) | **GET** /v2/integrations/wordpress/{integration_id}/categories | Get Wordpress Post Categories
 *IntegrationsApi* | [**getWordpressPostTags**](docs/IntegrationsApi.md#getwordpressposttags) | **GET** /v2/integrations/wordpress/{integration_id}/tags | Get Wordpress Post Tags
 *IntegrationsApi* | [**getWordpressSites**](docs/IntegrationsApi.md#getwordpresssites) | **GET** /v2/integrations/wordpress/sites | Get Wordpress Sites
+*IntegrationsApi* | [**integrationAuthorize**](docs/IntegrationsApi.md#integrationauthorize) | **GET** /v2/integrations/{slug}/authorize | Integration Authorize
 *IntegrationsApi* | [**integrationCallback**](docs/IntegrationsApi.md#integrationcallback) | **GET** /v2/integrations/{slug}/callback | Integration Callback
 *IntegrationsApi* | [**listJiraWebhooks**](docs/IntegrationsApi.md#listjirawebhooks) | **GET** /v2/integrations/atlassian/jira/webhooks | List Jira Webhooks
 *IntegrationsApi* | [**listProductFruitsKbCategories**](docs/IntegrationsApi.md#listproductfruitskbcategories) | **GET** /v2/integrations/product-fruits/kb/categories | List Product Fruits Kb Categories
@@ -1038,8 +1106,10 @@ Class | Method | HTTP request | Description
 *MeApi* | [**completeUserOnboarding**](docs/MeApi.md#completeuseronboarding) | **PATCH** /v2/users/me/onboarding | Complete User Onboarding
 *MeApi* | [**getUserOnboarding**](docs/MeApi.md#getuseronboarding) | **GET** /v2/users/me/onboarding | Get User Onboarding
 *MeApi* | [**recordAffiliateReferral**](docs/MeApi.md#recordaffiliatereferral) | **POST** /v2/users/me/signup-source | Record Affiliate Referral
+*MeApi* | [**reportClientError**](docs/MeApi.md#reportclienterror) | **POST** /v2/users/me/client-errors | Report Client Error
 *MeApi* | [**saveAistudioOnboardingSetup**](docs/MeApi.md#saveaistudioonboardingsetup) | **PATCH** /v2/users/me/onboarding/aistudio-setup | Save Aistudio Onboarding Setup
 *MeApi* | [**saveAmicitedOnboardingIntegrations**](docs/MeApi.md#saveamicitedonboardingintegrations) | **PATCH** /v2/users/me/onboarding/amicited-integrations | Save Amicited Onboarding Integrations
+*MeApi* | [**saveOnboardingProfile**](docs/MeApi.md#saveonboardingprofile) | **PATCH** /v2/users/me/onboarding/profile | Save Onboarding Profile
 *MediaApi* | [**getTranscript**](docs/MediaApi.md#gettranscript) | **POST** /v2/media/transcript | Get Transcript
 *MediaApi* | [**getTranscriptResult**](docs/MediaApi.md#gettranscriptresult) | **POST** /v2/media/transcript_status | Get Transcript Result
 *MediaApi* | [**getYoutubeTranscript**](docs/MediaApi.md#getyoutubetranscript) | **POST** /v2/media/youtube/transcript | Get Youtube Transcript
@@ -1130,16 +1200,6 @@ Class | Method | HTTP request | Description
 *RunnersApi* | [**runnerHeartbeat**](docs/RunnersApi.md#runnerheartbeat) | **POST** /v2/runners/{runner_id}/heartbeat | Runner Heartbeat
 *RunnersApi* | [**runnerLog**](docs/RunnersApi.md#runnerlog) | **POST** /v2/runners/{runner_id}/tasks/{issue_id}/log | Runner Log
 *RunnersApi* | [**runnerResult**](docs/RunnersApi.md#runnerresult) | **POST** /v2/runners/{runner_id}/tasks/{issue_id}/result | Runner Result
-*SERPApi* | [**searchClusterQuery**](docs/SERPApi.md#searchclusterquery) | **POST** /v2/serp/clusters/keywords | Search Cluster Query
-*SERPApi* | [**serpClusterAddQueries**](docs/SERPApi.md#serpclusteraddqueries) | **POST** /v2/serp/clusters/{customer_id}/{campaign_id}/{group_id}/add_keywords | Serp Cluster Add Queries
-*SERPApi* | [**serpClusterDeleteCampaign**](docs/SERPApi.md#serpclusterdeletecampaign) | **DELETE** /v2/serp/clusters/{customer_id}/{campaign_id} | Serp Cluster Delete Campaign
-*SERPApi* | [**serpClusterDeleteCustomer**](docs/SERPApi.md#serpclusterdeletecustomer) | **DELETE** /v2/serp/clusters/{customer_id} | Serp Cluster Delete Customer
-*SERPApi* | [**serpClusterDeleteGroup**](docs/SERPApi.md#serpclusterdeletegroup) | **DELETE** /v2/serp/clusters/{customer_id}/{campaign_id}/{group_id} | Serp Cluster Delete Group
-*SERPApi* | [**serpClusterDeleteGroupQueries**](docs/SERPApi.md#serpclusterdeletegroupqueries) | **DELETE** /v2/serp/clusters/{customer_id}/{campaign_id}/{group_id}/delete_queries | Serp Cluster Delete Group Queries
-*SERPApi* | [**serpClusterGetGraphNodes**](docs/SERPApi.md#serpclustergetgraphnodes) | **POST** /v2/serp/clusters/graph_nodes | Serp Cluster Get Graph Nodes
-*SERPApi* | [**serpClusterGetMatchingGroupsToQuery**](docs/SERPApi.md#serpclustergetmatchinggroupstoquery) | **POST** /v2/serp/clusters/recommended_groups | Serp Cluster Get Matching Groups To Query
-*SERPApi* | [**serpClusterGetRelatedKeywordsToQuery**](docs/SERPApi.md#serpclustergetrelatedkeywordstoquery) | **POST** /v2/serp/clusters/related_keywords | Serp Cluster Get Related Keywords To Query
-*SERPApi* | [**serpClusterSplitToSubClusters**](docs/SERPApi.md#serpclustersplittosubclusters) | **POST** /v2/serp/clusters/split_sub_clusters | Serp Cluster Split To Sub Clusters
 *SERPApi* | [**serpSearch**](docs/SERPApi.md#serpsearch) | **POST** /v2/serp/serp/search | Serp Search
 *SERPApi* | [**serpVolumes**](docs/SERPApi.md#serpvolumes) | **POST** /v2/serp/serp/volumes | Serp Volumes
 *SERPApi* | [**serpVolumesPingback**](docs/SERPApi.md#serpvolumespingback) | **GET** /v2/serp/serp/volumes/pingback/{token}/{id}/{tag} | Serp Volumes Pingback
@@ -1170,14 +1230,7 @@ Class | Method | HTTP request | Description
 *TagsApi* | [**deleteTag**](docs/TagsApi.md#deletetag) | **DELETE** /v2/tags/{tag_id} | Delete Tag
 *TagsApi* | [**searchTags**](docs/TagsApi.md#searchtags) | **POST** /v2/tags/search | Search Tags
 *TagsApi* | [**updateTag**](docs/TagsApi.md#updatetag) | **PUT** /v2/tags/{tag_id} | Update Tag
-*TrackingApi* | [**searchEvents**](docs/TrackingApi.md#searchevents) | **POST** /v2/tracking/events | Search Events
-*TrackingApi* | [**searchLinks**](docs/TrackingApi.md#searchlinks) | **POST** /v2/tracking/links | Search Links
-*TrackingApi* | [**searchSources**](docs/TrackingApi.md#searchsources) | **POST** /v2/tracking/sources | Search Sources
-*TrackingApi* | [**trackClick**](docs/TrackingApi.md#trackclick) | **POST** /v2/tracking/clk | Track Click
-*TrackingApi* | [**trackEvent**](docs/TrackingApi.md#trackevent) | **POST** /v2/tracking/evnt | Track Event
-*TrackingApi* | [**trackLink**](docs/TrackingApi.md#tracklink) | **POST** /v2/tracking/lnk | Track Link
 *V3Api* | [**cancelFlowSessionV3**](docs/V3Api.md#cancelflowsessionv3) | **POST** /v3/flows/sessions/cancel | Cancel Flow Session V3
-*V3Api* | [**checkMigrationReadiness**](docs/V3Api.md#checkmigrationreadiness) | **GET** /v3/flows/{flow_id}/migration-readiness | Check Migration Readiness
 *V3Api* | [**createChatbotSessionV3**](docs/V3Api.md#createchatbotsessionv3) | **POST** /v3/flows/sessions/create | Create Chatbot Session V3
 *V3Api* | [**createFlowSessionV3**](docs/V3Api.md#createflowsessionv3) | **POST** /v3/flows/sessions/from_flow/create | Create Flow Session V3
 *V3Api* | [**createMessageFeedbackV3**](docs/V3Api.md#createmessagefeedbackv3) | **POST** /v3/flows/sessions/feedback | Create Message Feedback V3
@@ -1195,7 +1248,6 @@ Class | Method | HTTP request | Description
 *V3Api* | [**invokeSearchV3**](docs/V3Api.md#invokesearchv3) | **POST** /v3/flows/sessions/search | Invoke Search V3
 *V3Api* | [**invokeV3FlowAssistantResponse**](docs/V3Api.md#invokev3flowassistantresponse) | **POST** /v3/flow-assistants/{session_id}/invoke | Invoke V3 Flow Assistant Response
 *V3Api* | [**listTools**](docs/V3Api.md#listtools) | **GET** /v3/tools | List Tools
-*V3Api* | [**migrateFlowToV3**](docs/V3Api.md#migrateflowtov3) | **POST** /v3/flows/{flow_id}/migrate-to-v3 | Migrate Flow To V3
 *V3Api* | [**pollFlowResponseV3**](docs/V3Api.md#pollflowresponsev3) | **POST** /v3/flows/sessions/invocation_response/{from_timestamp} | Poll Flow Response V3
 *V3Api* | [**pollUiElementAssistant**](docs/V3Api.md#polluielementassistant) | **POST** /v3/flow-assistants/ui-element/{session_id}/events/{from_timestamp} | Poll Ui Element Assistant
 *V3Api* | [**pollV3FlowAssistantResponse**](docs/V3Api.md#pollv3flowassistantresponse) | **POST** /v3/flow-assistants/{session_id}/invocation_response/{from_timestamp} | Poll V3 Flow Assistant Response
@@ -1224,11 +1276,16 @@ Class | Method | HTTP request | Description
 *WorkspaceModelsApi* | [**searchWorkspaceModels**](docs/WorkspaceModelsApi.md#searchworkspacemodels) | **POST** /v2/workspace_models/search | Search Workspace Models
 *WorkspaceModelsApi* | [**setDefaultWorkspaceModel**](docs/WorkspaceModelsApi.md#setdefaultworkspacemodel) | **POST** /v2/workspace_models/{workspace_model_id}/set-default | Set Default Workspace Model
 *WorkspaceModelsApi* | [**updateWorkspaceModel**](docs/WorkspaceModelsApi.md#updateworkspacemodel) | **PUT** /v2/workspace_models/{workspace_model_id} | Update Workspace Model
+*WorkspacesApi* | [**acceptInvitation**](docs/WorkspacesApi.md#acceptinvitation) | **POST** /v2/workspaces/me/invitations/{invitation_id}/accept | Accept Invitation
 *WorkspacesApi* | [**addWorkspaceUser**](docs/WorkspacesApi.md#addworkspaceuser) | **POST** /v2/workspaces/{workspace_id}/add-member | Add Workspace User
+*WorkspacesApi* | [**cancelWorkspaceInvitation**](docs/WorkspacesApi.md#cancelworkspaceinvitation) | **DELETE** /v2/workspaces/{workspace_id}/invitations/{invitation_id} | Cancel Workspace Invitation
 *WorkspacesApi* | [**createWorkspace**](docs/WorkspacesApi.md#createworkspace) | **POST** /v2/workspaces/create | Create Workspace
+*WorkspacesApi* | [**declineInvitation**](docs/WorkspacesApi.md#declineinvitation) | **POST** /v2/workspaces/me/invitations/{invitation_id}/decline | Decline Invitation
 *WorkspacesApi* | [**deleteWorkspace**](docs/WorkspacesApi.md#deleteworkspace) | **DELETE** /v2/workspaces/{workspace_id} | Delete Workspace
 *WorkspacesApi* | [**deleteWorkspaceUser**](docs/WorkspacesApi.md#deleteworkspaceuser) | **DELETE** /v2/workspaces/{workspace_id}/{user_id} | Delete Workspace User
+*WorkspacesApi* | [**getMyInvitations**](docs/WorkspacesApi.md#getmyinvitations) | **GET** /v2/workspaces/me/invitations | Get My Invitations
 *WorkspacesApi* | [**getWorkspace**](docs/WorkspacesApi.md#getworkspace) | **POST** /v2/workspaces/{workspace_id} | Get Workspace
+*WorkspacesApi* | [**getWorkspaceInvitations**](docs/WorkspacesApi.md#getworkspaceinvitations) | **GET** /v2/workspaces/{workspace_id}/invitations | Get Workspace Invitations
 *WorkspacesApi* | [**searchMyWorkspaces**](docs/WorkspacesApi.md#searchmyworkspaces) | **POST** /v2/workspaces/me/my_workspaces | Search My Workspaces
 *WorkspacesApi* | [**searchWorkspaceUsers**](docs/WorkspacesApi.md#searchworkspaceusers) | **POST** /v2/workspaces/{workspace_id}/users | Search Workspace Users
 *WorkspacesApi* | [**transferWorkspaceOwnership**](docs/WorkspacesApi.md#transferworkspaceownership) | **POST** /v2/workspaces/{workspace_id}/transfer-ownership/{new_owner_user_id} | Transfer Workspace Ownership
@@ -1262,6 +1319,7 @@ Class | Method | HTTP request | Description
  - [AIStudioSystemPromptGenerateRequest](docs/AIStudioSystemPromptGenerateRequest.md)
  - [AIStudioSystemPromptResponse](docs/AIStudioSystemPromptResponse.md)
  - [AbcClass](docs/AbcClass.md)
+ - [AcquisitionChannel](docs/AcquisitionChannel.md)
  - [AdDeliveryMetricsResponse](docs/AdDeliveryMetricsResponse.md)
  - [AdPlatform](docs/AdPlatform.md)
  - [AddressListRequest](docs/AddressListRequest.md)
@@ -1325,6 +1383,7 @@ Class | Method | HTTP request | Description
  - [AmICitedAdsRadarDay](docs/AmICitedAdsRadarDay.md)
  - [AmICitedAdsRadarResponse](docs/AmICitedAdsRadarResponse.md)
  - [AmICitedAdsRadarTotals](docs/AmICitedAdsRadarTotals.md)
+ - [AmICitedAgentRunQuotaResponse](docs/AmICitedAgentRunQuotaResponse.md)
  - [AmICitedAiKeywordVolumeRequest](docs/AmICitedAiKeywordVolumeRequest.md)
  - [AmICitedAiKeywordVolumeResponse](docs/AmICitedAiKeywordVolumeResponse.md)
  - [AmICitedAiKeywordVolumesResponse](docs/AmICitedAiKeywordVolumesResponse.md)
@@ -1336,6 +1395,7 @@ Class | Method | HTTP request | Description
  - [AmICitedAnswerFeatures](docs/AmICitedAnswerFeatures.md)
  - [AmICitedArticleGenerateRequest](docs/AmICitedArticleGenerateRequest.md)
  - [AmICitedArticleListResponse](docs/AmICitedArticleListResponse.md)
+ - [AmICitedArticlePostType](docs/AmICitedArticlePostType.md)
  - [AmICitedArticlePromptItem](docs/AmICitedArticlePromptItem.md)
  - [AmICitedArticlePromptsResponse](docs/AmICitedArticlePromptsResponse.md)
  - [AmICitedArticlePublicShareRequest](docs/AmICitedArticlePublicShareRequest.md)
@@ -1383,6 +1443,9 @@ Class | Method | HTTP request | Description
  - [AmICitedCitedPageChange](docs/AmICitedCitedPageChange.md)
  - [AmICitedCitedPageChangesResponse](docs/AmICitedCitedPageChangesResponse.md)
  - [AmICitedCitedPageSignalChange](docs/AmICitedCitedPageSignalChange.md)
+ - [AmICitedClarityOverviewResponse](docs/AmICitedClarityOverviewResponse.md)
+ - [AmICitedClarityPageTrendResponse](docs/AmICitedClarityPageTrendResponse.md)
+ - [AmICitedClarityPagesResponse](docs/AmICitedClarityPagesResponse.md)
  - [AmICitedClickWaterfallResponse](docs/AmICitedClickWaterfallResponse.md)
  - [AmICitedCmsSource](docs/AmICitedCmsSource.md)
  - [AmICitedComparisonAmICitedAdDeliveryPoint](docs/AmICitedComparisonAmICitedAdDeliveryPoint.md)
@@ -1444,6 +1507,8 @@ Class | Method | HTTP request | Description
  - [AmICitedCtrGapRowResponse](docs/AmICitedCtrGapRowResponse.md)
  - [AmICitedCtrGapSegmentResponse](docs/AmICitedCtrGapSegmentResponse.md)
  - [AmICitedDailyCostMix](docs/AmICitedDailyCostMix.md)
+ - [AmICitedDashboardArea](docs/AmICitedDashboardArea.md)
+ - [AmICitedDashboardEvent](docs/AmICitedDashboardEvent.md)
  - [AmICitedDashboardKpis](docs/AmICitedDashboardKpis.md)
  - [AmICitedDashboardMetricsResponse](docs/AmICitedDashboardMetricsResponse.md)
  - [AmICitedDataChatRequest](docs/AmICitedDataChatRequest.md)
@@ -1729,6 +1794,7 @@ Class | Method | HTTP request | Description
  - [AmICitedIndexBloatTimelinePointResponse](docs/AmICitedIndexBloatTimelinePointResponse.md)
  - [AmICitedIndexBloatTimelineResponse](docs/AmICitedIndexBloatTimelineResponse.md)
  - [AmICitedIndexBloatVerdictResponse](docs/AmICitedIndexBloatVerdictResponse.md)
+ - [AmICitedInstagramReportResponse](docs/AmICitedInstagramReportResponse.md)
  - [AmICitedIntentBandSeries](docs/AmICitedIntentBandSeries.md)
  - [AmICitedIntentSeriesPoint](docs/AmICitedIntentSeriesPoint.md)
  - [AmICitedIntentSeriesResponse](docs/AmICitedIntentSeriesResponse.md)
@@ -1741,6 +1807,15 @@ Class | Method | HTTP request | Description
  - [AmICitedInvisibleWinnerRowResponse](docs/AmICitedInvisibleWinnerRowResponse.md)
  - [AmICitedInvisibleWinnerThresholdsResponse](docs/AmICitedInvisibleWinnerThresholdsResponse.md)
  - [AmICitedInvisibleWinnersResponse](docs/AmICitedInvisibleWinnersResponse.md)
+ - [AmICitedIssueResponse](docs/AmICitedIssueResponse.md)
+ - [AmICitedIssueScanAiAnswersResponse](docs/AmICitedIssueScanAiAnswersResponse.md)
+ - [AmICitedIssueScanAnswerCellResponse](docs/AmICitedIssueScanAnswerCellResponse.md)
+ - [AmICitedIssueScanRequest](docs/AmICitedIssueScanRequest.md)
+ - [AmICitedIssueScanResponse](docs/AmICitedIssueScanResponse.md)
+ - [AmICitedIssueScanStageResponse](docs/AmICitedIssueScanStageResponse.md)
+ - [AmICitedIssueStatusRequest](docs/AmICitedIssueStatusRequest.md)
+ - [AmICitedIssueWeeklyAgentRequest](docs/AmICitedIssueWeeklyAgentRequest.md)
+ - [AmICitedIssuesResponse](docs/AmICitedIssuesResponse.md)
  - [AmICitedItemCountBucket](docs/AmICitedItemCountBucket.md)
  - [AmICitedKeywordPagePairResponse](docs/AmICitedKeywordPagePairResponse.md)
  - [AmICitedKeywordPagePairsDateRangeResponse](docs/AmICitedKeywordPagePairsDateRangeResponse.md)
@@ -1750,6 +1825,9 @@ Class | Method | HTTP request | Description
  - [AmICitedLandingPageRowResponse](docs/AmICitedLandingPageRowResponse.md)
  - [AmICitedLlmsTxtRunRequest](docs/AmICitedLlmsTxtRunRequest.md)
  - [AmICitedLlmsTxtRunResponse](docs/AmICitedLlmsTxtRunResponse.md)
+ - [AmICitedLocalResultOutcomeItem](docs/AmICitedLocalResultOutcomeItem.md)
+ - [AmICitedLocalResultsSubmitRequest](docs/AmICitedLocalResultsSubmitRequest.md)
+ - [AmICitedLocalResultsSubmitResponse](docs/AmICitedLocalResultsSubmitResponse.md)
  - [AmICitedMCPClientConnection](docs/AmICitedMCPClientConnection.md)
  - [AmICitedMCPConnectionResponse](docs/AmICitedMCPConnectionResponse.md)
  - [AmICitedMCPConnectionsResponse](docs/AmICitedMCPConnectionsResponse.md)
@@ -1762,6 +1840,11 @@ Class | Method | HTTP request | Description
  - [AmICitedMarketingChannelUpsertRequest](docs/AmICitedMarketingChannelUpsertRequest.md)
  - [AmICitedMarketingSpendSourceDay](docs/AmICitedMarketingSpendSourceDay.md)
  - [AmICitedMatchedPromptResponse](docs/AmICitedMatchedPromptResponse.md)
+ - [AmICitedMetaCampaignAssignment](docs/AmICitedMetaCampaignAssignment.md)
+ - [AmICitedMetaCampaignAssignmentsResponse](docs/AmICitedMetaCampaignAssignmentsResponse.md)
+ - [AmICitedMetaCampaignOtherDomain](docs/AmICitedMetaCampaignOtherDomain.md)
+ - [AmICitedMetaCampaignScope](docs/AmICitedMetaCampaignScope.md)
+ - [AmICitedMetaCampaignScopeRequest](docs/AmICitedMetaCampaignScopeRequest.md)
  - [AmICitedMetaScalingResponse](docs/AmICitedMetaScalingResponse.md)
  - [AmICitedMetricsRange](docs/AmICitedMetricsRange.md)
  - [AmICitedMetricsTimeseries](docs/AmICitedMetricsTimeseries.md)
@@ -1825,6 +1908,8 @@ Class | Method | HTTP request | Description
  - [AmICitedPromptArticleItem](docs/AmICitedPromptArticleItem.md)
  - [AmICitedPromptArticlesResponse](docs/AmICitedPromptArticlesResponse.md)
  - [AmICitedPromptBrand](docs/AmICitedPromptBrand.md)
+ - [AmICitedPromptBulkCountryRequest](docs/AmICitedPromptBulkCountryRequest.md)
+ - [AmICitedPromptBulkCountryResponse](docs/AmICitedPromptBulkCountryResponse.md)
  - [AmICitedPromptBulkCreateRequest](docs/AmICitedPromptBulkCreateRequest.md)
  - [AmICitedPromptBulkDeleteRequest](docs/AmICitedPromptBulkDeleteRequest.md)
  - [AmICitedPromptBulkLookupRequest](docs/AmICitedPromptBulkLookupRequest.md)
@@ -1847,6 +1932,8 @@ Class | Method | HTTP request | Description
  - [AmICitedPromptEngine](docs/AmICitedPromptEngine.md)
  - [AmICitedPromptExportCsvRequest](docs/AmICitedPromptExportCsvRequest.md)
  - [AmICitedPromptExportResponse](docs/AmICitedPromptExportResponse.md)
+ - [AmICitedPromptFanOutSuggestion](docs/AmICitedPromptFanOutSuggestion.md)
+ - [AmICitedPromptFanOutSuggestionsResponse](docs/AmICitedPromptFanOutSuggestionsResponse.md)
  - [AmICitedPromptGenerateRequest](docs/AmICitedPromptGenerateRequest.md)
  - [AmICitedPromptListResponse](docs/AmICitedPromptListResponse.md)
  - [AmICitedPromptMetricRow](docs/AmICitedPromptMetricRow.md)
@@ -1950,9 +2037,11 @@ Class | Method | HTTP request | Description
  - [AmICitedSourceDomainRow](docs/AmICitedSourceDomainRow.md)
  - [AmICitedSourceDomainSeries](docs/AmICitedSourceDomainSeries.md)
  - [AmICitedSourceFreshness](docs/AmICitedSourceFreshness.md)
+ - [AmICitedSourceGroupsResponse](docs/AmICitedSourceGroupsResponse.md)
  - [AmICitedSourceListResponse](docs/AmICitedSourceListResponse.md)
  - [AmICitedSourceProviderSeries](docs/AmICitedSourceProviderSeries.md)
  - [AmICitedSourceResponse](docs/AmICitedSourceResponse.md)
+ - [AmICitedSourceSubredditRow](docs/AmICitedSourceSubredditRow.md)
  - [AmICitedSourceUrlRow](docs/AmICitedSourceUrlRow.md)
  - [AmICitedSourceUrlSeries](docs/AmICitedSourceUrlSeries.md)
  - [AmICitedSourceUrlsResponse](docs/AmICitedSourceUrlsResponse.md)
@@ -1980,6 +2069,7 @@ Class | Method | HTTP request | Description
  - [AmICitedTopSource](docs/AmICitedTopSource.md)
  - [AmICitedTrafficChannelRow](docs/AmICitedTrafficChannelRow.md)
  - [AmICitedTrafficPageTypeRow](docs/AmICitedTrafficPageTypeRow.md)
+ - [AmICitedTrafficScopeSeries](docs/AmICitedTrafficScopeSeries.md)
  - [AmICitedTrafficSegmentRow](docs/AmICitedTrafficSegmentRow.md)
  - [AmICitedTrafficSeriesPoint](docs/AmICitedTrafficSeriesPoint.md)
  - [AmICitedTrafficSeriesResponse](docs/AmICitedTrafficSeriesResponse.md)
@@ -2018,8 +2108,33 @@ Class | Method | HTTP request | Description
  - [AmICitedWebDataHealthCheckResponse](docs/AmICitedWebDataHealthCheckResponse.md)
  - [AmICitedWebDataHealthResponse](docs/AmICitedWebDataHealthResponse.md)
  - [AmICitedWeekdayEffectiveness](docs/AmICitedWeekdayEffectiveness.md)
+ - [AmICitedWeeklyAgentResponse](docs/AmICitedWeeklyAgentResponse.md)
+ - [AmICitedWeeklyAgentRunResponse](docs/AmICitedWeeklyAgentRunResponse.md)
  - [AmICitedWeeklyReturningShare](docs/AmICitedWeeklyReturningShare.md)
  - [AmICitedWorkspaceOverviewResponse](docs/AmICitedWorkspaceOverviewResponse.md)
+ - [AnchorSearchAnalysisRequest](docs/AnchorSearchAnalysisRequest.md)
+ - [AnchorSearchAnalysisResponse](docs/AnchorSearchAnalysisResponse.md)
+ - [AnchorSearchBin](docs/AnchorSearchBin.md)
+ - [AnchorSearchCorrelations](docs/AnchorSearchCorrelations.md)
+ - [AnchorSearchCoverage](docs/AnchorSearchCoverage.md)
+ - [AnchorSearchDensity](docs/AnchorSearchDensity.md)
+ - [AnchorSearchDensityCell](docs/AnchorSearchDensityCell.md)
+ - [AnchorSearchDensitySeries](docs/AnchorSearchDensitySeries.md)
+ - [AnchorSearchGraphSnapshot](docs/AnchorSearchGraphSnapshot.md)
+ - [AnchorSearchLinkScope](docs/AnchorSearchLinkScope.md)
+ - [AnchorSearchMatchMode](docs/AnchorSearchMatchMode.md)
+ - [AnchorSearchMetricPeriod](docs/AnchorSearchMetricPeriod.md)
+ - [AnchorSearchRow](docs/AnchorSearchRow.md)
+ - [AnchorSearchRows](docs/AnchorSearchRows.md)
+ - [AnchorSearchScatter](docs/AnchorSearchScatter.md)
+ - [AnchorSearchScope](docs/AnchorSearchScope.md)
+ - [AnchorSearchSort](docs/AnchorSearchSort.md)
+ - [AnchorSearchSummary](docs/AnchorSearchSummary.md)
+ - [AnchorType](docs/AnchorType.md)
+ - [AnchorUseSchema](docs/AnchorUseSchema.md)
+ - [AnnotationBehaviourDailyResponse](docs/AnnotationBehaviourDailyResponse.md)
+ - [AnnotationBehaviourMetricResponse](docs/AnnotationBehaviourMetricResponse.md)
+ - [AnnotationBehaviourResponse](docs/AnnotationBehaviourResponse.md)
  - [AnnotationBulkAction](docs/AnnotationBulkAction.md)
  - [AnnotationBulkRequest](docs/AnnotationBulkRequest.md)
  - [AnnotationBulkResponse](docs/AnnotationBulkResponse.md)
@@ -2048,6 +2163,7 @@ Class | Method | HTTP request | Description
  - [AnnotationProgressProjectionResponse](docs/AnnotationProgressProjectionResponse.md)
  - [AnnotationProgressResponse](docs/AnnotationProgressResponse.md)
  - [AnnotationProgressRowResponse](docs/AnnotationProgressRowResponse.md)
+ - [AnnotationRef](docs/AnnotationRef.md)
  - [AnnotationReportDailyPointResponse](docs/AnnotationReportDailyPointResponse.md)
  - [AnnotationReportLedgerResponse](docs/AnnotationReportLedgerResponse.md)
  - [AnnotationReportLedgerRowResponse](docs/AnnotationReportLedgerRowResponse.md)
@@ -2064,6 +2180,9 @@ Class | Method | HTTP request | Description
  - [AnnotationStatus](docs/AnnotationStatus.md)
  - [AnnotationSummaryResponse](docs/AnnotationSummaryResponse.md)
  - [AnnotationUpdateRequest](docs/AnnotationUpdateRequest.md)
+ - [AnomaliesInsight](docs/AnomaliesInsight.md)
+ - [AnomalyIncident](docs/AnomalyIncident.md)
+ - [AnomalyPoint](docs/AnomalyPoint.md)
  - [ApiKeyBulkDeleteRequest](docs/ApiKeyBulkDeleteRequest.md)
  - [ApiKeyBulkUpdateItem](docs/ApiKeyBulkUpdateItem.md)
  - [ApiKeyBulkUpdateRequest](docs/ApiKeyBulkUpdateRequest.md)
@@ -2071,12 +2190,16 @@ Class | Method | HTTP request | Description
  - [ApiKeyResponse](docs/ApiKeyResponse.md)
  - [ApiKeySearchRequest](docs/ApiKeySearchRequest.md)
  - [ApiKeyUpdateRequest](docs/ApiKeyUpdateRequest.md)
+ - [AppDomainAmicitedAnchorSearchModelsSortOrder](docs/AppDomainAmicitedAnchorSearchModelsSortOrder.md)
  - [AppDomainAmicitedAnnotationMetricsRegistryMetricChannel](docs/AppDomainAmicitedAnnotationMetricsRegistryMetricChannel.md)
  - [AppDomainAmicitedAnnotationMetricsRegistryMetricUnit](docs/AppDomainAmicitedAnnotationMetricsRegistryMetricUnit.md)
  - [AppDomainAmicitedAnnotationsEnumsMetricChannel](docs/AppDomainAmicitedAnnotationsEnumsMetricChannel.md)
  - [AppDomainAmicitedAnnotationsEnumsMetricUnit](docs/AppDomainAmicitedAnnotationsEnumsMetricUnit.md)
+ - [AppDomainAmicitedKeywordWarehouseModelsSortOrder](docs/AppDomainAmicitedKeywordWarehouseModelsSortOrder.md)
  - [AppPresentationSchemasResponsesAmicitedEshopAssortmentAmICitedEshopProductTrend](docs/AppPresentationSchemasResponsesAmicitedEshopAssortmentAmICitedEshopProductTrend.md)
  - [AppPresentationSchemasResponsesAmicitedEshopProductTrendsAmICitedEshopProductTrend](docs/AppPresentationSchemasResponsesAmicitedEshopProductTrendsAmICitedEshopProductTrend.md)
+ - [AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema](docs/AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema.md)
+ - [AppPresentationSchemasResponsesAmicitedLinkExchangeLinkSuggestionSchema](docs/AppPresentationSchemasResponsesAmicitedLinkExchangeLinkSuggestionSchema.md)
  - [AppPresentationSchemasResponsesAmicitedTrafficSeriesAmICitedTrafficSourceSeries](docs/AppPresentationSchemasResponsesAmicitedTrafficSeriesAmICitedTrafficSourceSeries.md)
  - [AppPresentationSchemasResponsesAmicitedTrafficSourcesAmICitedTrafficSourceSeries](docs/AppPresentationSchemasResponsesAmicitedTrafficSourcesAmICitedTrafficSourceSeries.md)
  - [AppUrlInput](docs/AppUrlInput.md)
@@ -2093,6 +2216,8 @@ Class | Method | HTTP request | Description
  - [Audience](docs/Audience.md)
  - [AuditErrorPagesOverviewResponse](docs/AuditErrorPagesOverviewResponse.md)
  - [AuditOverviewResponse](docs/AuditOverviewResponse.md)
+ - [AuthorityFlowResponse](docs/AuthorityFlowResponse.md)
+ - [AuthorityFlowRowSchema](docs/AuthorityFlowRowSchema.md)
  - [AuthorityScope](docs/AuthorityScope.md)
  - [AuthorityScopeFilter](docs/AuthorityScopeFilter.md)
  - [AuthoritySort](docs/AuthoritySort.md)
@@ -2101,15 +2226,22 @@ Class | Method | HTTP request | Description
  - [AvailableModelsResponse](docs/AvailableModelsResponse.md)
  - [AvatarChip](docs/AvatarChip.md)
  - [AvgPositionsValue](docs/AvgPositionsValue.md)
+ - [BacklinkBulkAction](docs/BacklinkBulkAction.md)
+ - [BacklinkBulkActionRequest](docs/BacklinkBulkActionRequest.md)
+ - [BacklinkBulkActionResponse](docs/BacklinkBulkActionResponse.md)
  - [BacklinkBulkCreateRequest](docs/BacklinkBulkCreateRequest.md)
  - [BacklinkBulkCreateResponse](docs/BacklinkBulkCreateResponse.md)
  - [BacklinkBulkFailureSchema](docs/BacklinkBulkFailureSchema.md)
+ - [BacklinkChange](docs/BacklinkChange.md)
  - [BacklinkCheckSchema](docs/BacklinkCheckSchema.md)
  - [BacklinkChecksResponse](docs/BacklinkChecksResponse.md)
  - [BacklinkCreateRequest](docs/BacklinkCreateRequest.md)
  - [BacklinkDailyStatusResponse](docs/BacklinkDailyStatusResponse.md)
  - [BacklinkDayStatusSchema](docs/BacklinkDayStatusSchema.md)
+ - [BacklinkFetchMethod](docs/BacklinkFetchMethod.md)
+ - [BacklinkIdsResponse](docs/BacklinkIdsResponse.md)
  - [BacklinkIssue](docs/BacklinkIssue.md)
+ - [BacklinkLinkTypeFilter](docs/BacklinkLinkTypeFilter.md)
  - [BacklinkListResponse](docs/BacklinkListResponse.md)
  - [BacklinkOrganicTimeseriesResponse](docs/BacklinkOrganicTimeseriesResponse.md)
  - [BacklinkSchema](docs/BacklinkSchema.md)
@@ -2119,7 +2251,13 @@ Class | Method | HTTP request | Description
  - [BacklinkSourceMetricsRefreshResponse](docs/BacklinkSourceMetricsRefreshResponse.md)
  - [BacklinkSourceMetricsResponse](docs/BacklinkSourceMetricsResponse.md)
  - [BacklinkSourceMetricsSummarySchema](docs/BacklinkSourceMetricsSummarySchema.md)
+ - [BacklinkStatisticsDaySchema](docs/BacklinkStatisticsDaySchema.md)
+ - [BacklinkStatisticsResponse](docs/BacklinkStatisticsResponse.md)
+ - [BacklinkStatisticsSegmentSchema](docs/BacklinkStatisticsSegmentSchema.md)
+ - [BacklinkStatisticsTotalsSchema](docs/BacklinkStatisticsTotalsSchema.md)
  - [BacklinkStatus](docs/BacklinkStatus.md)
+ - [BacklinkStatusHistoryDaySchema](docs/BacklinkStatusHistoryDaySchema.md)
+ - [BacklinkStatusHistoryResponse](docs/BacklinkStatusHistoryResponse.md)
  - [BacklinkSummarySchema](docs/BacklinkSummarySchema.md)
  - [BacklinkTrafficItemSchema](docs/BacklinkTrafficItemSchema.md)
  - [BacklinkTrafficPointSchema](docs/BacklinkTrafficPointSchema.md)
@@ -2128,6 +2266,7 @@ Class | Method | HTTP request | Description
  - [BacklinkTrafficTotalsResponse](docs/BacklinkTrafficTotalsResponse.md)
  - [BacklinkUpdateRequest](docs/BacklinkUpdateRequest.md)
  - [BaseFoundationModel](docs/BaseFoundationModel.md)
+ - [BaseModel](docs/BaseModel.md)
  - [BaselineValue](docs/BaselineValue.md)
  - [BatchImpactItemSchema](docs/BatchImpactItemSchema.md)
  - [BatchWindowResultSchema](docs/BatchWindowResultSchema.md)
@@ -2156,13 +2295,21 @@ Class | Method | HTTP request | Description
  - [BrandBookSectionKind](docs/BrandBookSectionKind.md)
  - [BrandBookSectionSource](docs/BrandBookSectionSource.md)
  - [BrandBookSectionUpdateRequest](docs/BrandBookSectionUpdateRequest.md)
+ - [BrandBookSectionVersion](docs/BrandBookSectionVersion.md)
+ - [BrandBookSectionVersionSummary](docs/BrandBookSectionVersionSummary.md)
  - [BrandBookSkillResponse](docs/BrandBookSkillResponse.md)
  - [BrandBookSourceResponse](docs/BrandBookSourceResponse.md)
+ - [BrandBookVersionsResponse](docs/BrandBookVersionsResponse.md)
  - [BrandCompetitorSchema](docs/BrandCompetitorSchema.md)
+ - [BrandInsight](docs/BrandInsight.md)
  - [BrandOverrideAction](docs/BrandOverrideAction.md)
+ - [BrandPoint](docs/BrandPoint.md)
+ - [BrandPulse](docs/BrandPulse.md)
  - [BrandSegment](docs/BrandSegment.md)
  - [BrandingResponse](docs/BrandingResponse.md)
  - [BrandingUpdateRequest](docs/BrandingUpdateRequest.md)
+ - [BrokenPageSchema](docs/BrokenPageSchema.md)
+ - [BrokenPagesResponse](docs/BrokenPagesResponse.md)
  - [BuyerType](docs/BuyerType.md)
  - [CampaignBlock](docs/CampaignBlock.md)
  - [CampaignDiagnosticResponse](docs/CampaignDiagnosticResponse.md)
@@ -2171,6 +2318,7 @@ Class | Method | HTTP request | Description
  - [CampaignDiagnosticsCountsResponse](docs/CampaignDiagnosticsCountsResponse.md)
  - [CampaignDiagnosticsMethodResponse](docs/CampaignDiagnosticsMethodResponse.md)
  - [CampaignDiagnosticsReachResponse](docs/CampaignDiagnosticsReachResponse.md)
+ - [CampaignMatch](docs/CampaignMatch.md)
  - [CampaignRenderRequest](docs/CampaignRenderRequest.md)
  - [CampaignRenderResponse](docs/CampaignRenderResponse.md)
  - [CannibalizationDailyResponse](docs/CannibalizationDailyResponse.md)
@@ -2233,6 +2381,7 @@ Class | Method | HTTP request | Description
  - [ChatbotBulkUpdateItem](docs/ChatbotBulkUpdateItem.md)
  - [ChatbotBulkUpdateRequest](docs/ChatbotBulkUpdateRequest.md)
  - [ChatbotCreateRequest](docs/ChatbotCreateRequest.md)
+ - [ChatbotEmbedResponse](docs/ChatbotEmbedResponse.md)
  - [ChatbotId](docs/ChatbotId.md)
  - [ChatbotName](docs/ChatbotName.md)
  - [ChatbotResponse](docs/ChatbotResponse.md)
@@ -2244,8 +2393,17 @@ Class | Method | HTTP request | Description
  - [CitationReportListResponse](docs/CitationReportListResponse.md)
  - [CitationReportSummary](docs/CitationReportSummary.md)
  - [CitationSegment](docs/CitationSegment.md)
+ - [CitedProspectSchema](docs/CitedProspectSchema.md)
+ - [CitedProspectsResponse](docs/CitedProspectsResponse.md)
+ - [ClarityCoverageResponse](docs/ClarityCoverageResponse.md)
+ - [ClarityPageResponse](docs/ClarityPageResponse.md)
+ - [ClaritySegmentResponse](docs/ClaritySegmentResponse.md)
+ - [ClaritySignalResponse](docs/ClaritySignalResponse.md)
+ - [ClaritySummaryResponse](docs/ClaritySummaryResponse.md)
+ - [ClarityTrendPointResponse](docs/ClarityTrendPointResponse.md)
  - [ClickUpSpaceResponse](docs/ClickUpSpaceResponse.md)
  - [ClickUpWorkspaceResponse](docs/ClickUpWorkspaceResponse.md)
+ - [ClientErrorReport](docs/ClientErrorReport.md)
  - [CmsConnectionResponse](docs/CmsConnectionResponse.md)
  - [CmsContentCreateRequest](docs/CmsContentCreateRequest.md)
  - [CmsContentGetRequest](docs/CmsContentGetRequest.md)
@@ -2278,7 +2436,16 @@ Class | Method | HTTP request | Description
  - [ComparisonResponseMetaPerformanceDayResponse](docs/ComparisonResponseMetaPerformanceDayResponse.md)
  - [ComparisonResponseProfitTrueDayResponse](docs/ComparisonResponseProfitTrueDayResponse.md)
  - [ComparisonResponseSaturationDayResponse](docs/ComparisonResponseSaturationDayResponse.md)
+ - [CompetitorBacklinkLookupSchema](docs/CompetitorBacklinkLookupSchema.md)
+ - [CompetitorBacklinkLookupsResponse](docs/CompetitorBacklinkLookupsResponse.md)
+ - [CompetitorBacklinkSummarySchema](docs/CompetitorBacklinkSummarySchema.md)
+ - [CompetitorBacklinksResponse](docs/CompetitorBacklinksResponse.md)
+ - [CompetitorGapPagesResponse](docs/CompetitorGapPagesResponse.md)
+ - [CompetitorGapResponse](docs/CompetitorGapResponse.md)
+ - [CompetitorGapRowSchema](docs/CompetitorGapRowSchema.md)
+ - [CompetitorLinkSchema](docs/CompetitorLinkSchema.md)
  - [CompetitorMentionSchema](docs/CompetitorMentionSchema.md)
+ - [CompetitorReferringSiteSchema](docs/CompetitorReferringSiteSchema.md)
  - [CompetitorStructureGapSchema](docs/CompetitorStructureGapSchema.md)
  - [CompetitorStructureHostSchema](docs/CompetitorStructureHostSchema.md)
  - [CompetitorVelocityHostSchema](docs/CompetitorVelocityHostSchema.md)
@@ -2333,6 +2500,7 @@ Class | Method | HTTP request | Description
  - [CoreWebVitalsOverviewResponse](docs/CoreWebVitalsOverviewResponse.md)
  - [CostRecurrence](docs/CostRecurrence.md)
  - [CostSource](docs/CostSource.md)
+ - [CountryHourItem](docs/CountryHourItem.md)
  - [CoverageRowSchema](docs/CoverageRowSchema.md)
  - [CoverageThresholdsResponse](docs/CoverageThresholdsResponse.md)
  - [CreatedAtFilter](docs/CreatedAtFilter.md)
@@ -2378,6 +2546,11 @@ Class | Method | HTTP request | Description
  - [CustomerDataRequestPayload](docs/CustomerDataRequestPayload.md)
  - [CustomerRedactPayload](docs/CustomerRedactPayload.md)
  - [DailyValueResponse](docs/DailyValueResponse.md)
+ - [DashboardPageView](docs/DashboardPageView.md)
+ - [DashboardUIEvent](docs/DashboardUIEvent.md)
+ - [DashboardUsageRequest](docs/DashboardUsageRequest.md)
+ - [DashboardUsageRequestEventsInner](docs/DashboardUsageRequestEventsInner.md)
+ - [DashboardUsageResponse](docs/DashboardUsageResponse.md)
  - [Data](docs/Data.md)
  - [DaypartingDayOfMonthResponse](docs/DaypartingDayOfMonthResponse.md)
  - [DaypartingHourResponse](docs/DaypartingHourResponse.md)
@@ -2393,7 +2566,12 @@ Class | Method | HTTP request | Description
  - [DeliveryHistoryResponse](docs/DeliveryHistoryResponse.md)
  - [DeltaAbsolute](docs/DeltaAbsolute.md)
  - [DeltaPercent](docs/DeltaPercent.md)
+ - [DemandCellItem](docs/DemandCellItem.md)
+ - [DemandInsight](docs/DemandInsight.md)
  - [DemandKeywordSort](docs/DemandKeywordSort.md)
+ - [DemandStatus](docs/DemandStatus.md)
+ - [DesktopUsageEventRequest](docs/DesktopUsageEventRequest.md)
+ - [DesktopUsageEventResponse](docs/DesktopUsageEventResponse.md)
  - [DetrendReference](docs/DetrendReference.md)
  - [DirectoryTreeSort](docs/DirectoryTreeSort.md)
  - [DistanceToCitationSchema](docs/DistanceToCitationSchema.md)
@@ -2414,6 +2592,7 @@ Class | Method | HTTP request | Description
  - [DocumentStatus](docs/DocumentStatus.md)
  - [DocumentType](docs/DocumentType.md)
  - [DocumentUpdateRequest](docs/DocumentUpdateRequest.md)
+ - [DomainProfileSchema](docs/DomainProfileSchema.md)
  - [DomainRegistrationSchema](docs/DomainRegistrationSchema.md)
  - [DomainSemanticMapMeta](docs/DomainSemanticMapMeta.md)
  - [DomainSemanticMapResponse](docs/DomainSemanticMapResponse.md)
@@ -2432,6 +2611,9 @@ Class | Method | HTTP request | Description
  - [EscalatedFilter](docs/EscalatedFilter.md)
  - [EshopPlatform](docs/EshopPlatform.md)
  - [EshopRevenueOverviewResponse](docs/EshopRevenueOverviewResponse.md)
+ - [EventImpact](docs/EventImpact.md)
+ - [EventWindow](docs/EventWindow.md)
+ - [EventsInsight](docs/EventsInsight.md)
  - [ExcludeTags](docs/ExcludeTags.md)
  - [ExpectationId](docs/ExpectationId.md)
  - [ExpectationOperator](docs/ExpectationOperator.md)
@@ -2491,6 +2673,7 @@ Class | Method | HTTP request | Description
  - [FlowCommitResponse](docs/FlowCommitResponse.md)
  - [FlowConfig](docs/FlowConfig.md)
  - [FlowCreate](docs/FlowCreate.md)
+ - [FlowCreditUsage](docs/FlowCreditUsage.md)
  - [FlowCronCreateRequest](docs/FlowCronCreateRequest.md)
  - [FlowCronResponse](docs/FlowCronResponse.md)
  - [FlowCronSearchRequest](docs/FlowCronSearchRequest.md)
@@ -2505,11 +2688,15 @@ Class | Method | HTTP request | Description
  - [FlowHuntProductSlug](docs/FlowHuntProductSlug.md)
  - [FlowId](docs/FlowId.md)
  - [FlowInvokeRequest](docs/FlowInvokeRequest.md)
+ - [FlowInvokeResponse](docs/FlowInvokeResponse.md)
+ - [FlowInvokeStatus](docs/FlowInvokeStatus.md)
+ - [FlowInvokeSyncRequest](docs/FlowInvokeSyncRequest.md)
  - [FlowMessageFeedbackRequest](docs/FlowMessageFeedbackRequest.md)
  - [FlowMessageFeedbackResponse](docs/FlowMessageFeedbackResponse.md)
  - [FlowName](docs/FlowName.md)
  - [FlowNode](docs/FlowNode.md)
  - [FlowNodeData](docs/FlowNodeData.md)
+ - [FlowPromptChange](docs/FlowPromptChange.md)
  - [FlowResponse](docs/FlowResponse.md)
  - [FlowSearchRequest](docs/FlowSearchRequest.md)
  - [FlowSessionAgentCotMetadata](docs/FlowSessionAgentCotMetadata.md)
@@ -2553,12 +2740,14 @@ Class | Method | HTTP request | Description
  - [FlowSessionViewResponse](docs/FlowSessionViewResponse.md)
  - [FlowSessionViewSearchRequest](docs/FlowSessionViewSearchRequest.md)
  - [FlowSessionViewUpdateRequest](docs/FlowSessionViewUpdateRequest.md)
+ - [FlowTargetSchema](docs/FlowTargetSchema.md)
  - [FlowType](docs/FlowType.md)
  - [FlowUpdate](docs/FlowUpdate.md)
  - [FlowValidateRequest](docs/FlowValidateRequest.md)
  - [FlowValidationError](docs/FlowValidationError.md)
  - [FlowValidationResponse](docs/FlowValidationResponse.md)
  - [FlowVersionHistoryResponse](docs/FlowVersionHistoryResponse.md)
+ - [FlowVersionPromptChangesResponse](docs/FlowVersionPromptChangesResponse.md)
  - [FreshnessChangesResponse](docs/FreshnessChangesResponse.md)
  - [FreshnessCoverageReasonsSchema](docs/FreshnessCoverageReasonsSchema.md)
  - [FreshnessDaySchema](docs/FreshnessDaySchema.md)
@@ -2575,6 +2764,9 @@ Class | Method | HTTP request | Description
  - [FreshnessSensitivityEvidenceResponse](docs/FreshnessSensitivityEvidenceResponse.md)
  - [FreshnessTimelineResponse](docs/FreshnessTimelineResponse.md)
  - [FreshnessUrlEventSchema](docs/FreshnessUrlEventSchema.md)
+ - [GSCAdvancedPageResponse](docs/GSCAdvancedPageResponse.md)
+ - [GSCAdvancedPointResponse](docs/GSCAdvancedPointResponse.md)
+ - [GSCAdvancedReportResponse](docs/GSCAdvancedReportResponse.md)
  - [GSCBatchIndexingRequest](docs/GSCBatchIndexingRequest.md)
  - [GSCBatchIndexingResponse](docs/GSCBatchIndexingResponse.md)
  - [GSCCountryDeviceRowResponse](docs/GSCCountryDeviceRowResponse.md)
@@ -2596,6 +2788,9 @@ Class | Method | HTTP request | Description
  - [GSCSitemapsResponse](docs/GSCSitemapsResponse.md)
  - [GSCSurface](docs/GSCSurface.md)
  - [GSCURLInspectionRequest](docs/GSCURLInspectionRequest.md)
+ - [GapCompetitorSchema](docs/GapCompetitorSchema.md)
+ - [GapLinkSchema](docs/GapLinkSchema.md)
+ - [GapPageSchema](docs/GapPageSchema.md)
  - [GeneralMCPSubserverCapabilitiesResponse](docs/GeneralMCPSubserverCapabilitiesResponse.md)
  - [GeneralMCPSubserverResponse](docs/GeneralMCPSubserverResponse.md)
  - [GenerateAgentConfigRequest](docs/GenerateAgentConfigRequest.md)
@@ -2607,31 +2802,6 @@ Class | Method | HTTP request | Description
  - [GitLabBranchesResponse](docs/GitLabBranchesResponse.md)
  - [GitLabProjectResponse](docs/GitLabProjectResponse.md)
  - [GitLabProjectsResponse](docs/GitLabProjectsResponse.md)
- - [GoogleAdsActionType](docs/GoogleAdsActionType.md)
- - [GoogleAdsAnalyzeKeywordsRequest](docs/GoogleAdsAnalyzeKeywordsRequest.md)
- - [GoogleAdsCampaignResponse](docs/GoogleAdsCampaignResponse.md)
- - [GoogleAdsCampaignStatus](docs/GoogleAdsCampaignStatus.md)
- - [GoogleAdsCampaignUpdateRequest](docs/GoogleAdsCampaignUpdateRequest.md)
- - [GoogleAdsCampaignsResponse](docs/GoogleAdsCampaignsResponse.md)
- - [GoogleAdsCampaignsSearchRequest](docs/GoogleAdsCampaignsSearchRequest.md)
- - [GoogleAdsCustomerResponse](docs/GoogleAdsCustomerResponse.md)
- - [GoogleAdsCustomerUpdateRequest](docs/GoogleAdsCustomerUpdateRequest.md)
- - [GoogleAdsCustomersResponse](docs/GoogleAdsCustomersResponse.md)
- - [GoogleAdsCustomersSearchRequest](docs/GoogleAdsCustomersSearchRequest.md)
- - [GoogleAdsGroupResponse](docs/GoogleAdsGroupResponse.md)
- - [GoogleAdsGroupStatus](docs/GoogleAdsGroupStatus.md)
- - [GoogleAdsGroupUpdateRequest](docs/GoogleAdsGroupUpdateRequest.md)
- - [GoogleAdsGroupsResponse](docs/GoogleAdsGroupsResponse.md)
- - [GoogleAdsGroupsSearchRequest](docs/GoogleAdsGroupsSearchRequest.md)
- - [GoogleAdsKeywordAddRequest](docs/GoogleAdsKeywordAddRequest.md)
- - [GoogleAdsKeywordRecommendation](docs/GoogleAdsKeywordRecommendation.md)
- - [GoogleAdsKeywordRemoveRequest](docs/GoogleAdsKeywordRemoveRequest.md)
- - [GoogleAdsMatchType](docs/GoogleAdsMatchType.md)
- - [GoogleAdsRecommendation](docs/GoogleAdsRecommendation.md)
- - [GoogleAdsRecommendationConfidence](docs/GoogleAdsRecommendationConfidence.md)
- - [GoogleAdsRecommendationStatus](docs/GoogleAdsRecommendationStatus.md)
- - [GoogleAdsRecommendationType](docs/GoogleAdsRecommendationType.md)
- - [GoogleAdsRecommendationsRequest](docs/GoogleAdsRecommendationsRequest.md)
  - [GoogleAllowedDirectoriesRequest](docs/GoogleAllowedDirectoriesRequest.md)
  - [GoogleAllowedDirectoriesResponse](docs/GoogleAllowedDirectoriesResponse.md)
  - [GoogleCalendarResponse](docs/GoogleCalendarResponse.md)
@@ -2656,11 +2826,13 @@ Class | Method | HTTP request | Description
  - [GoogleSheetResponse](docs/GoogleSheetResponse.md)
  - [GoogleSheetsResponse](docs/GoogleSheetsResponse.md)
  - [GroupingPeriod](docs/GroupingPeriod.md)
+ - [GscHourlyInsight](docs/GscHourlyInsight.md)
  - [HITLRespondRequest](docs/HITLRespondRequest.md)
  - [HTTPValidationError](docs/HTTPValidationError.md)
  - [HubSpotActorIdResponse](docs/HubSpotActorIdResponse.md)
  - [HubSpotActorsResponse](docs/HubSpotActorsResponse.md)
  - [HumanAgentSender](docs/HumanAgentSender.md)
+ - [IdeaSort](docs/IdeaSort.md)
  - [ImageConvertRequest](docs/ImageConvertRequest.md)
  - [ImageInferenceRequest](docs/ImageInferenceRequest.md)
  - [ImageInferenceResponse](docs/ImageInferenceResponse.md)
@@ -2709,7 +2881,10 @@ Class | Method | HTTP request | Description
  - [InferenceUserResponse](docs/InferenceUserResponse.md)
  - [InhouseAttachment](docs/InhouseAttachment.md)
  - [InitialIssueSeed](docs/InitialIssueSeed.md)
+ - [InstagramDayResponse](docs/InstagramDayResponse.md)
+ - [InstagramPeriodResponse](docs/InstagramPeriodResponse.md)
  - [InstagramProfileInformationResponse](docs/InstagramProfileInformationResponse.md)
+ - [IntegrationCallbackCompleteRequest](docs/IntegrationCallbackCompleteRequest.md)
  - [IntegrationCategory](docs/IntegrationCategory.md)
  - [IntegrationDetailResponse](docs/IntegrationDetailResponse.md)
  - [IntegrationFlowResponse](docs/IntegrationFlowResponse.md)
@@ -2717,9 +2892,35 @@ Class | Method | HTTP request | Description
  - [IntegrationResponse](docs/IntegrationResponse.md)
  - [IntegrationSearchRequest](docs/IntegrationSearchRequest.md)
  - [IntegrationSlug](docs/IntegrationSlug.md)
+ - [IntentHourItem](docs/IntentHourItem.md)
+ - [IntentInsight](docs/IntentInsight.md)
+ - [IntentTotal](docs/IntentTotal.md)
  - [InverseGapSort](docs/InverseGapSort.md)
  - [InvisibleWinnerSort](docs/InvisibleWinnerSort.md)
  - [IpaddressFilter](docs/IpaddressFilter.md)
+ - [Issue](docs/Issue.md)
+ - [Issue1](docs/Issue1.md)
+ - [IssueEffort](docs/IssueEffort.md)
+ - [IssueKind](docs/IssueKind.md)
+ - [IssuePriority](docs/IssuePriority.md)
+ - [IssueResolution](docs/IssueResolution.md)
+ - [IssueScanAgent](docs/IssueScanAgent.md)
+ - [IssueScanAgentAccess](docs/IssueScanAgentAccess.md)
+ - [IssueScanBot](docs/IssueScanBot.md)
+ - [IssueScanCheck](docs/IssueScanCheck.md)
+ - [IssueScanCrux](docs/IssueScanCrux.md)
+ - [IssueScanDiscover](docs/IssueScanDiscover.md)
+ - [IssueScanGoogle](docs/IssueScanGoogle.md)
+ - [IssueScanGoogleResult](docs/IssueScanGoogleResult.md)
+ - [IssueScanLabPage](docs/IssueScanLabPage.md)
+ - [IssueScanOrganicResult](docs/IssueScanOrganicResult.md)
+ - [IssueScanPage](docs/IssueScanPage.md)
+ - [IssueScanPages](docs/IssueScanPages.md)
+ - [IssueScanPrompt](docs/IssueScanPrompt.md)
+ - [IssueScanScore](docs/IssueScanScore.md)
+ - [IssueScanScoreParts](docs/IssueScanScoreParts.md)
+ - [IssueScanSpeed](docs/IssueScanSpeed.md)
+ - [IssueStatus](docs/IssueStatus.md)
  - [JiraAssigneeResponse](docs/JiraAssigneeResponse.md)
  - [JiraAssigneesResponse](docs/JiraAssigneesResponse.md)
  - [JiraIssueResponse](docs/JiraIssueResponse.md)
@@ -2730,7 +2931,29 @@ Class | Method | HTTP request | Description
  - [JiraTransitionsResponse](docs/JiraTransitionsResponse.md)
  - [JiraWebhookResponse](docs/JiraWebhookResponse.md)
  - [JiraWebhooksResponse](docs/JiraWebhooksResponse.md)
+ - [KeywordIdeaRow](docs/KeywordIdeaRow.md)
+ - [KeywordIdeasPage](docs/KeywordIdeasPage.md)
+ - [KeywordIdeasRequest](docs/KeywordIdeasRequest.md)
+ - [KeywordListAddRequest](docs/KeywordListAddRequest.md)
+ - [KeywordListCreateRequest](docs/KeywordListCreateRequest.md)
+ - [KeywordListDetailResponse](docs/KeywordListDetailResponse.md)
+ - [KeywordListRemoveRequest](docs/KeywordListRemoveRequest.md)
+ - [KeywordListSummaryResponse](docs/KeywordListSummaryResponse.md)
+ - [KeywordListUpdateRequest](docs/KeywordListUpdateRequest.md)
+ - [KeywordListsResponse](docs/KeywordListsResponse.md)
+ - [KeywordMonthlySearch](docs/KeywordMonthlySearch.md)
  - [KeywordPagePairSort](docs/KeywordPagePairSort.md)
+ - [KeywordResearchHistoryResponse](docs/KeywordResearchHistoryResponse.md)
+ - [KeywordResearchResultResponse](docs/KeywordResearchResultResponse.md)
+ - [KeywordResearchRow](docs/KeywordResearchRow.md)
+ - [KeywordResearchSearchRequest](docs/KeywordResearchSearchRequest.md)
+ - [KeywordResearchSearchSummaryResponse](docs/KeywordResearchSearchSummaryResponse.md)
+ - [KeywordResearchSource](docs/KeywordResearchSource.md)
+ - [KeywordRevenueInsight](docs/KeywordRevenueInsight.md)
+ - [KeywordRevenueItem](docs/KeywordRevenueItem.md)
+ - [KeywordSeedSuggestions](docs/KeywordSeedSuggestions.md)
+ - [KeywordSeedSuggestionsRequest](docs/KeywordSeedSuggestionsRequest.md)
+ - [LagBucketItem](docs/LagBucketItem.md)
  - [LangfuseRequest](docs/LangfuseRequest.md)
  - [LastMessageAtFilter](docs/LastMessageAtFilter.md)
  - [LighthouseAudit](docs/LighthouseAudit.md)
@@ -2747,17 +2970,49 @@ Class | Method | HTTP request | Description
  - [LighthouseResourceType](docs/LighthouseResourceType.md)
  - [LighthouseResources](docs/LighthouseResources.md)
  - [Limit](docs/Limit.md)
+ - [LinkAiCitationsSchema](docs/LinkAiCitationsSchema.md)
  - [LinkBuildingSettingsResponse](docs/LinkBuildingSettingsResponse.md)
  - [LinkBuildingSettingsUpdateRequest](docs/LinkBuildingSettingsUpdateRequest.md)
+ - [LinkClusterSchema](docs/LinkClusterSchema.md)
+ - [LinkContentMatchSchema](docs/LinkContentMatchSchema.md)
+ - [LinkDemandEvidence](docs/LinkDemandEvidence.md)
+ - [LinkDemandPlannerProvenance](docs/LinkDemandPlannerProvenance.md)
+ - [LinkDomainPriceInput](docs/LinkDomainPriceInput.md)
+ - [LinkImpactLinkSchema](docs/LinkImpactLinkSchema.md)
+ - [LinkImpactPointSchema](docs/LinkImpactPointSchema.md)
  - [LinkKeywordMatch](docs/LinkKeywordMatch.md)
  - [LinkLocalesResponse](docs/LinkLocalesResponse.md)
+ - [LinkOfferAnalysisResponse](docs/LinkOfferAnalysisResponse.md)
+ - [LinkOfferEvaluationResponse](docs/LinkOfferEvaluationResponse.md)
+ - [LinkOfferRequest](docs/LinkOfferRequest.md)
+ - [LinkPageLabelsSchema](docs/LinkPageLabelsSchema.md)
+ - [LinkPageRefreshRequest](docs/LinkPageRefreshRequest.md)
+ - [LinkPageRefreshResponse](docs/LinkPageRefreshResponse.md)
+ - [LinkPartnerCreateRequest](docs/LinkPartnerCreateRequest.md)
+ - [LinkPartnerCurrenciesResponse](docs/LinkPartnerCurrenciesResponse.md)
+ - [LinkPartnerDomainsAppendRequest](docs/LinkPartnerDomainsAppendRequest.md)
+ - [LinkPartnerEconomicsSchema](docs/LinkPartnerEconomicsSchema.md)
+ - [LinkPartnerListResponse](docs/LinkPartnerListResponse.md)
+ - [LinkPartnerOfferedDomainSchema](docs/LinkPartnerOfferedDomainSchema.md)
+ - [LinkPartnerSchema](docs/LinkPartnerSchema.md)
+ - [LinkPartnerSpendSchema](docs/LinkPartnerSpendSchema.md)
+ - [LinkPartnerStage](docs/LinkPartnerStage.md)
+ - [LinkPartnerUpdateRequest](docs/LinkPartnerUpdateRequest.md)
+ - [LinkPartnerUpdateRequestDomainPricesValue](docs/LinkPartnerUpdateRequestDomainPricesValue.md)
  - [LinkPlacementListResponse](docs/LinkPlacementListResponse.md)
  - [LinkPlacementSchema](docs/LinkPlacementSchema.md)
+ - [LinkPlacementSort](docs/LinkPlacementSort.md)
  - [LinkPolicySchema](docs/LinkPolicySchema.md)
  - [LinkPreviewMatchSchema](docs/LinkPreviewMatchSchema.md)
  - [LinkPreviewResponse](docs/LinkPreviewResponse.md)
+ - [LinkProspectAddRequest](docs/LinkProspectAddRequest.md)
+ - [LinkProspectAddResponse](docs/LinkProspectAddResponse.md)
+ - [LinkPublicProfileCreateRequest](docs/LinkPublicProfileCreateRequest.md)
+ - [LinkPublicProfileResponse](docs/LinkPublicProfileResponse.md)
  - [LinkRelevance](docs/LinkRelevance.md)
  - [LinkResourceType](docs/LinkResourceType.md)
+ - [LinkRiskReasonSchema](docs/LinkRiskReasonSchema.md)
+ - [LinkRiskSchema](docs/LinkRiskSchema.md)
  - [LinkRuleBulkFilter](docs/LinkRuleBulkFilter.md)
  - [LinkRuleBulkIdsRequest](docs/LinkRuleBulkIdsRequest.md)
  - [LinkRuleBulkLocaleRequest](docs/LinkRuleBulkLocaleRequest.md)
@@ -2776,11 +3031,21 @@ Class | Method | HTTP request | Description
  - [LinkRunListResponse](docs/LinkRunListResponse.md)
  - [LinkRunSchema](docs/LinkRunSchema.md)
  - [LinkRunSort](docs/LinkRunSort.md)
+ - [LinkSiteSummarySchema](docs/LinkSiteSummarySchema.md)
  - [LinkSuggestionBulkEnabledRequest](docs/LinkSuggestionBulkEnabledRequest.md)
  - [LinkSuggestionBulkFilter](docs/LinkSuggestionBulkFilter.md)
  - [LinkSuggestionBulkResultResponse](docs/LinkSuggestionBulkResultResponse.md)
  - [LinkSuggestionListResponse](docs/LinkSuggestionListResponse.md)
- - [LinkSuggestionSchema](docs/LinkSuggestionSchema.md)
+ - [LinkSuggestionSort](docs/LinkSuggestionSort.md)
+ - [LinkTargetAnchorMixResponse](docs/LinkTargetAnchorMixResponse.md)
+ - [LinkTargetCandidateSchema](docs/LinkTargetCandidateSchema.md)
+ - [LinkTargetCandidatesResponse](docs/LinkTargetCandidatesResponse.md)
+ - [LinkTargetCreateRequest](docs/LinkTargetCreateRequest.md)
+ - [LinkTargetImpactResponse](docs/LinkTargetImpactResponse.md)
+ - [LinkTargetListResponse](docs/LinkTargetListResponse.md)
+ - [LinkTargetPriority](docs/LinkTargetPriority.md)
+ - [LinkTargetSchema](docs/LinkTargetSchema.md)
+ - [LinkTargetUpdateRequest](docs/LinkTargetUpdateRequest.md)
  - [LinkedInAudienceResponse](docs/LinkedInAudienceResponse.md)
  - [LinkedInAudienceRowResponse](docs/LinkedInAudienceRowResponse.md)
  - [LinkedInAudienceTotalsResponse](docs/LinkedInAudienceTotalsResponse.md)
@@ -2830,12 +3095,22 @@ Class | Method | HTTP request | Description
  - [LlmsReviewReportResponse](docs/LlmsReviewReportResponse.md)
  - [LlmsReviewReprocessResponse](docs/LlmsReviewReprocessResponse.md)
  - [LlmsTxtActivitySchema](docs/LlmsTxtActivitySchema.md)
+ - [LocalResultBrandMention](docs/LocalResultBrandMention.md)
+ - [LocalResultCollector](docs/LocalResultCollector.md)
+ - [LocalResultCompetitorMention](docs/LocalResultCompetitorMention.md)
+ - [LocalResultDomainMention](docs/LocalResultDomainMention.md)
+ - [LocalResultEngine](docs/LocalResultEngine.md)
+ - [LocalResultItem](docs/LocalResultItem.md)
+ - [LocalResultSource](docs/LocalResultSource.md)
+ - [LocalResultStatus](docs/LocalResultStatus.md)
  - [LogEntryLevel](docs/LogEntryLevel.md)
  - [LogEntryType](docs/LogEntryType.md)
  - [LogResponse](docs/LogResponse.md)
  - [LogsSearchRequest](docs/LogsSearchRequest.md)
  - [LosingPageOverviewResponse](docs/LosingPageOverviewResponse.md)
  - [LosingPagesOverviewResponse](docs/LosingPagesOverviewResponse.md)
+ - [LostLinkSchema](docs/LostLinkSchema.md)
+ - [LostLinksResponse](docs/LostLinksResponse.md)
  - [MCPCapabilityBinding](docs/MCPCapabilityBinding.md)
  - [MCPConnectorAuthPayload](docs/MCPConnectorAuthPayload.md)
  - [MCPConnectorCreateRequest](docs/MCPConnectorCreateRequest.md)
@@ -2960,10 +3235,14 @@ Class | Method | HTTP request | Description
  - [NearestRivalSchema](docs/NearestRivalSchema.md)
  - [NegativeFeedback](docs/NegativeFeedback.md)
  - [NetDeltaPercent](docs/NetDeltaPercent.md)
+ - [NetworkDomainSchema](docs/NetworkDomainSchema.md)
+ - [NetworkLinkSchema](docs/NetworkLinkSchema.md)
  - [NewCustomerAcquisitionResponse](docs/NewCustomerAcquisitionResponse.md)
  - [NewCustomerCacDayResponse](docs/NewCustomerCacDayResponse.md)
  - [NewCustomerCacResponse](docs/NewCustomerCacResponse.md)
  - [NewPageCandidateResponse](docs/NewPageCandidateResponse.md)
+ - [NewPageItem](docs/NewPageItem.md)
+ - [NewPagesInsight](docs/NewPagesInsight.md)
  - [NodeDetailRequest](docs/NodeDetailRequest.md)
  - [NodeUpdateRequest](docs/NodeUpdateRequest.md)
  - [NonCanonicalWithImpressionsSchema](docs/NonCanonicalWithImpressionsSchema.md)
@@ -2980,6 +3259,7 @@ Class | Method | HTTP request | Description
  - [OllamaListModelsRequest](docs/OllamaListModelsRequest.md)
  - [OllamaListModelsResponse](docs/OllamaListModelsResponse.md)
  - [OnboardingPrimaryGoal](docs/OnboardingPrimaryGoal.md)
+ - [OnboardingProfileRequest](docs/OnboardingProfileRequest.md)
  - [OnboardingStateResponse](docs/OnboardingStateResponse.md)
  - [OpportunityDateRange](docs/OpportunityDateRange.md)
  - [OpportunityTypeSummary](docs/OpportunityTypeSummary.md)
@@ -3004,10 +3284,16 @@ Class | Method | HTTP request | Description
  - [Pagination](docs/Pagination.md)
  - [PaidBreakdownSort](docs/PaidBreakdownSort.md)
  - [PaidGapsSort](docs/PaidGapsSort.md)
+ - [PaidHourItem](docs/PaidHourItem.md)
+ - [PaidInsight](docs/PaidInsight.md)
  - [PaidKeywordPagePairSort](docs/PaidKeywordPagePairSort.md)
  - [PaidKeywordSort](docs/PaidKeywordSort.md)
+ - [PaidPoint](docs/PaidPoint.md)
  - [PaidSearchTermSort](docs/PaidSearchTermSort.md)
  - [ParetoBasis](docs/ParetoBasis.md)
+ - [PartnerNetworkLinkSchema](docs/PartnerNetworkLinkSchema.md)
+ - [PartnerNetworkResponse](docs/PartnerNetworkResponse.md)
+ - [PartnerRefSchema](docs/PartnerRefSchema.md)
  - [PausedReason](docs/PausedReason.md)
  - [PaymentFeePct](docs/PaymentFeePct.md)
  - [PaymentMethodKind](docs/PaymentMethodKind.md)
@@ -3016,6 +3302,14 @@ Class | Method | HTTP request | Description
  - [PhotoAIEffectResponse](docs/PhotoAIEffectResponse.md)
  - [PhotoAIStyleResponse](docs/PhotoAIStyleResponse.md)
  - [PhotoAITemplateResponse](docs/PhotoAITemplateResponse.md)
+ - [PlannerConnectionState](docs/PlannerConnectionState.md)
+ - [PlannerKeywordMetrics](docs/PlannerKeywordMetrics.md)
+ - [PlannerMonth](docs/PlannerMonth.md)
+ - [PlannerNetwork](docs/PlannerNetwork.md)
+ - [PlannerProvenance](docs/PlannerProvenance.md)
+ - [PlannerStatus](docs/PlannerStatus.md)
+ - [PlannerTargetingEcho](docs/PlannerTargetingEcho.md)
+ - [PlannerUsage](docs/PlannerUsage.md)
  - [PointerType](docs/PointerType.md)
  - [PollImprovedPromptRequest](docs/PollImprovedPromptRequest.md)
  - [PositionMoverCauseResponse](docs/PositionMoverCauseResponse.md)
@@ -3073,6 +3367,9 @@ Class | Method | HTTP request | Description
  - [PromptCoverageRecomputeResponse](docs/PromptCoverageRecomputeResponse.md)
  - [PromptCoverageResponse](docs/PromptCoverageResponse.md)
  - [PromptCreateRequest](docs/PromptCreateRequest.md)
+ - [PromptKeywordResearch](docs/PromptKeywordResearch.md)
+ - [PromptKeywordResearchQuery](docs/PromptKeywordResearchQuery.md)
+ - [PromptKeywordResearchView](docs/PromptKeywordResearchView.md)
  - [PromptOptimizerRequest](docs/PromptOptimizerRequest.md)
  - [PromptOwnerCandidateComparisonPageResponse](docs/PromptOwnerCandidateComparisonPageResponse.md)
  - [PromptOwnerCandidateComparisonResponse](docs/PromptOwnerCandidateComparisonResponse.md)
@@ -3082,10 +3379,12 @@ Class | Method | HTTP request | Description
  - [PromptOwnerKeywordEvidenceResponse](docs/PromptOwnerKeywordEvidenceResponse.md)
  - [PromptOwnerResponse](docs/PromptOwnerResponse.md)
  - [PromptRefSchema](docs/PromptRefSchema.md)
+ - [PromptResearchStatus](docs/PromptResearchStatus.md)
  - [PromptResponse](docs/PromptResponse.md)
  - [PromptSearchRequest](docs/PromptSearchRequest.md)
  - [PromptUpdateRequest](docs/PromptUpdateRequest.md)
  - [ProviderVisibilitySchema](docs/ProviderVisibilitySchema.md)
+ - [PublicBrandingResponse](docs/PublicBrandingResponse.md)
  - [PublicStatusIncidentSchema](docs/PublicStatusIncidentSchema.md)
  - [PublicStatusMonitorSchema](docs/PublicStatusMonitorSchema.md)
  - [PublicStatusPageResponse](docs/PublicStatusPageResponse.md)
@@ -3094,6 +3393,9 @@ Class | Method | HTTP request | Description
  - [QuadrantScope](docs/QuadrantScope.md)
  - [QuadrantVisibilityAxis](docs/QuadrantVisibilityAxis.md)
  - [QueryCoverageSort](docs/QueryCoverageSort.md)
+ - [QueryDemandRequest](docs/QueryDemandRequest.md)
+ - [QueryDemandResult](docs/QueryDemandResult.md)
+ - [QueryDemandRow](docs/QueryDemandRow.md)
  - [QuerySimilarityRequest](docs/QuerySimilarityRequest.md)
  - [QuerySimilarityTaskRequest](docs/QuerySimilarityTaskRequest.md)
  - [QueueCancelledResponse](docs/QueueCancelledResponse.md)
@@ -3101,7 +3403,9 @@ Class | Method | HTTP request | Description
  - [QueuedItemResponse](docs/QueuedItemResponse.md)
  - [RangeFilter](docs/RangeFilter.md)
  - [RankedOpportunity](docs/RankedOpportunity.md)
+ - [RankingSwingItem](docs/RankingSwingItem.md)
  - [RankingsEngineResponse](docs/RankingsEngineResponse.md)
+ - [RankingsInsight](docs/RankingsInsight.md)
  - [RankingsLicenseResponse](docs/RankingsLicenseResponse.md)
  - [RankingsMetaResponse](docs/RankingsMetaResponse.md)
  - [RankingsReportInfoResponse](docs/RankingsReportInfoResponse.md)
@@ -3117,6 +3421,8 @@ Class | Method | HTTP request | Description
  - [ReportScheduleFrequency](docs/ReportScheduleFrequency.md)
  - [RequiredIntegration](docs/RequiredIntegration.md)
  - [ResponseCurvePoint](docs/ResponseCurvePoint.md)
+ - [ResponseGetGscHourlyInsight](docs/ResponseGetGscHourlyInsight.md)
+ - [RevenueShare](docs/RevenueShare.md)
  - [RobotsAnalysisSchema](docs/RobotsAnalysisSchema.md)
  - [RobotsBotConflictSchema](docs/RobotsBotConflictSchema.md)
  - [RobotsBotSchema](docs/RobotsBotSchema.md)
@@ -3192,22 +3498,8 @@ Class | Method | HTTP request | Description
  - [SendSummaryResponse](docs/SendSummaryResponse.md)
  - [SequenceStepRequest](docs/SequenceStepRequest.md)
  - [SequenceStepResponse](docs/SequenceStepResponse.md)
- - [SerpClusterAddQueryRequest](docs/SerpClusterAddQueryRequest.md)
- - [SerpClusterAddQueryRequests](docs/SerpClusterAddQueryRequests.md)
- - [SerpClusterBestGroupsRequest](docs/SerpClusterBestGroupsRequest.md)
- - [SerpClusterGroupIntersectionsRequest](docs/SerpClusterGroupIntersectionsRequest.md)
- - [SerpClusterGroupSearchRequest](docs/SerpClusterGroupSearchRequest.md)
- - [SerpClusterGroupSubClustersRequest](docs/SerpClusterGroupSubClustersRequest.md)
- - [SerpClusterKeywordIntersectionsRequest](docs/SerpClusterKeywordIntersectionsRequest.md)
- - [SerpClusterKeywordResponse](docs/SerpClusterKeywordResponse.md)
- - [SerpGroupIntersection](docs/SerpGroupIntersection.md)
- - [SerpKeyword](docs/SerpKeyword.md)
- - [SerpKeywordRelation](docs/SerpKeywordRelation.md)
- - [SerpQueryRequest](docs/SerpQueryRequest.md)
- - [SerpSearchEngineType](docs/SerpSearchEngineType.md)
  - [SerpSearchRequest](docs/SerpSearchRequest.md)
  - [SerpSearchRequests](docs/SerpSearchRequests.md)
- - [SerpSubclusterKeywordsResponse](docs/SerpSubclusterKeywordsResponse.md)
  - [SerpVolumeRequest](docs/SerpVolumeRequest.md)
  - [SessionChartsRequest](docs/SessionChartsRequest.md)
  - [SessionChartsRequestPagination](docs/SessionChartsRequestPagination.md)
@@ -3236,6 +3528,8 @@ Class | Method | HTTP request | Description
  - [SiteAuditLinkPointSchema](docs/SiteAuditLinkPointSchema.md)
  - [SiteAuditLinkSchema](docs/SiteAuditLinkSchema.md)
  - [SiteAuditLinksResponse](docs/SiteAuditLinksResponse.md)
+ - [SiteAuditLivePageSchema](docs/SiteAuditLivePageSchema.md)
+ - [SiteAuditLiveResponse](docs/SiteAuditLiveResponse.md)
  - [SiteAuditOutboundDomainSchema](docs/SiteAuditOutboundDomainSchema.md)
  - [SiteAuditOutboundDomainsResponse](docs/SiteAuditOutboundDomainsResponse.md)
  - [SiteAuditOverviewResponse](docs/SiteAuditOverviewResponse.md)
@@ -3277,12 +3571,12 @@ Class | Method | HTTP request | Description
  - [SiteHealthSitemapSchema](docs/SiteHealthSitemapSchema.md)
  - [SiteHealthSitemapSectionSchema](docs/SiteHealthSitemapSectionSchema.md)
  - [SiteOperatorPolarity](docs/SiteOperatorPolarity.md)
+ - [SitemapTreeNode](docs/SitemapTreeNode.md)
  - [SlaTargetPct](docs/SlaTargetPct.md)
  - [SlackChannelResponse](docs/SlackChannelResponse.md)
  - [SlackWorkspaceResponse](docs/SlackWorkspaceResponse.md)
  - [SmtpEncryption](docs/SmtpEncryption.md)
  - [SortDirection](docs/SortDirection.md)
- - [SortOrder](docs/SortOrder.md)
  - [Source](docs/Source.md)
  - [SourceMetricsState](docs/SourceMetricsState.md)
  - [SourceOverviewResponse](docs/SourceOverviewResponse.md)
@@ -3303,8 +3597,11 @@ Class | Method | HTTP request | Description
  - [SubscriptionPlan](docs/SubscriptionPlan.md)
  - [SuggestionResponse](docs/SuggestionResponse.md)
  - [SuggestionStatus](docs/SuggestionStatus.md)
+ - [SummedValue](docs/SummedValue.md)
+ - [SwapShareSchema](docs/SwapShareSchema.md)
  - [SystemMessageMetadata](docs/SystemMessageMetadata.md)
  - [TagCreateRequest](docs/TagCreateRequest.md)
+ - [TagFilter](docs/TagFilter.md)
  - [TagResponse](docs/TagResponse.md)
  - [TagSearchRequest](docs/TagSearchRequest.md)
  - [TagUpdateRequest](docs/TagUpdateRequest.md)
@@ -3321,24 +3618,8 @@ Class | Method | HTTP request | Description
  - [ToolCallFeedbackResponse](docs/ToolCallFeedbackResponse.md)
  - [ToolFeedback](docs/ToolFeedback.md)
  - [TotalFeedback](docs/TotalFeedback.md)
- - [TrackingClickIdNames](docs/TrackingClickIdNames.md)
- - [TrackingEventCreateRequest](docs/TrackingEventCreateRequest.md)
- - [TrackingEventCreateRequests](docs/TrackingEventCreateRequests.md)
- - [TrackingEventData](docs/TrackingEventData.md)
- - [TrackingEventResponse](docs/TrackingEventResponse.md)
- - [TrackingEventSearchRequest](docs/TrackingEventSearchRequest.md)
- - [TrackingEventsResponse](docs/TrackingEventsResponse.md)
- - [TrackingLinkCreateRequest](docs/TrackingLinkCreateRequest.md)
- - [TrackingLinkResponse](docs/TrackingLinkResponse.md)
- - [TrackingLinkSearchRequest](docs/TrackingLinkSearchRequest.md)
- - [TrackingLinksCreateRequest](docs/TrackingLinksCreateRequest.md)
- - [TrackingLinksResponse](docs/TrackingLinksResponse.md)
- - [TrackingSourceCreateRequest](docs/TrackingSourceCreateRequest.md)
- - [TrackingSourceResponse](docs/TrackingSourceResponse.md)
- - [TrackingSourceSearchRequest](docs/TrackingSourceSearchRequest.md)
- - [TrackingSourceTypes](docs/TrackingSourceTypes.md)
- - [TrackingSourcesResponse](docs/TrackingSourcesResponse.md)
  - [TradeOutcome](docs/TradeOutcome.md)
+ - [TrafficPoint](docs/TrafficPoint.md)
  - [TrailingSlashStyle](docs/TrailingSlashStyle.md)
  - [TransactionType](docs/TransactionType.md)
  - [TranscriptTaskRequest](docs/TranscriptTaskRequest.md)
@@ -3416,6 +3697,8 @@ Class | Method | HTTP request | Description
  - [WebMcpToolSchema](docs/WebMcpToolSchema.md)
  - [WebVitalsSensitivityMetricResponse](docs/WebVitalsSensitivityMetricResponse.md)
  - [WebVitalsSensitivityResponse](docs/WebVitalsSensitivityResponse.md)
+ - [WebhookTriggerRotateRequest](docs/WebhookTriggerRotateRequest.md)
+ - [WebhookTriggerUrlResponse](docs/WebhookTriggerUrlResponse.md)
  - [WindowMeasurementSchema](docs/WindowMeasurementSchema.md)
  - [WindowPreset](docs/WindowPreset.md)
  - [WindowStatus](docs/WindowStatus.md)
@@ -3428,6 +3711,9 @@ Class | Method | HTTP request | Description
  - [WorkspaceCreateRequest](docs/WorkspaceCreateRequest.md)
  - [WorkspaceCreditAlertThresholdRequest](docs/WorkspaceCreditAlertThresholdRequest.md)
  - [WorkspaceCreditLimitRequest](docs/WorkspaceCreditLimitRequest.md)
+ - [WorkspaceInvitationAcceptResponse](docs/WorkspaceInvitationAcceptResponse.md)
+ - [WorkspaceInvitationKind](docs/WorkspaceInvitationKind.md)
+ - [WorkspaceInvitationResponse](docs/WorkspaceInvitationResponse.md)
  - [WorkspaceModelBulkDeleteRequest](docs/WorkspaceModelBulkDeleteRequest.md)
  - [WorkspaceModelConfigEntry](docs/WorkspaceModelConfigEntry.md)
  - [WorkspaceModelCreateRequest](docs/WorkspaceModelCreateRequest.md)

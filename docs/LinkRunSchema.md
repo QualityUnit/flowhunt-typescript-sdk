@@ -15,6 +15,11 @@ Name | Type | Description | Notes
 **links_added** | **number** |  | [default to undefined]
 **links_removed** | **number** |  | [default to undefined]
 **failed** | **number** |  | [default to undefined]
+**snapshot_id** | **string** |  | [optional] [default to undefined]
+**processed** | **number** |  | [optional] [default to 0]
+**skipped** | **number** |  | [optional] [default to 0]
+**zero_matches** | **number** |  | [optional] [default to 0]
+**truncated** | **number** |  | [optional] [default to 0]
 **error** | **string** |  | [optional] [default to undefined]
 **page_source** | **string** |  | [optional] [default to undefined]
 **started_at** | **string** |  | [default to undefined]
@@ -35,6 +40,11 @@ const instance: LinkRunSchema = {
     links_added,
     links_removed,
     failed,
+    snapshot_id,
+    processed,
+    skipped,
+    zero_matches,
+    truncated,
     error,
     page_source,
     started_at,

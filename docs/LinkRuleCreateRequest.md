@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **destination_url** | **string** |  | [default to undefined]
 **priority** | **number** |  | [optional] [default to undefined]
 **locale** | **string** |  | [optional] [default to undefined]
+**url_pattern** | **string** |  | [optional] [default to undefined]
 **case_sensitive** | **boolean** |  | [optional] [default to false]
 **tag_id** | **string** |  | [optional] [default to undefined]
 
@@ -23,6 +24,7 @@ const instance: LinkRuleCreateRequest = {
     destination_url,
     priority,
     locale,
+    url_pattern,
     case_sensitive,
     tag_id,
 };

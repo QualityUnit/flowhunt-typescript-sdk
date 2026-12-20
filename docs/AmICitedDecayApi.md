@@ -34,7 +34,7 @@ let direction: DecayDirection; // (optional) (default to undefined)
 let minImpressions: number; // (optional) (default to 100)
 let minAbsDeltaClicks: number; // (optional) (default to 0)
 let sortBy: DecaySort; // (optional) (default to undefined)
-let sortOrder: SortOrder; // (optional) (default to undefined)
+let sortOrder: AppDomainAmicitedKeywordWarehouseModelsSortOrder; // (optional) (default to undefined)
 let offset: number; // (optional) (default to 0)
 let limit: number; // (optional) (default to 50)
 
@@ -73,7 +73,7 @@ const { status, data } = await apiInstance.getDecayAttribution(
 | **minImpressions** | [**number**] |  | (optional) defaults to 100|
 | **minAbsDeltaClicks** | [**number**] |  | (optional) defaults to 0|
 | **sortBy** | **DecaySort** |  | (optional) defaults to undefined|
-| **sortOrder** | **SortOrder** |  | (optional) defaults to undefined|
+| **sortOrder** | **AppDomainAmicitedKeywordWarehouseModelsSortOrder** |  | (optional) defaults to undefined|
 | **offset** | [**number**] |  | (optional) defaults to 0|
 | **limit** | [**number**] |  | (optional) defaults to 50|
 

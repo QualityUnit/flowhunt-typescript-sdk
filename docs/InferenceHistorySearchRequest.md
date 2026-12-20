@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **to_date** | **string** |  | [optional] [default to undefined]
 **limit** | **number** | The number of results to return | [optional] [default to 10]
 **search_after** | [**Array&lt;InferenceHistorySearchRequestSearchAfterInner&gt;**](InferenceHistorySearchRequestSearchAfterInner.md) |  | [optional] [default to undefined]
-**base_model** | [**BaseFoundationModel**](BaseFoundationModel.md) |  | [optional] [default to undefined]
+**base_model** | [**BaseModel**](BaseModel.md) |  | [optional] [default to undefined]
 **style** | **string** |  | [optional] [default to undefined]
 **effect** | **string** |  | [optional] [default to undefined]
 **aspect_ratio** | [**AspecRatio**](AspecRatio.md) |  | [optional] [default to undefined]

@@ -111,7 +111,7 @@ let status: string; // (optional) (default to undefined)
 let minSpendMicros: number; // (optional) (default to 0)
 let search: string; // (optional) (default to undefined)
 let sortBy: PaidBreakdownSort; // (optional) (default to undefined)
-let sortOrder: SortOrder; // (optional) (default to undefined)
+let sortOrder: AppDomainAmicitedKeywordWarehouseModelsSortOrder; // (optional) (default to undefined)
 let offset: number; // (optional) (default to 0)
 let limit: number; // (optional) (default to 50)
 
@@ -152,7 +152,7 @@ const { status, data } = await apiInstance.getBingPpcCountries(
 | **minSpendMicros** | [**number**] |  | (optional) defaults to 0|
 | **search** | [**string**] |  | (optional) defaults to undefined|
 | **sortBy** | **PaidBreakdownSort** |  | (optional) defaults to undefined|
-| **sortOrder** | **SortOrder** |  | (optional) defaults to undefined|
+| **sortOrder** | **AppDomainAmicitedKeywordWarehouseModelsSortOrder** |  | (optional) defaults to undefined|
 | **offset** | [**number**] |  | (optional) defaults to 0|
 | **limit** | [**number**] |  | (optional) defaults to 50|
 
@@ -208,7 +208,7 @@ let status: string; // (optional) (default to undefined)
 let minSpendMicros: number; // (optional) (default to 0)
 let search: string; // (optional) (default to undefined)
 let sortBy: PaidBreakdownSort; // (optional) (default to undefined)
-let sortOrder: SortOrder; // (optional) (default to undefined)
+let sortOrder: AppDomainAmicitedKeywordWarehouseModelsSortOrder; // (optional) (default to undefined)
 let offset: number; // (optional) (default to 0)
 let limit: number; // (optional) (default to 50)
 
@@ -249,7 +249,7 @@ const { status, data } = await apiInstance.getBingPpcDevices(
 | **minSpendMicros** | [**number**] |  | (optional) defaults to 0|
 | **search** | [**string**] |  | (optional) defaults to undefined|
 | **sortBy** | **PaidBreakdownSort** |  | (optional) defaults to undefined|
-| **sortOrder** | **SortOrder** |  | (optional) defaults to undefined|
+| **sortOrder** | **AppDomainAmicitedKeywordWarehouseModelsSortOrder** |  | (optional) defaults to undefined|
 | **offset** | [**number**] |  | (optional) defaults to 0|
 | **limit** | [**number**] |  | (optional) defaults to 50|
 
@@ -381,7 +381,7 @@ let status: string; // (optional) (default to undefined)
 let minSpendMicros: number; // (optional) (default to 0)
 let search: string; // (optional) (default to undefined)
 let sortBy: PaidKeywordSort; // (optional) (default to undefined)
-let sortOrder: SortOrder; // (optional) (default to undefined)
+let sortOrder: AppDomainAmicitedKeywordWarehouseModelsSortOrder; // (optional) (default to undefined)
 let offset: number; // (optional) (default to 0)
 let limit: number; // (optional) (default to 50)
 
@@ -422,7 +422,7 @@ const { status, data } = await apiInstance.getBingPpcKeywords(
 | **minSpendMicros** | [**number**] |  | (optional) defaults to 0|
 | **search** | [**string**] |  | (optional) defaults to undefined|
 | **sortBy** | **PaidKeywordSort** |  | (optional) defaults to undefined|
-| **sortOrder** | **SortOrder** |  | (optional) defaults to undefined|
+| **sortOrder** | **AppDomainAmicitedKeywordWarehouseModelsSortOrder** |  | (optional) defaults to undefined|
 | **offset** | [**number**] |  | (optional) defaults to 0|
 | **limit** | [**number**] |  | (optional) defaults to 50|
 
@@ -544,7 +544,7 @@ let comparisonStartDate: string; // (optional) (default to undefined)
 let comparisonEndDate: string; // (optional) (default to undefined)
 let search: string; // (optional) (default to undefined)
 let sortBy: PaidSearchTermSort; // (optional) (default to undefined)
-let sortOrder: SortOrder; // (optional) (default to undefined)
+let sortOrder: AppDomainAmicitedKeywordWarehouseModelsSortOrder; // (optional) (default to undefined)
 let offset: number; // (optional) (default to 0)
 let limit: number; // (optional) (default to 50)
 
@@ -577,7 +577,7 @@ const { status, data } = await apiInstance.getBingPpcSearchTerms(
 | **comparisonEndDate** | [**string**] |  | (optional) defaults to undefined|
 | **search** | [**string**] |  | (optional) defaults to undefined|
 | **sortBy** | **PaidSearchTermSort** |  | (optional) defaults to undefined|
-| **sortOrder** | **SortOrder** |  | (optional) defaults to undefined|
+| **sortOrder** | **AppDomainAmicitedKeywordWarehouseModelsSortOrder** |  | (optional) defaults to undefined|
 | **offset** | [**number**] |  | (optional) defaults to 0|
 | **limit** | [**number**] |  | (optional) defaults to 50|
 

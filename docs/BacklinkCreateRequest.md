@@ -12,6 +12,10 @@ Name | Type | Description | Notes
 **check_interval_seconds** | **number** |  | [optional] [default to undefined]
 **link_created_at** | **string** |  | [optional] [default to undefined]
 **render_with_browser** | **boolean** | Fetch the source page in a real browser so links added by JavaScript are seen. Costs more credits per check. | [optional] [default to false]
+**partner_id** | **string** |  | [optional] [default to undefined]
+**owner_user_id** | **string** |  | [optional] [default to undefined]
+**cost_amount** | **number** |  | [optional] [default to undefined]
+**cost_currency** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -25,6 +29,10 @@ const instance: BacklinkCreateRequest = {
     check_interval_seconds,
     link_created_at,
     render_with_browser,
+    partner_id,
+    owner_user_id,
+    cost_amount,
+    cost_currency,
 };
 ```
 

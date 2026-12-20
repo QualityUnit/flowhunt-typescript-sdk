@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **ads** | [**Array&lt;AmICitedResponseAd&gt;**](AmICitedResponseAd.md) |  | [optional] [default to undefined]
 **products** | [**Array&lt;AmICitedResponseProduct&gt;**](AmICitedResponseProduct.md) |  | [optional] [default to undefined]
 **serp_features** | [**AmICitedSerpFeatures**](AmICitedSerpFeatures.md) |  | [optional] [default to undefined]
+**collector** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -37,6 +38,7 @@ const instance: AmICitedPromptDetailResponseEntry = {
     ads,
     products,
     serp_features,
+    collector,
 };
 ```
 

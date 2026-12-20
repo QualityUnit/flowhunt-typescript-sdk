@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **integration_id** | **string** |  | [default to undefined]
 **external_account_id** | **string** |  | [optional] [default to undefined]
+**external_account_ids** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 **external_property** | **string** |  | [optional] [default to undefined]
 **lookback_days** | **number** |  | [optional] [default to undefined]
 
@@ -19,6 +20,7 @@ import { AmICitedImportQuoteRequest } from 'flowhunt';
 const instance: AmICitedImportQuoteRequest = {
     integration_id,
     external_account_id,
+    external_account_ids,
     external_property,
     lookback_days,
 };

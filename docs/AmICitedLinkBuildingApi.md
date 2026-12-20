@@ -26,6 +26,7 @@ All URIs are relative to *https://api.flowhunt.io*
 |[**listSuggestions**](#listsuggestions) | **GET** /v2/amicited/domains/{domain_id}/link-building/suggestions | List Suggestions|
 |[**pauseRule**](#pauserule) | **POST** /v2/amicited/domains/{domain_id}/link-building/rules/{rule_id}/pause | Pause Rule|
 |[**previewUrl**](#previewurl) | **GET** /v2/amicited/domains/{domain_id}/link-building/suggestions/preview | Preview Url|
+|[**refreshPageSuggestions**](#refreshpagesuggestions) | **POST** /v2/amicited/domains/{domain_id}/link-building/suggestions/pages/refresh | Refresh Page Suggestions|
 |[**removeAll**](#removeall) | **POST** /v2/amicited/domains/{domain_id}/link-building/remove | Remove All|
 |[**resumeRule**](#resumerule) | **POST** /v2/amicited/domains/{domain_id}/link-building/rules/{rule_id}/resume | Resume Rule|
 |[**setRulesLocaleBulk**](#setruleslocalebulk) | **POST** /v2/amicited/domains/{domain_id}/link-building/rules/bulk-locale | Set Rules Locale Bulk|
@@ -267,7 +268,7 @@ const { status, data } = await apiInstance.deleteRulesBulk(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **disableSuggestion**
-> LinkSuggestionSchema disableSuggestion()
+> AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema disableSuggestion()
 
 Take one suggestion out of the next apply run without deleting it.
 
@@ -304,7 +305,7 @@ const { status, data } = await apiInstance.disableSuggestion(
 
 ### Return type
 
-**LinkSuggestionSchema**
+**AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema**
 
 ### Authorization
 
@@ -325,7 +326,7 @@ const { status, data } = await apiInstance.disableSuggestion(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **enableSuggestion**
-> LinkSuggestionSchema enableSuggestion()
+> AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema enableSuggestion()
 
 Turn one suggestion back on before the next apply run.
 
@@ -362,7 +363,7 @@ const { status, data } = await apiInstance.enableSuggestion(
 
 ### Return type
 
-**LinkSuggestionSchema**
+**AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema**
 
 ### Authorization
 
@@ -402,6 +403,8 @@ let domainId: string; // (default to undefined)
 let workspaceId: string; // (default to undefined)
 let filter: Array<string>; // (optional) (default to undefined)
 let ruleId: string; // (optional) (default to undefined)
+let sort: LinkPlacementSort; // (optional) (default to undefined)
+let sortOrder: LinkRuleSortOrder; // (optional) (default to undefined)
 let page: number; // (optional) (default to 1)
 let pageSize: number; // (optional) (default to 50)
 
@@ -410,6 +413,8 @@ const { status, data } = await apiInstance.exportPlacements(
     workspaceId,
     filter,
     ruleId,
+    sort,
+    sortOrder,
     page,
     pageSize
 );
@@ -423,6 +428,8 @@ const { status, data } = await apiInstance.exportPlacements(
 | **workspaceId** | [**string**] |  | defaults to undefined|
 | **filter** | **Array&lt;string&gt;** |  | (optional) defaults to undefined|
 | **ruleId** | [**string**] |  | (optional) defaults to undefined|
+| **sort** | **LinkPlacementSort** |  | (optional) defaults to undefined|
+| **sortOrder** | **LinkRuleSortOrder** |  | (optional) defaults to undefined|
 | **page** | [**number**] |  | (optional) defaults to 1|
 | **pageSize** | [**number**] |  | (optional) defaults to 50|
 
@@ -615,6 +622,8 @@ let domainId: string; // (default to undefined)
 let workspaceId: string; // (default to undefined)
 let filter: Array<string>; // (optional) (default to undefined)
 let ruleId: string; // (optional) (default to undefined)
+let sort: LinkSuggestionSort; // (optional) (default to undefined)
+let sortOrder: LinkRuleSortOrder; // (optional) (default to undefined)
 let page: number; // (optional) (default to 1)
 let pageSize: number; // (optional) (default to 50)
 
@@ -623,6 +632,8 @@ const { status, data } = await apiInstance.exportSuggestions(
     workspaceId,
     filter,
     ruleId,
+    sort,
+    sortOrder,
     page,
     pageSize
 );
@@ -636,6 +647,8 @@ const { status, data } = await apiInstance.exportSuggestions(
 | **workspaceId** | [**string**] |  | defaults to undefined|
 | **filter** | **Array&lt;string&gt;** |  | (optional) defaults to undefined|
 | **ruleId** | [**string**] |  | (optional) defaults to undefined|
+| **sort** | **LinkSuggestionSort** |  | (optional) defaults to undefined|
+| **sortOrder** | **LinkRuleSortOrder** |  | (optional) defaults to undefined|
 | **page** | [**number**] |  | (optional) defaults to 1|
 | **pageSize** | [**number**] |  | (optional) defaults to 50|
 
@@ -903,7 +916,7 @@ const apiInstance = new AmICitedLinkBuildingApi(configuration);
 
 let domainId: string; // (default to undefined)
 let workspaceId: string; //Workspace scope (default to undefined)
-let file: string; // (default to undefined)
+let file: File; // (default to undefined)
 
 const { status, data } = await apiInstance.importRulesCsv(
     domainId,
@@ -918,7 +931,7 @@ const { status, data } = await apiInstance.importRulesCsv(
 |------------- | ------------- | ------------- | -------------|
 | **domainId** | [**string**] |  | defaults to undefined|
 | **workspaceId** | [**string**] | Workspace scope | defaults to undefined|
-| **file** | [**string**] |  | defaults to undefined|
+| **file** | [**File**] |  | defaults to undefined|
 
 
 ### Return type
@@ -1018,6 +1031,8 @@ let domainId: string; // (default to undefined)
 let workspaceId: string; // (default to undefined)
 let filter: Array<string>; // (optional) (default to undefined)
 let ruleId: string; // (optional) (default to undefined)
+let sort: LinkPlacementSort; // (optional) (default to undefined)
+let sortOrder: LinkRuleSortOrder; // (optional) (default to undefined)
 let page: number; // (optional) (default to 1)
 let pageSize: number; // (optional) (default to 50)
 
@@ -1026,6 +1041,8 @@ const { status, data } = await apiInstance.listPlacements(
     workspaceId,
     filter,
     ruleId,
+    sort,
+    sortOrder,
     page,
     pageSize
 );
@@ -1039,6 +1056,8 @@ const { status, data } = await apiInstance.listPlacements(
 | **workspaceId** | [**string**] |  | defaults to undefined|
 | **filter** | **Array&lt;string&gt;** |  | (optional) defaults to undefined|
 | **ruleId** | [**string**] |  | (optional) defaults to undefined|
+| **sort** | **LinkPlacementSort** |  | (optional) defaults to undefined|
+| **sortOrder** | **LinkRuleSortOrder** |  | (optional) defaults to undefined|
 | **page** | [**number**] |  | (optional) defaults to 1|
 | **pageSize** | [**number**] |  | (optional) defaults to 50|
 
@@ -1231,6 +1250,8 @@ let domainId: string; // (default to undefined)
 let workspaceId: string; // (default to undefined)
 let filter: Array<string>; // (optional) (default to undefined)
 let ruleId: string; // (optional) (default to undefined)
+let sort: LinkSuggestionSort; // (optional) (default to undefined)
+let sortOrder: LinkRuleSortOrder; // (optional) (default to undefined)
 let page: number; // (optional) (default to 1)
 let pageSize: number; // (optional) (default to 50)
 
@@ -1239,6 +1260,8 @@ const { status, data } = await apiInstance.listSuggestions(
     workspaceId,
     filter,
     ruleId,
+    sort,
+    sortOrder,
     page,
     pageSize
 );
@@ -1252,6 +1275,8 @@ const { status, data } = await apiInstance.listSuggestions(
 | **workspaceId** | [**string**] |  | defaults to undefined|
 | **filter** | **Array&lt;string&gt;** |  | (optional) defaults to undefined|
 | **ruleId** | [**string**] |  | (optional) defaults to undefined|
+| **sort** | **LinkSuggestionSort** |  | (optional) defaults to undefined|
+| **sortOrder** | **LinkRuleSortOrder** |  | (optional) defaults to undefined|
 | **page** | [**number**] |  | (optional) defaults to 1|
 | **pageSize** | [**number**] |  | (optional) defaults to 50|
 
@@ -1383,6 +1408,65 @@ const { status, data } = await apiInstance.previewUrl(
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **refreshPageSuggestions**
+> LinkPageRefreshResponse refreshPageSuggestions(linkPageRefreshRequest)
+
+Queue one explicit page-scoped suggestion regeneration.
+
+### Example
+
+```typescript
+import {
+    AmICitedLinkBuildingApi,
+    Configuration,
+    LinkPageRefreshRequest
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new AmICitedLinkBuildingApi(configuration);
+
+let domainId: string; // (default to undefined)
+let workspaceId: string; //Workspace scope (default to undefined)
+let linkPageRefreshRequest: LinkPageRefreshRequest; //
+
+const { status, data } = await apiInstance.refreshPageSuggestions(
+    domainId,
+    workspaceId,
+    linkPageRefreshRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **linkPageRefreshRequest** | **LinkPageRefreshRequest**|  | |
+| **domainId** | [**string**] |  | defaults to undefined|
+| **workspaceId** | [**string**] | Workspace scope | defaults to undefined|
+
+
+### Return type
+
+**LinkPageRefreshResponse**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

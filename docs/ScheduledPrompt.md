@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **scheduled_prompt_id** | **string** |  | [default to undefined]
 **domain_id** | **string** |  | [default to undefined]
+**system_key** | **string** |  | [optional] [default to undefined]
 **name** | **string** |  | [default to undefined]
 **prompt** | **string** |  | [default to undefined]
 **prompt_version** | **number** |  | [default to undefined]
@@ -38,6 +39,7 @@ import { ScheduledPrompt } from 'flowhunt';
 const instance: ScheduledPrompt = {
     scheduled_prompt_id,
     domain_id,
+    system_key,
     name,
     prompt,
     prompt_version,

@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **degraded_checks** | **number** |  | [default to undefined]
 **down_checks** | **number** |  | [default to undefined]
 **maintenance_checks** | **number** |  | [default to undefined]
+**blocked_checks** | **number** |  | [optional] [default to 0]
 **uptime_ratio** | **number** |  | [optional] [default to undefined]
 
 ## Example
@@ -26,6 +27,7 @@ const instance: UptimeIntervalStatusSchema = {
     degraded_checks,
     down_checks,
     maintenance_checks,
+    blocked_checks,
     uptime_ratio,
 };
 ```

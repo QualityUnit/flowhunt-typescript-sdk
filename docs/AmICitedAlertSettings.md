@@ -16,6 +16,9 @@ Name | Type | Description | Notes
 **keyword_top10_enabled** | **boolean** |  | [optional] [default to true]
 **keyword_min_impressions** | **number** |  | [optional] [default to 100]
 **keyword_tracked_only** | **boolean** |  | [optional] [default to false]
+**ai_clicks_drop_enabled** | **boolean** |  | [optional] [default to true]
+**min_previous_ai_clicks** | **number** |  | [optional] [default to 50]
+**hourly_drop_enabled** | **boolean** |  | [optional] [default to true]
 **data_health_enabled** | **boolean** |  | [optional] [default to true]
 **channels** | [**AmICitedAlertChannels**](AmICitedAlertChannels.md) |  | [optional] [default to undefined]
 **slack_integration_id** | **string** |  | [optional] [default to undefined]
@@ -37,6 +40,9 @@ const instance: AmICitedAlertSettings = {
     keyword_top10_enabled,
     keyword_min_impressions,
     keyword_tracked_only,
+    ai_clicks_drop_enabled,
+    min_previous_ai_clicks,
+    hourly_drop_enabled,
     data_health_enabled,
     channels,
     slack_integration_id,

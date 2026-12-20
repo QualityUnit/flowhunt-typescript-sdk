@@ -13,6 +13,10 @@
 
 * `Flux2Pro` (value: `'flux-2-pro'`)
 
+* `Flux3Image` (value: `'flux-3-image'`)
+
+* `Flux31Image` (value: `'flux-3.1-image'`)
+
 * `FluxKontextMax` (value: `'flux-kontext-max'`)
 
 * `FluxKontextPro` (value: `'flux-kontext-pro'`)
@@ -45,16 +49,6 @@
 
 * `StableDiffusion` (value: `'stable-diffusion'`)
 
-* `Imagen3` (value: `'imagen-3'`)
-
-* `Imagen3Fast` (value: `'imagen-3-fast'`)
-
-* `Imagen4` (value: `'imagen-4'`)
-
-* `Imagen4Ultra` (value: `'imagen-4-ultra'`)
-
-* `Imagen4Fast` (value: `'imagen-4-fast'`)
-
 * `IdeogramV2` (value: `'ideogram-v2'`)
 
 * `IdeogramV2Turbo` (value: `'ideogram-v2-turbo'`)
@@ -69,9 +63,11 @@
 
 * `IdeogramV3Balanced` (value: `'ideogram-v3-balanced'`)
 
-* `GptImage15` (value: `'gpt-image-1.5'`)
+* `Ideogram46` (value: `'ideogram-4-6'`)
 
-* `GptImage2` (value: `'gpt-image-2'`)
+* `GptImage26Sunburst` (value: `'gpt-image-2.6-sunburst'`)
+
+* `GptImage26Flare` (value: `'gpt-image-2.6-flare'`)
 
 * `Sora2` (value: `'sora-2'`)
 
@@ -83,13 +79,27 @@
 
 * `NanoBanana2Lite` (value: `'nano-banana-2-lite'`)
 
+* `NanoBanana21` (value: `'nano-banana-2.1'`)
+
+* `NanoBanana3` (value: `'nano-banana-3'`)
+
 * `Gemini25Flash` (value: `'gemini-2.5-flash'`)
+
+* `GeminiOmni12Flash` (value: `'gemini-omni-1.2-flash'`)
 
 * `QwenImageEditPlus` (value: `'qwen-image-edit-plus'`)
 
 * `QwenImage` (value: `'qwen-image'`)
 
 * `QwenImageEdit` (value: `'qwen-image-edit'`)
+
+* `QwenImage2` (value: `'qwen-image-2'`)
+
+* `QwenImage2Pro` (value: `'qwen-image-2-pro'`)
+
+* `QwenImage3` (value: `'qwen-image-3'`)
+
+* `QwenImage3Pro` (value: `'qwen-image-3-pro'`)
 
 * `RecraftV4` (value: `'recraft-v4'`)
 
@@ -99,21 +109,31 @@
 
 * `RecraftV4ProSvg` (value: `'recraft-v4-pro-svg'`)
 
+* `RecraftV41` (value: `'recraft-v4.1'`)
+
+* `RecraftV41Pro` (value: `'recraft-v4.1-pro'`)
+
+* `RecraftV41Svg` (value: `'recraft-v4.1-svg'`)
+
+* `RecraftV41ProSvg` (value: `'recraft-v4.1-pro-svg'`)
+
 * `RecraftV3` (value: `'recraft-v3'`)
 
 * `RecraftV3Svg` (value: `'recraft-v3-svg'`)
 
 * `Seedream45` (value: `'seedream-4.5'`)
 
+* `Seedream5Pro` (value: `'seedream-5-pro'`)
+
+* `Seedream5Lite` (value: `'seedream-5-lite'`)
+
 * `Seedream4` (value: `'seedream-4'`)
 
 * `Seedream3` (value: `'seedream-3'`)
 
-* `Photon` (value: `'photon'`)
-
-* `PhotonFlash` (value: `'photon-flash'`)
-
 * `GrokImagineImage` (value: `'grok-imagine-image'`)
+
+* `GrokImagineImage2` (value: `'grok-imagine-image-2'`)
 
 * `HunyuanImage3` (value: `'hunyuan-image-3'`)
 
@@ -131,11 +151,19 @@
 
 * `Wan22Image` (value: `'wan-2.2-image'`)
 
+* `Wan27Image` (value: `'wan-2.7-image'`)
+
+* `Wan27ImagePro` (value: `'wan-2.7-image-pro'`)
+
 * `GrokImagineVideo` (value: `'grok-imagine-video'`)
 
 * `Gen45` (value: `'gen-4.5'`)
 
 * `KlingV3Video` (value: `'kling-v3-video'`)
+
+* `KlingV40` (value: `'kling-v4.0'`)
+
+* `KlingV4Flash` (value: `'kling-v4-flash'`)
 
 * `KlingV3OmniVideo` (value: `'kling-v3-omni-video'`)
 
@@ -165,6 +193,12 @@
 
 * `Seedance20` (value: `'seedance-2.0'`)
 
+* `Seedance25` (value: `'seedance-2.5'`)
+
+* `Seedance20Fast` (value: `'seedance-2.0-fast'`)
+
+* `Seedance20Mini` (value: `'seedance-2.0-mini'`)
+
 * `Wan22AnimateReplace` (value: `'wan-2.2-animate-replace'`)
 
 * `Wan25T2vFast` (value: `'wan-2.5-t2v-fast'`)
@@ -175,7 +209,13 @@
 
 * `Wan25I2v` (value: `'wan-2.5-i2v'`)
 
+* `Wan3` (value: `'wan-3'`)
+
+* `Wan27T2v` (value: `'wan-2.7-t2v'`)
+
 * `Happyhorse10` (value: `'happyhorse-1.0'`)
+
+* `Happyhorse11` (value: `'happyhorse-1.1'`)
 
 * `Veo31` (value: `'veo-3.1'`)
 

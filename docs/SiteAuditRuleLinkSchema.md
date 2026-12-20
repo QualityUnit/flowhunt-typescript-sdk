@@ -10,6 +10,9 @@ Name | Type | Description | Notes
 **links** | **number** |  | [default to undefined]
 **source_pages** | **number** |  | [default to undefined]
 **link_rule_id** | **string** |  | [optional] [default to undefined]
+**matched_rule_id** | **string** |  | [optional] [default to undefined]
+**rule_match** | **boolean** |  | [optional] [default to false]
+**anchor_variants_complete** | **boolean** |  | [optional] [default to undefined]
 **keyword** | **string** |  | [optional] [default to undefined]
 **anchor_text** | **string** |  | [optional] [default to undefined]
 **link_title** | **string** |  | [optional] [default to undefined]
@@ -27,6 +30,9 @@ const instance: SiteAuditRuleLinkSchema = {
     links,
     source_pages,
     link_rule_id,
+    matched_rule_id,
+    rule_match,
+    anchor_variants_complete,
     keyword,
     anchor_text,
     link_title,

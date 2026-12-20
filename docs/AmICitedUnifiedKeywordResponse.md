@@ -22,6 +22,8 @@ Name | Type | Description | Notes
 **conversions** | **number** |  | [optional] [default to undefined]
 **intent** | **string** |  | [optional] [default to undefined]
 **intent_confidence** | **number** |  | [optional] [default to undefined]
+**search_demand** | **number** |  | [optional] [default to undefined]
+**search_demand_status** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -45,6 +47,8 @@ const instance: AmICitedUnifiedKeywordResponse = {
     conversions,
     intent,
     intent_confidence,
+    search_demand,
+    search_demand_status,
 };
 ```
 

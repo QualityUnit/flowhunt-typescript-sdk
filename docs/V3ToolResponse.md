@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **tool_description** | **string** | Tool description for AI agents | [default to undefined]
 **display_name** | **string** | Display name for UI | [default to undefined]
 **category** | **string** | Tool category (e.g., \&#39;data_processing\&#39;, \&#39;airtable\&#39;) | [default to undefined]
+**subcategory** | **string** |  | [optional] [default to undefined]
 **icon** | **string** | Icon identifier | [default to undefined]
 **beta** | **boolean** | Whether this tool is in beta | [optional] [default to false]
 **available_plans** | **Array&lt;string | null&gt;** | List of subscription plans this tool is available on | [optional] [default to undefined]
@@ -30,6 +31,7 @@ const instance: V3ToolResponse = {
     tool_description,
     display_name,
     category,
+    subcategory,
     icon,
     beta,
     available_plans,

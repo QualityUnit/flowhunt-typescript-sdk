@@ -235,7 +235,7 @@ const { status, data } = await apiInstance.getDomainPerformanceImpact(
 # **getPromptPerformanceImpact**
 > CruxPerformanceImpactResponse getPromptPerformanceImpact()
 
-Heatmap rows for a prompt\'s cited URLs with stored CrUX data.
+Heatmap rows for a prompt\'s cited URLs with stored CrUX data, over the prompt detail\'s window when one is given.
 
 ### Example
 
@@ -251,11 +251,17 @@ const apiInstance = new AmICitedCrUXApi(configuration);
 let promptId: string; // (default to undefined)
 let workspaceId: string; //Workspace scope (default to undefined)
 let domainId: string; //AmICited domain the prompt belongs to (default to undefined)
+let days: number; //Window size ending today (UTC); omitted, the latest citations. (optional) (default to undefined)
+let startDate: string; //First day of a custom range (UTC). With end_date, overrides days. (optional) (default to undefined)
+let endDate: string; //Last day of a custom range, inclusive (UTC). (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getPromptPerformanceImpact(
     promptId,
     workspaceId,
-    domainId
+    domainId,
+    days,
+    startDate,
+    endDate
 );
 ```
 
@@ -266,6 +272,9 @@ const { status, data } = await apiInstance.getPromptPerformanceImpact(
 | **promptId** | [**string**] |  | defaults to undefined|
 | **workspaceId** | [**string**] | Workspace scope | defaults to undefined|
 | **domainId** | [**string**] | AmICited domain the prompt belongs to | defaults to undefined|
+| **days** | [**number**] | Window size ending today (UTC); omitted, the latest citations. | (optional) defaults to undefined|
+| **startDate** | [**string**] | First day of a custom range (UTC). With end_date, overrides days. | (optional) defaults to undefined|
+| **endDate** | [**string**] | Last day of a custom range, inclusive (UTC). | (optional) defaults to undefined|
 
 
 ### Return type

@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **checks** | **number** |  | [default to undefined]
 **up_checks** | **number** |  | [default to undefined]
 **maintenance_checks** | **number** |  | [default to undefined]
+**blocked_checks** | **number** |  | [optional] [default to 0]
 **avg_response_time_ms** | **number** |  | [optional] [default to undefined]
 **avg_response_bytes** | **number** |  | [optional] [default to undefined]
 **uptime_ratio** | **number** |  | [optional] [default to undefined]
@@ -24,6 +25,7 @@ const instance: UptimeTimeseriesPointSchema = {
     checks,
     up_checks,
     maintenance_checks,
+    blocked_checks,
     avg_response_time_ms,
     avg_response_bytes,
     uptime_ratio,

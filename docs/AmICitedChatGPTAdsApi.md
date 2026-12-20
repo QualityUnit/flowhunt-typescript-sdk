@@ -2318,7 +2318,7 @@ const configuration = new Configuration();
 const apiInstance = new AmICitedChatGPTAdsApi(configuration);
 
 let workspaceId: string; //Workspace scope (default to undefined)
-let file: string; //Creative image: PNG, JPEG or WEBP (default to undefined)
+let file: File; //Creative image: PNG, JPEG or WEBP (default to undefined)
 
 const { status, data } = await apiInstance.uploadChatgptAdsCreative(
     workspaceId,
@@ -2331,7 +2331,7 @@ const { status, data } = await apiInstance.uploadChatgptAdsCreative(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **workspaceId** | [**string**] | Workspace scope | defaults to undefined|
-| **file** | [**string**] | Creative image: PNG, JPEG or WEBP | defaults to undefined|
+| **file** | [**File**] | Creative image: PNG, JPEG or WEBP | defaults to undefined|
 
 
 ### Return type
@@ -2373,7 +2373,7 @@ const configuration = new Configuration();
 const apiInstance = new AmICitedChatGPTAdsApi(configuration);
 
 let workspaceId: string; //Workspace scope (default to undefined)
-let file: string; //Audience identifier file (default to undefined)
+let file: File; //Audience identifier file (default to undefined)
 
 const { status, data } = await apiInstance.uploadChatgptAdsCustomAudienceFile(
     workspaceId,
@@ -2386,7 +2386,7 @@ const { status, data } = await apiInstance.uploadChatgptAdsCustomAudienceFile(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **workspaceId** | [**string**] | Workspace scope | defaults to undefined|
-| **file** | [**string**] | Audience identifier file | defaults to undefined|
+| **file** | [**File**] | Audience identifier file | defaults to undefined|
 
 
 ### Return type

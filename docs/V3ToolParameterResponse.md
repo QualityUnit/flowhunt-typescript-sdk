@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **input_type** | **string** |  | [optional] [default to undefined]
 **advanced** | **boolean** |  | [optional] [default to undefined]
 **user_specified_param** | **boolean** | If True, parameter must be set by user, not AI agent | [optional] [default to false]
+**available_plans** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 **loading_options_api** | **string** |  | [optional] [default to undefined]
 **grouped_options** | **{ [key: string]: Array&lt;string&gt;; }** |  | [optional] [default to undefined]
 **exclusive_group** | **string** |  | [optional] [default to undefined]
@@ -43,6 +44,7 @@ const instance: V3ToolParameterResponse = {
     input_type,
     advanced,
     user_specified_param,
+    available_plans,
     loading_options_api,
     grouped_options,
     exclusive_group,

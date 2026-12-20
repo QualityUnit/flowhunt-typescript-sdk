@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **rank_group** | **number** |  | [optional] [default to undefined]
 **etv** | **number** |  | [optional] [default to undefined]
 **ranked_url** | **string** |  | [optional] [default to undefined]
+**search_intent** | **string** |  | [optional] [default to undefined]
 **monthly_searches** | [**Array&lt;AmICitedRankedKeywordMonthlySearchResponse&gt;**](AmICitedRankedKeywordMonthlySearchResponse.md) |  | [optional] [default to undefined]
 
 ## Example
@@ -34,6 +35,7 @@ const instance: AmICitedRankedKeywordResponse = {
     rank_group,
     etv,
     ranked_url,
+    search_intent,
     monthly_searches,
 };
 ```

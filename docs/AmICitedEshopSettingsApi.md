@@ -689,7 +689,7 @@ const apiInstance = new AmICitedEshopSettingsApi(configuration);
 
 let workspaceId: string; //Workspace scope (default to undefined)
 let domainId: string; //Domain scope (default to undefined)
-let file: string; //CSV matching the export\\\'s header (default to undefined)
+let file: File; //CSV matching the export\\\'s header (default to undefined)
 
 const { status, data } = await apiInstance.importEshopCustomCosts(
     workspaceId,
@@ -704,7 +704,7 @@ const { status, data } = await apiInstance.importEshopCustomCosts(
 |------------- | ------------- | ------------- | -------------|
 | **workspaceId** | [**string**] | Workspace scope | defaults to undefined|
 | **domainId** | [**string**] | Domain scope | defaults to undefined|
-| **file** | [**string**] | CSV matching the export\\\&#39;s header | defaults to undefined|
+| **file** | [**File**] | CSV matching the export\\\&#39;s header | defaults to undefined|
 
 
 ### Return type
@@ -747,7 +747,7 @@ const apiInstance = new AmICitedEshopSettingsApi(configuration);
 
 let workspaceId: string; //Workspace scope (default to undefined)
 let domainId: string; //Domain scope (default to undefined)
-let file: string; //CSV matching the export\\\'s header (default to undefined)
+let file: File; //CSV matching the export\\\'s header (default to undefined)
 
 const { status, data } = await apiInstance.importEshopProductCosts(
     workspaceId,
@@ -762,7 +762,7 @@ const { status, data } = await apiInstance.importEshopProductCosts(
 |------------- | ------------- | ------------- | -------------|
 | **workspaceId** | [**string**] | Workspace scope | defaults to undefined|
 | **domainId** | [**string**] | Domain scope | defaults to undefined|
-| **file** | [**string**] | CSV matching the export\\\&#39;s header | defaults to undefined|
+| **file** | [**File**] | CSV matching the export\\\&#39;s header | defaults to undefined|
 
 
 ### Return type
@@ -806,7 +806,7 @@ const apiInstance = new AmICitedEshopSettingsApi(configuration);
 let channelId: string; // (default to undefined)
 let workspaceId: string; //Workspace scope (default to undefined)
 let domainId: string; //Domain scope (default to undefined)
-let file: string; //CSV: date, spend, and optionally sub_label, clicks, ... (default to undefined)
+let file: File; //CSV: date, spend, and optionally sub_label, clicks, ... (default to undefined)
 
 const { status, data } = await apiInstance.importMarketingChannelDays(
     channelId,
@@ -823,7 +823,7 @@ const { status, data } = await apiInstance.importMarketingChannelDays(
 | **channelId** | [**string**] |  | defaults to undefined|
 | **workspaceId** | [**string**] | Workspace scope | defaults to undefined|
 | **domainId** | [**string**] | Domain scope | defaults to undefined|
-| **file** | [**string**] | CSV: date, spend, and optionally sub_label, clicks, ... | defaults to undefined|
+| **file** | [**File**] | CSV: date, spend, and optionally sub_label, clicks, ... | defaults to undefined|
 
 
 ### Return type
@@ -866,7 +866,7 @@ const apiInstance = new AmICitedEshopSettingsApi(configuration);
 
 let workspaceId: string; //Workspace scope (default to undefined)
 let domainId: string; //Domain scope (default to undefined)
-let file: string; //CSV: name, kind, optional ad_platform (default to undefined)
+let file: File; //CSV: name, kind, optional ad_platform (default to undefined)
 
 const { status, data } = await apiInstance.importMarketingChannels(
     workspaceId,
@@ -881,7 +881,7 @@ const { status, data } = await apiInstance.importMarketingChannels(
 |------------- | ------------- | ------------- | -------------|
 | **workspaceId** | [**string**] | Workspace scope | defaults to undefined|
 | **domainId** | [**string**] | Domain scope | defaults to undefined|
-| **file** | [**string**] | CSV: name, kind, optional ad_platform | defaults to undefined|
+| **file** | [**File**] | CSV: name, kind, optional ad_platform | defaults to undefined|
 
 
 ### Return type

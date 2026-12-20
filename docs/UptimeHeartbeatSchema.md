@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **domain_id** | **string** |  | [default to undefined]
 **name** | **string** |  | [default to undefined]
 **ping_url** | **string** |  | [default to undefined]
+**badge_url** | **string** |  | [optional] [default to undefined]
 **expected_interval_seconds** | **number** |  | [default to undefined]
 **grace_seconds** | **number** |  | [default to undefined]
 **enabled** | **boolean** |  | [default to undefined]
@@ -31,6 +32,7 @@ const instance: UptimeHeartbeatSchema = {
     domain_id,
     name,
     ping_url,
+    badge_url,
     expected_interval_seconds,
     grace_seconds,
     enabled,

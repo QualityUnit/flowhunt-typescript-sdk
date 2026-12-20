@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **normalized** | **string** |  | [default to undefined]
 **domain** | **string** |  | [optional] [default to undefined]
 **is_you** | **boolean** |  | [default to undefined]
+**is_competitor** | **boolean** |  | [optional] [default to false]
 **mentions** | **number** |  | [default to undefined]
 **share** | **number** |  | [default to undefined]
 **scored** | **number** |  | [default to undefined]
@@ -31,6 +32,7 @@ const instance: AmICitedSentimentBrand = {
     normalized,
     domain,
     is_you,
+    is_competitor,
     mentions,
     share,
     scored,

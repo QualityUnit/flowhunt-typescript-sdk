@@ -28,6 +28,8 @@ what an entry is telling the reader.  Annotation, backlink and uptime kinds dist
 
 * `UptimeDegradedRecovered` (value: `'uptime_degraded_recovered'`)
 
+* `UptimeProbeBlocked` (value: `'uptime_probe_blocked'`)
+
 * `HeartbeatMissed` (value: `'heartbeat_missed'`)
 
 * `HeartbeatRecovered` (value: `'heartbeat_recovered'`)

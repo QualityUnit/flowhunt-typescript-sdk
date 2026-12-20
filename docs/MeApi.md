@@ -7,8 +7,10 @@ All URIs are relative to *https://api.flowhunt.io*
 |[**completeUserOnboarding**](#completeuseronboarding) | **PATCH** /v2/users/me/onboarding | Complete User Onboarding|
 |[**getUserOnboarding**](#getuseronboarding) | **GET** /v2/users/me/onboarding | Get User Onboarding|
 |[**recordAffiliateReferral**](#recordaffiliatereferral) | **POST** /v2/users/me/signup-source | Record Affiliate Referral|
+|[**reportClientError**](#reportclienterror) | **POST** /v2/users/me/client-errors | Report Client Error|
 |[**saveAistudioOnboardingSetup**](#saveaistudioonboardingsetup) | **PATCH** /v2/users/me/onboarding/aistudio-setup | Save Aistudio Onboarding Setup|
 |[**saveAmicitedOnboardingIntegrations**](#saveamicitedonboardingintegrations) | **PATCH** /v2/users/me/onboarding/amicited-integrations | Save Amicited Onboarding Integrations|
+|[**saveOnboardingProfile**](#saveonboardingprofile) | **PATCH** /v2/users/me/onboarding/profile | Save Onboarding Profile|
 
 # **completeUserOnboarding**
 > OnboardingStateResponse completeUserOnboarding(completeOnboardingRequest)
@@ -110,7 +112,7 @@ This endpoint does not have any parameters.
 # **recordAffiliateReferral**
 > recordAffiliateReferral(affiliateReferralRequest)
 
-Record the affiliate that referred the caller.  Posted once by the frontend when `/auth/me` first reports `account_just_created`, carrying what the browser held when the visitor arrived from an affiliate link.  Self-scoped, write-once, and time-boxed — all three enforced on the server, not inferred from the frontend calling it at the right moment. The caller can only attribute their own account; only while it has no referral yet; and only within minutes of the `/auth/me` response that claimed the account\'s one-shot `account_just_created` flag. Without that last check any credential for any unattributed account could attach an affiliate to years of existing revenue.  Returns 204 for an absent, existing, or expired referral. An expected-user mismatch returns 409 so a browser with a changed session retains the pending referral for its intended account rather than clearing it.
+Record the caller\'s signup source and any affiliate referral.  The first report within the signup window claims the source, even if it is empty. An expected-user mismatch returns 409 without recording either.
 
 ### Example
 
@@ -136,6 +138,59 @@ const { status, data } = await apiInstance.recordAffiliateReferral(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **affiliateReferralRequest** | **AffiliateReferralRequest**|  | |
+
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**204** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **reportClientError**
+> reportClientError(clientErrorReport)
+
+Record a frontend crash for diagnosis; nothing is stored.
+
+### Example
+
+```typescript
+import {
+    MeApi,
+    Configuration,
+    ClientErrorReport
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new MeApi(configuration);
+
+let clientErrorReport: ClientErrorReport; //
+
+const { status, data } = await apiInstance.reportClientError(
+    clientErrorReport
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **clientErrorReport** | **ClientErrorReport**|  | |
 
 
 ### Return type
@@ -242,6 +297,59 @@ const { status, data } = await apiInstance.saveAmicitedOnboardingIntegrations(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **amICitedOnboardingIntegrationsRequest** | **AmICitedOnboardingIntegrationsRequest**|  | |
+
+
+### Return type
+
+**OnboardingStateResponse**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **saveOnboardingProfile**
+> OnboardingStateResponse saveOnboardingProfile(onboardingProfileRequest)
+
+Record the optional phone number and \"how did you find us\" answer.
+
+### Example
+
+```typescript
+import {
+    MeApi,
+    Configuration,
+    OnboardingProfileRequest
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new MeApi(configuration);
+
+let onboardingProfileRequest: OnboardingProfileRequest; //
+
+const { status, data } = await apiInstance.saveOnboardingProfile(
+    onboardingProfileRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **onboardingProfileRequest** | **OnboardingProfileRequest**|  | |
 
 
 ### Return type

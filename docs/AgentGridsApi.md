@@ -438,7 +438,7 @@ const apiInstance = new AgentGridsApi(configuration);
 
 let agentGridId: string; // (default to undefined)
 let workspaceId: string; // (default to undefined)
-let file: string; //CSV file to import (default to undefined)
+let file: File; //CSV file to import (default to undefined)
 
 const { status, data } = await apiInstance.importAgentGridCsv(
     agentGridId,
@@ -453,7 +453,7 @@ const { status, data } = await apiInstance.importAgentGridCsv(
 |------------- | ------------- | ------------- | -------------|
 | **agentGridId** | [**string**] |  | defaults to undefined|
 | **workspaceId** | [**string**] |  | defaults to undefined|
-| **file** | [**string**] | CSV file to import | defaults to undefined|
+| **file** | [**File**] | CSV file to import | defaults to undefined|
 
 
 ### Return type

@@ -27,9 +27,9 @@ let domainId: string; //AmICited domain to report on (default to undefined)
 let days: number; //Window size ending today (UTC). (optional) (default to 30)
 let startDate: string; //First day of a custom range (UTC). With end_date, overrides days. (optional) (default to undefined)
 let endDate: string; //Last day of a custom range, inclusive (UTC). (optional) (default to undefined)
-let provider: string; //Restrict every figure to the answers of one AI engine (e.g. \'chatgpt\'). Omit for all engines. (optional) (default to undefined)
+let provider: string; //Any of 1–32 comma-separated provider slugs. (optional) (default to undefined)
 let country: string; //Restrict results to a single tracking country (ISO alpha-2, e.g. \'US\', \'DE\'). Omit for all countries. (optional) (default to undefined)
-let tagId: string; //Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional) (default to undefined)
+let tagId: string; //Any of 1–100 comma-separated tag UUIDs. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getAdsRadar(
     workspaceId,
@@ -52,9 +52,9 @@ const { status, data } = await apiInstance.getAdsRadar(
 | **days** | [**number**] | Window size ending today (UTC). | (optional) defaults to 30|
 | **startDate** | [**string**] | First day of a custom range (UTC). With end_date, overrides days. | (optional) defaults to undefined|
 | **endDate** | [**string**] | Last day of a custom range, inclusive (UTC). | (optional) defaults to undefined|
-| **provider** | [**string**] | Restrict every figure to the answers of one AI engine (e.g. \&#39;chatgpt\&#39;). Omit for all engines. | (optional) defaults to undefined|
+| **provider** | [**string**] | Any of 1–32 comma-separated provider slugs. | (optional) defaults to undefined|
 | **country** | [**string**] | Restrict results to a single tracking country (ISO alpha-2, e.g. \&#39;US\&#39;, \&#39;DE\&#39;). Omit for all countries. | (optional) defaults to undefined|
-| **tagId** | [**string**] | Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. | (optional) defaults to undefined|
+| **tagId** | [**string**] | Any of 1–100 comma-separated tag UUIDs. | (optional) defaults to undefined|
 
 
 ### Return type

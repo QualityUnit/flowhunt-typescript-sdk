@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **check_interval_seconds** | **number** |  | [default to undefined]
 **source_metrics** | [**BacklinkSourceMetricsSummarySchema**](BacklinkSourceMetricsSummarySchema.md) |  | [optional] [default to undefined]
 **source_metrics_state** | [**SourceMetricsState**](SourceMetricsState.md) |  | [optional] [default to undefined]
+**source_domain_rank** | **number** |  | [optional] [default to undefined]
 **render_with_browser** | **boolean** |  | [optional] [default to false]
 **last_check_method** | **string** |  | [optional] [default to undefined]
 **enabled** | **boolean** |  | [default to undefined]
@@ -28,10 +29,15 @@ Name | Type | Description | Notes
 **relevancy_score** | **number** |  | [optional] [default to undefined]
 **last_error** | **string** |  | [optional] [default to undefined]
 **link_created_at** | **string** |  | [optional] [default to undefined]
+**partner_id** | **string** |  | [optional] [default to undefined]
+**owner_user_id** | **string** |  | [optional] [default to undefined]
+**cost_amount** | **number** |  | [optional] [default to undefined]
+**cost_currency** | **string** |  | [optional] [default to undefined]
 **first_seen_at** | **string** |  | [optional] [default to undefined]
 **last_seen_at** | **string** |  | [optional] [default to undefined]
 **lost_at** | **string** |  | [optional] [default to undefined]
 **last_checked_at** | **string** |  | [optional] [default to undefined]
+**last_status_change_at** | **string** |  | [optional] [default to undefined]
 **next_check_at** | **string** |  | [optional] [default to undefined]
 **created_at** | **string** |  | [default to undefined]
 **updated_at** | **string** |  | [default to undefined]
@@ -50,6 +56,7 @@ const instance: BacklinkSchema = {
     check_interval_seconds,
     source_metrics,
     source_metrics_state,
+    source_domain_rank,
     render_with_browser,
     last_check_method,
     enabled,
@@ -64,10 +71,15 @@ const instance: BacklinkSchema = {
     relevancy_score,
     last_error,
     link_created_at,
+    partner_id,
+    owner_user_id,
+    cost_amount,
+    cost_currency,
     first_seen_at,
     last_seen_at,
     lost_at,
     last_checked_at,
+    last_status_change_at,
     next_check_at,
     created_at,
     updated_at,

@@ -114,7 +114,7 @@ const { status, data } = await apiInstance.getBranding(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getPublicBranding**
-> BrandingResponse getPublicBranding()
+> PublicBrandingResponse getPublicBranding()
 
 Get branding by custom domain (public, no auth required).
 
@@ -145,7 +145,7 @@ const { status, data } = await apiInstance.getPublicBranding(
 
 ### Return type
 
-**BrandingResponse**
+**PublicBrandingResponse**
 
 ### Authorization
 

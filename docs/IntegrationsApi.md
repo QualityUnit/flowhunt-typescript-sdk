@@ -4,6 +4,7 @@ All URIs are relative to *https://api.flowhunt.io*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
+|[**completeIntegrationCallback**](#completeintegrationcallback) | **POST** /v2/integrations/{slug}/complete | Complete Integration Callback|
 |[**contentUpdated**](#contentupdated) | **POST** /v2/integrations/shopify/webhooks/content | Content Updated|
 |[**createIntegration**](#createintegration) | **POST** /v2/integrations/{slug}/integrate | Create Integration|
 |[**customerDataRequest**](#customerdatarequest) | **POST** /v2/integrations/shopify/webhooks/customers/data_request | Customer Data Request|
@@ -45,6 +46,7 @@ All URIs are relative to *https://api.flowhunt.io*
 |[**getWordpressPostCategories**](#getwordpresspostcategories) | **GET** /v2/integrations/wordpress/{integration_id}/categories | Get Wordpress Post Categories|
 |[**getWordpressPostTags**](#getwordpressposttags) | **GET** /v2/integrations/wordpress/{integration_id}/tags | Get Wordpress Post Tags|
 |[**getWordpressSites**](#getwordpresssites) | **GET** /v2/integrations/wordpress/sites | Get Wordpress Sites|
+|[**integrationAuthorize**](#integrationauthorize) | **GET** /v2/integrations/{slug}/authorize | Integration Authorize|
 |[**integrationCallback**](#integrationcallback) | **GET** /v2/integrations/{slug}/callback | Integration Callback|
 |[**listJiraWebhooks**](#listjirawebhooks) | **GET** /v2/integrations/atlassian/jira/webhooks | List Jira Webhooks|
 |[**listProductFruitsKbCategories**](#listproductfruitskbcategories) | **GET** /v2/integrations/product-fruits/kb/categories | List Product Fruits Kb Categories|
@@ -60,6 +62,61 @@ All URIs are relative to *https://api.flowhunt.io*
 |[**shopRedact**](#shopredact) | **POST** /v2/integrations/shopify/webhooks/shop/redact | Shop Redact|
 |[**updateAdminConsent**](#updateadminconsent) | **POST** /v2/integrations/microsoft_entra_id/admin_consent | Update Admin Consent|
 |[**updateAllowedDirectories**](#updatealloweddirectories) | **PUT** /v2/integrations/google/allowed_directories | Update Allowed Directories|
+
+# **completeIntegrationCallback**
+> IntegrationFlowResponse completeIntegrationCallback(integrationCallbackCompleteRequest)
+
+
+### Example
+
+```typescript
+import {
+    IntegrationsApi,
+    Configuration,
+    IntegrationCallbackCompleteRequest
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new IntegrationsApi(configuration);
+
+let slug: IntegrationSlug; // (default to undefined)
+let integrationCallbackCompleteRequest: IntegrationCallbackCompleteRequest; //
+
+const { status, data } = await apiInstance.completeIntegrationCallback(
+    slug,
+    integrationCallbackCompleteRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **integrationCallbackCompleteRequest** | **IntegrationCallbackCompleteRequest**|  | |
+| **slug** | **IntegrationSlug** |  | defaults to undefined|
+
+
+### Return type
+
+**IntegrationFlowResponse**
+
+### Authorization
+
+[HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **contentUpdated**
 > any contentUpdated(contentUpdatePayload)
@@ -310,11 +367,13 @@ const apiInstance = new IntegrationsApi(configuration);
 let slug: IntegrationSlug; // (default to undefined)
 let integrationId: string; // (default to undefined)
 let workspaceId: string; // (default to undefined)
+let disconnectAmicited: boolean; // (optional) (default to false)
 
 const { status, data } = await apiInstance.deleteIntegration(
     slug,
     integrationId,
-    workspaceId
+    workspaceId,
+    disconnectAmicited
 );
 ```
 
@@ -325,6 +384,7 @@ const { status, data } = await apiInstance.deleteIntegration(
 | **slug** | **IntegrationSlug** |  | defaults to undefined|
 | **integrationId** | [**string**] |  | defaults to undefined|
 | **workspaceId** | [**string**] |  | defaults to undefined|
+| **disconnectAmicited** | [**boolean**] |  | (optional) defaults to false|
 
 
 ### Return type
@@ -2228,6 +2288,60 @@ const { status, data } = await apiInstance.getWordpressSites(
 ### Authorization
 
 [APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **integrationAuthorize**
+> any integrationAuthorize()
+
+
+### Example
+
+```typescript
+import {
+    IntegrationsApi,
+    Configuration
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new IntegrationsApi(configuration);
+
+let slug: IntegrationSlug; // (default to undefined)
+let state: string; // (default to undefined)
+
+const { status, data } = await apiInstance.integrationAuthorize(
+    slug,
+    state
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **slug** | **IntegrationSlug** |  | defaults to undefined|
+| **state** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**any**
+
+### Authorization
+
+No authorization required
 
 ### HTTP request headers
 

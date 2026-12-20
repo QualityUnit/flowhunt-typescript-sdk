@@ -10,6 +10,10 @@ Name | Type | Description | Notes
 **check_interval_seconds** | **number** |  | [optional] [default to undefined]
 **link_created_at** | **string** |  | [optional] [default to undefined]
 **render_with_browser** | **boolean** |  | [optional] [default to undefined]
+**partner_id** | **string** |  | [optional] [default to undefined]
+**owner_user_id** | **string** |  | [optional] [default to undefined]
+**cost_amount** | **number** |  | [optional] [default to undefined]
+**cost_currency** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -21,6 +25,10 @@ const instance: BacklinkUpdateRequest = {
     check_interval_seconds,
     link_created_at,
     render_with_browser,
+    partner_id,
+    owner_user_id,
+    cost_amount,
+    cost_currency,
 };
 ```
 

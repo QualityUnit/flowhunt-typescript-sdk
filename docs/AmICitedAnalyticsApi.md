@@ -21,6 +21,7 @@ All URIs are relative to *https://api.flowhunt.io*
 |[**getSetupStatus**](#getsetupstatus) | **GET** /v2/amicited/analytics/setup-status | Get Setup Status|
 |[**getShoppingMetrics**](#getshoppingmetrics) | **GET** /v2/amicited/analytics/shopping | Get Shopping Metrics|
 |[**getSourceDetail**](#getsourcedetail) | **GET** /v2/amicited/analytics/source-detail | Get Source Detail|
+|[**getSourceGroups**](#getsourcegroups) | **GET** /v2/amicited/analytics/sources-metrics/groups | Get Source Groups|
 |[**getSourceUrls**](#getsourceurls) | **GET** /v2/amicited/analytics/sources-metrics/urls | Get Source Urls|
 |[**getSourcesMetrics**](#getsourcesmetrics) | **GET** /v2/amicited/analytics/sources-metrics | Get Sources Metrics|
 |[**listPromptCitationReports**](#listpromptcitationreports) | **GET** /v2/amicited/analytics/prompt-citation-analysis/reports | List Prompt Citation Reports|
@@ -102,9 +103,9 @@ let days: number; //Window size ending today (UTC). (optional) (default to 30)
 let startDate: string; //First day of a custom range (UTC). With end_date, overrides days. (optional) (default to undefined)
 let endDate: string; //Last day of a custom range, inclusive (UTC). (optional) (default to undefined)
 let topN: number; //How many of the top-cited source domains to include alongside the brand\'s own domain. (optional) (default to 5)
-let provider: string; //Restrict the series to a single AI provider (e.g. \'chatgpt\', \'google_ai_overview\'). Omit for all providers. (optional) (default to undefined)
+let provider: string; //Any of 1–32 comma-separated provider slugs. (optional) (default to undefined)
 let country: string; //Restrict results to a single tracking country (ISO alpha-2, e.g. \'US\', \'DE\'). Omit for all countries. (optional) (default to undefined)
-let tagId: string; //Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional) (default to undefined)
+let tagId: string; //Any of 1–100 comma-separated tag UUIDs. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getCitationsTimeseries(
     workspaceId,
@@ -129,9 +130,9 @@ const { status, data } = await apiInstance.getCitationsTimeseries(
 | **startDate** | [**string**] | First day of a custom range (UTC). With end_date, overrides days. | (optional) defaults to undefined|
 | **endDate** | [**string**] | Last day of a custom range, inclusive (UTC). | (optional) defaults to undefined|
 | **topN** | [**number**] | How many of the top-cited source domains to include alongside the brand\&#39;s own domain. | (optional) defaults to 5|
-| **provider** | [**string**] | Restrict the series to a single AI provider (e.g. \&#39;chatgpt\&#39;, \&#39;google_ai_overview\&#39;). Omit for all providers. | (optional) defaults to undefined|
+| **provider** | [**string**] | Any of 1–32 comma-separated provider slugs. | (optional) defaults to undefined|
 | **country** | [**string**] | Restrict results to a single tracking country (ISO alpha-2, e.g. \&#39;US\&#39;, \&#39;DE\&#39;). Omit for all countries. | (optional) defaults to undefined|
-| **tagId** | [**string**] | Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. | (optional) defaults to undefined|
+| **tagId** | [**string**] | Any of 1–100 comma-separated tag UUIDs. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -178,9 +179,9 @@ let days: number; //Window size ending today (UTC). (optional) (default to 30)
 let startDate: string; //First day of a custom range (UTC). With end_date, overrides days. (optional) (default to undefined)
 let endDate: string; //Last day of a custom range, inclusive (UTC). (optional) (default to undefined)
 let recentLimit: number; // (optional) (default to 8)
-let provider: string; //Restrict the whole dashboard to a single AI provider (e.g. \'chatgpt\', \'google_ai_overview\'). Omit for all providers. (optional) (default to undefined)
+let provider: string; //Any of 1–32 comma-separated provider slugs. (optional) (default to undefined)
 let country: string; //Restrict results to a single tracking country (ISO alpha-2, e.g. \'US\', \'DE\'). Omit for all countries. (optional) (default to undefined)
-let tagId: string; //Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional) (default to undefined)
+let tagId: string; //Any of 1–100 comma-separated tag UUIDs. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getDashboardMetrics(
     workspaceId,
@@ -205,9 +206,9 @@ const { status, data } = await apiInstance.getDashboardMetrics(
 | **startDate** | [**string**] | First day of a custom range (UTC). With end_date, overrides days. | (optional) defaults to undefined|
 | **endDate** | [**string**] | Last day of a custom range, inclusive (UTC). | (optional) defaults to undefined|
 | **recentLimit** | [**number**] |  | (optional) defaults to 8|
-| **provider** | [**string**] | Restrict the whole dashboard to a single AI provider (e.g. \&#39;chatgpt\&#39;, \&#39;google_ai_overview\&#39;). Omit for all providers. | (optional) defaults to undefined|
+| **provider** | [**string**] | Any of 1–32 comma-separated provider slugs. | (optional) defaults to undefined|
 | **country** | [**string**] | Restrict results to a single tracking country (ISO alpha-2, e.g. \&#39;US\&#39;, \&#39;DE\&#39;). Omit for all countries. | (optional) defaults to undefined|
-| **tagId** | [**string**] | Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. | (optional) defaults to undefined|
+| **tagId** | [**string**] | Any of 1–100 comma-separated tag UUIDs. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -751,9 +752,9 @@ const apiInstance = new AmICitedAnalyticsApi(configuration);
 let workspaceId: string; //Workspace scope (default to undefined)
 let domainId: string; //AmICited domain (default to undefined)
 let promptId: string; //Prompt to map (default to undefined)
-let days: number; //Range (days) the per-domain weighted position score covers; ignored when start_date and end_date are given (optional) (default to 30)
+let days: number; //Window size ending today (UTC). (optional) (default to 30)
 let startDate: string; //First day (UTC) of a custom range; needs end_date (optional) (default to undefined)
-let endDate: string; //Last day (UTC) of a custom range of at most 365 days; overrides days (optional) (default to undefined)
+let endDate: string; //Last day (UTC) of a custom range of at most 3660 days; overrides days (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getPromptSemanticMap(
     workspaceId,
@@ -772,9 +773,9 @@ const { status, data } = await apiInstance.getPromptSemanticMap(
 | **workspaceId** | [**string**] | Workspace scope | defaults to undefined|
 | **domainId** | [**string**] | AmICited domain | defaults to undefined|
 | **promptId** | [**string**] | Prompt to map | defaults to undefined|
-| **days** | [**number**] | Range (days) the per-domain weighted position score covers; ignored when start_date and end_date are given | (optional) defaults to 30|
+| **days** | [**number**] | Window size ending today (UTC). | (optional) defaults to 30|
 | **startDate** | [**string**] | First day (UTC) of a custom range; needs end_date | (optional) defaults to undefined|
-| **endDate** | [**string**] | Last day (UTC) of a custom range of at most 365 days; overrides days | (optional) defaults to undefined|
+| **endDate** | [**string**] | Last day (UTC) of a custom range of at most 3660 days; overrides days | (optional) defaults to undefined|
 
 
 ### Return type
@@ -878,14 +879,15 @@ let domainId: string; //AmICited domain to summarise (default to undefined)
 let days: number; //Window size ending today (UTC). (optional) (default to 30)
 let startDate: string; //First day of a custom range (UTC). With end_date, overrides days. (optional) (default to undefined)
 let endDate: string; //Last day of a custom range, inclusive (UTC). (optional) (default to undefined)
-let provider: string; //Restrict every figure to a single AI provider (e.g. \'chatgpt\', \'google_ai_overview\'). Omit for all providers. (optional) (default to undefined)
+let provider: string; //Any of 1–32 comma-separated provider slugs. (optional) (default to undefined)
 let country: string; //Restrict results to a single tracking country (ISO alpha-2, e.g. \'US\', \'DE\'). Omit for all countries. (optional) (default to undefined)
-let tagId: string; //Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional) (default to undefined)
+let tagId: string; //Any of 1–100 comma-separated tag UUIDs. (optional) (default to undefined)
 let search: string; //Case-insensitive substring match on the prompt text. Omit or empty for no text filter. Stacks with the other filters. (optional) (default to undefined)
 let limit: number; //How many prompt rows to return. Defaults to the whole set. (optional) (default to 500)
 let offset: number; //Row offset the page starts at. (optional) (default to 0)
 let status: 'cited' | 'missing' | 'processing' | 'failed'; //Restrict the returned rows to one citation outcome (\'cited\', \'missing\') or scrape-lifecycle state (\'processing\', \'failed\'). Omit for all. Does not affect the header stats. (optional) (default to undefined)
 let schedule: AmICitedPromptSchedule; //Restrict the returned rows to one scan cadence (e.g. \'daily\'). Omit for all cadences. (optional) (default to undefined)
+let collector: 'desktop' | 'cloud'; //Only prompts AmICited Desktop checks (\'desktop\') or the cloud checks (\'cloud\'). Omit for both. On prompts-metrics it narrows the rows, not the header stats. (optional) (default to undefined)
 let article: 'with' | 'without'; //Restrict the returned rows to the prompts that have already produced an article (\'with\') or have not produced one yet (\'without\'). Omit for both. Does not affect the header stats. (optional) (default to undefined)
 let intent: string; //Restrict the returned rows to the prompts whose search intent is this one. A prompt nothing has labelled yet is excluded by any intent. Omit for every prompt. Does not affect the header stats. (optional) (default to undefined)
 let promptId: Array<string>; //Restrict the returned rows to these prompts (repeat the parameter for several). Omit for every prompt. Does not affect the header stats. (optional) (default to undefined)
@@ -904,6 +906,7 @@ const { status, data } = await apiInstance.getPromptsMetrics(
     offset,
     status,
     schedule,
+    collector,
     article,
     intent,
     promptId
@@ -919,14 +922,15 @@ const { status, data } = await apiInstance.getPromptsMetrics(
 | **days** | [**number**] | Window size ending today (UTC). | (optional) defaults to 30|
 | **startDate** | [**string**] | First day of a custom range (UTC). With end_date, overrides days. | (optional) defaults to undefined|
 | **endDate** | [**string**] | Last day of a custom range, inclusive (UTC). | (optional) defaults to undefined|
-| **provider** | [**string**] | Restrict every figure to a single AI provider (e.g. \&#39;chatgpt\&#39;, \&#39;google_ai_overview\&#39;). Omit for all providers. | (optional) defaults to undefined|
+| **provider** | [**string**] | Any of 1–32 comma-separated provider slugs. | (optional) defaults to undefined|
 | **country** | [**string**] | Restrict results to a single tracking country (ISO alpha-2, e.g. \&#39;US\&#39;, \&#39;DE\&#39;). Omit for all countries. | (optional) defaults to undefined|
-| **tagId** | [**string**] | Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. | (optional) defaults to undefined|
+| **tagId** | [**string**] | Any of 1–100 comma-separated tag UUIDs. | (optional) defaults to undefined|
 | **search** | [**string**] | Case-insensitive substring match on the prompt text. Omit or empty for no text filter. Stacks with the other filters. | (optional) defaults to undefined|
 | **limit** | [**number**] | How many prompt rows to return. Defaults to the whole set. | (optional) defaults to 500|
 | **offset** | [**number**] | Row offset the page starts at. | (optional) defaults to 0|
 | **status** | [**&#39;cited&#39; | &#39;missing&#39; | &#39;processing&#39; | &#39;failed&#39;**]**Array<&#39;cited&#39; &#124; &#39;missing&#39; &#124; &#39;processing&#39; &#124; &#39;failed&#39;>** | Restrict the returned rows to one citation outcome (\&#39;cited\&#39;, \&#39;missing\&#39;) or scrape-lifecycle state (\&#39;processing\&#39;, \&#39;failed\&#39;). Omit for all. Does not affect the header stats. | (optional) defaults to undefined|
 | **schedule** | **AmICitedPromptSchedule** | Restrict the returned rows to one scan cadence (e.g. \&#39;daily\&#39;). Omit for all cadences. | (optional) defaults to undefined|
+| **collector** | [**&#39;desktop&#39; | &#39;cloud&#39;**]**Array<&#39;desktop&#39; &#124; &#39;cloud&#39;>** | Only prompts AmICited Desktop checks (\&#39;desktop\&#39;) or the cloud checks (\&#39;cloud\&#39;). Omit for both. On prompts-metrics it narrows the rows, not the header stats. | (optional) defaults to undefined|
 | **article** | [**&#39;with&#39; | &#39;without&#39;**]**Array<&#39;with&#39; &#124; &#39;without&#39;>** | Restrict the returned rows to the prompts that have already produced an article (\&#39;with\&#39;) or have not produced one yet (\&#39;without\&#39;). Omit for both. Does not affect the header stats. | (optional) defaults to undefined|
 | **intent** | [**string**] | Restrict the returned rows to the prompts whose search intent is this one. A prompt nothing has labelled yet is excluded by any intent. Omit for every prompt. Does not affect the header stats. | (optional) defaults to undefined|
 | **promptId** | **Array&lt;string&gt;** | Restrict the returned rows to these prompts (repeat the parameter for several). Omit for every prompt. Does not affect the header stats. | (optional) defaults to undefined|
@@ -971,9 +975,11 @@ const configuration = new Configuration();
 const apiInstance = new AmICitedAnalyticsApi(configuration);
 
 let workspaceId: string; //Workspace scope (default to undefined)
+let domainId: string; //Domain to report on; omit before a domain exists (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getSetupStatus(
-    workspaceId
+    workspaceId,
+    domainId
 );
 ```
 
@@ -982,6 +988,7 @@ const { status, data } = await apiInstance.getSetupStatus(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **workspaceId** | [**string**] | Workspace scope | defaults to undefined|
+| **domainId** | [**string**] | Domain to report on; omit before a domain exists | (optional) defaults to undefined|
 
 
 ### Return type
@@ -1027,9 +1034,9 @@ let domainId: string; //AmICited domain to report on (default to undefined)
 let days: number; //Window size ending today (UTC). (optional) (default to 30)
 let startDate: string; //First day of a custom range (UTC). With end_date, overrides days. (optional) (default to undefined)
 let endDate: string; //Last day of a custom range, inclusive (UTC). (optional) (default to undefined)
-let provider: string; //Restrict every figure to the product cards one provider showed: \'chatgpt\' or \'GoogleSearch\'. Omit for all providers. (optional) (default to undefined)
+let provider: string; //Any of 1–32 comma-separated provider slugs. (optional) (default to undefined)
 let country: string; //Restrict results to a single tracking country (ISO alpha-2, e.g. \'US\', \'DE\'). Omit for all countries. (optional) (default to undefined)
-let tagId: string; //Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional) (default to undefined)
+let tagId: string; //Any of 1–100 comma-separated tag UUIDs. (optional) (default to undefined)
 let placement: ShoppingPlacement; //\'free\' for ChatGPT\'s product cards and Google\'s free listings, \'ads\' for Google Shopping ads. Omit for both. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getShoppingMetrics(
@@ -1054,9 +1061,9 @@ const { status, data } = await apiInstance.getShoppingMetrics(
 | **days** | [**number**] | Window size ending today (UTC). | (optional) defaults to 30|
 | **startDate** | [**string**] | First day of a custom range (UTC). With end_date, overrides days. | (optional) defaults to undefined|
 | **endDate** | [**string**] | Last day of a custom range, inclusive (UTC). | (optional) defaults to undefined|
-| **provider** | [**string**] | Restrict every figure to the product cards one provider showed: \&#39;chatgpt\&#39; or \&#39;GoogleSearch\&#39;. Omit for all providers. | (optional) defaults to undefined|
+| **provider** | [**string**] | Any of 1–32 comma-separated provider slugs. | (optional) defaults to undefined|
 | **country** | [**string**] | Restrict results to a single tracking country (ISO alpha-2, e.g. \&#39;US\&#39;, \&#39;DE\&#39;). Omit for all countries. | (optional) defaults to undefined|
-| **tagId** | [**string**] | Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. | (optional) defaults to undefined|
+| **tagId** | [**string**] | Any of 1–100 comma-separated tag UUIDs. | (optional) defaults to undefined|
 | **placement** | **ShoppingPlacement** | \&#39;free\&#39; for ChatGPT\&#39;s product cards and Google\&#39;s free listings, \&#39;ads\&#39; for Google Shopping ads. Omit for both. | (optional) defaults to undefined|
 
 
@@ -1085,7 +1092,7 @@ const { status, data } = await apiInstance.getShoppingMetrics(
 # **getSourceDetail**
 > AmICitedSourceDetailResponse getSourceDetail()
 
-Drill-down for one cited host (the Sources drawer): its top cited pages and the individual AI responses that cited it, each resolved back to the prompt it answered. Optionally scoped to a single provider.
+Drill-down for one cited host (the Sources drawer): its top cited pages and the individual AI responses that cited it, each resolved back to the prompt it answered.
 
 ### Example
 
@@ -1104,8 +1111,9 @@ let host: string; //Cited host (default to undefined)
 let days: number; //Window size ending today (UTC). (optional) (default to 30)
 let startDate: string; //First day of a custom range (UTC). With end_date, overrides days. (optional) (default to undefined)
 let endDate: string; //Last day of a custom range, inclusive (UTC). (optional) (default to undefined)
-let provider: string; //Restrict the pages/responses to a single AI provider. Omit for all. (optional) (default to undefined)
+let provider: string; //Any of 1–32 comma-separated provider slugs. (optional) (default to undefined)
 let country: string; //Restrict results to a single tracking country (ISO alpha-2, e.g. \'US\', \'DE\'). Omit for all countries. (optional) (default to undefined)
+let tagId: string; //Any of 1–100 comma-separated tag UUIDs. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getSourceDetail(
     workspaceId,
@@ -1115,7 +1123,8 @@ const { status, data } = await apiInstance.getSourceDetail(
     startDate,
     endDate,
     provider,
-    country
+    country,
+    tagId
 );
 ```
 
@@ -1129,13 +1138,101 @@ const { status, data } = await apiInstance.getSourceDetail(
 | **days** | [**number**] | Window size ending today (UTC). | (optional) defaults to 30|
 | **startDate** | [**string**] | First day of a custom range (UTC). With end_date, overrides days. | (optional) defaults to undefined|
 | **endDate** | [**string**] | Last day of a custom range, inclusive (UTC). | (optional) defaults to undefined|
-| **provider** | [**string**] | Restrict the pages/responses to a single AI provider. Omit for all. | (optional) defaults to undefined|
+| **provider** | [**string**] | Any of 1–32 comma-separated provider slugs. | (optional) defaults to undefined|
 | **country** | [**string**] | Restrict results to a single tracking country (ISO alpha-2, e.g. \&#39;US\&#39;, \&#39;DE\&#39;). Omit for all countries. | (optional) defaults to undefined|
+| **tagId** | [**string**] | Any of 1–100 comma-separated tag UUIDs. | (optional) defaults to undefined|
 
 
 ### Return type
 
 **AmICitedSourceDetailResponse**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getSourceGroups**
+> AmICitedSourceGroupsResponse getSourceGroups()
+
+
+### Example
+
+```typescript
+import {
+    AmICitedAnalyticsApi,
+    Configuration
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new AmICitedAnalyticsApi(configuration);
+
+let workspaceId: string; //Workspace scope (default to undefined)
+let domainId: string; //AmICited domain to summarise (default to undefined)
+let days: number; //Window size ending today (UTC). (optional) (default to 30)
+let startDate: string; //First day of a custom range (UTC). With end_date, overrides days. (optional) (default to undefined)
+let endDate: string; //Last day of a custom range, inclusive (UTC). (optional) (default to undefined)
+let provider: string; //Any of 1–32 comma-separated provider slugs. (optional) (default to undefined)
+let country: string; //Restrict the rows to a single tracking country. (optional) (default to undefined)
+let tagId: string; //Any of 1–100 comma-separated tag UUIDs. (optional) (default to undefined)
+let segment: CitationSegment; //Narrow to one slice of the cited sources. (optional) (default to undefined)
+let urlQuery: string; //Keep only cited URLs containing this text (case-insensitive). (optional) (default to undefined)
+let groupBy: 'domain' | 'subreddit'; // (optional) (default to 'domain')
+let limit: number; //How many groups to return. (optional) (default to 25)
+let offset: number; //Row offset the page starts at. (optional) (default to 0)
+
+const { status, data } = await apiInstance.getSourceGroups(
+    workspaceId,
+    domainId,
+    days,
+    startDate,
+    endDate,
+    provider,
+    country,
+    tagId,
+    segment,
+    urlQuery,
+    groupBy,
+    limit,
+    offset
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **workspaceId** | [**string**] | Workspace scope | defaults to undefined|
+| **domainId** | [**string**] | AmICited domain to summarise | defaults to undefined|
+| **days** | [**number**] | Window size ending today (UTC). | (optional) defaults to 30|
+| **startDate** | [**string**] | First day of a custom range (UTC). With end_date, overrides days. | (optional) defaults to undefined|
+| **endDate** | [**string**] | Last day of a custom range, inclusive (UTC). | (optional) defaults to undefined|
+| **provider** | [**string**] | Any of 1–32 comma-separated provider slugs. | (optional) defaults to undefined|
+| **country** | [**string**] | Restrict the rows to a single tracking country. | (optional) defaults to undefined|
+| **tagId** | [**string**] | Any of 1–100 comma-separated tag UUIDs. | (optional) defaults to undefined|
+| **segment** | **CitationSegment** | Narrow to one slice of the cited sources. | (optional) defaults to undefined|
+| **urlQuery** | [**string**] | Keep only cited URLs containing this text (case-insensitive). | (optional) defaults to undefined|
+| **groupBy** | [**&#39;domain&#39; | &#39;subreddit&#39;**]**Array<&#39;domain&#39; &#124; &#39;subreddit&#39;>** |  | (optional) defaults to 'domain'|
+| **limit** | [**number**] | How many groups to return. | (optional) defaults to 25|
+| **offset** | [**number**] | Row offset the page starts at. | (optional) defaults to 0|
+
+
+### Return type
+
+**AmICitedSourceGroupsResponse**
 
 ### Authorization
 
@@ -1176,9 +1273,9 @@ let domainId: string; //AmICited domain to summarise (default to undefined)
 let days: number; //Window size ending today (UTC). (optional) (default to 30)
 let startDate: string; //First day of a custom range (UTC). With end_date, overrides days. (optional) (default to undefined)
 let endDate: string; //Last day of a custom range, inclusive (UTC). (optional) (default to undefined)
-let provider: string; //Restrict the rows to a single AI provider. (optional) (default to undefined)
+let provider: string; //Any of 1–32 comma-separated provider slugs. (optional) (default to undefined)
 let country: string; //Restrict the rows to a single tracking country. (optional) (default to undefined)
-let tagId: string; //Restrict the rows to prompts assigned to this tag. (optional) (default to undefined)
+let tagId: string; //Any of 1–100 comma-separated tag UUIDs. (optional) (default to undefined)
 let segment: CitationSegment; //Narrow to one slice of the cited sources. (optional) (default to undefined)
 let urlQuery: string; //Keep only cited URLs containing this text (case-insensitive). (optional) (default to undefined)
 let pageType: string; //Keep only pages with this page type. (optional) (default to undefined)
@@ -1215,9 +1312,9 @@ const { status, data } = await apiInstance.getSourceUrls(
 | **days** | [**number**] | Window size ending today (UTC). | (optional) defaults to 30|
 | **startDate** | [**string**] | First day of a custom range (UTC). With end_date, overrides days. | (optional) defaults to undefined|
 | **endDate** | [**string**] | Last day of a custom range, inclusive (UTC). | (optional) defaults to undefined|
-| **provider** | [**string**] | Restrict the rows to a single AI provider. | (optional) defaults to undefined|
+| **provider** | [**string**] | Any of 1–32 comma-separated provider slugs. | (optional) defaults to undefined|
 | **country** | [**string**] | Restrict the rows to a single tracking country. | (optional) defaults to undefined|
-| **tagId** | [**string**] | Restrict the rows to prompts assigned to this tag. | (optional) defaults to undefined|
+| **tagId** | [**string**] | Any of 1–100 comma-separated tag UUIDs. | (optional) defaults to undefined|
 | **segment** | **CitationSegment** | Narrow to one slice of the cited sources. | (optional) defaults to undefined|
 | **urlQuery** | [**string**] | Keep only cited URLs containing this text (case-insensitive). | (optional) defaults to undefined|
 | **pageType** | [**string**] | Keep only pages with this page type. | (optional) defaults to undefined|
@@ -1270,9 +1367,9 @@ let domainId: string; //AmICited domain to summarise (default to undefined)
 let days: number; //Window size ending today (UTC). (optional) (default to 30)
 let startDate: string; //First day of a custom range (UTC). With end_date, overrides days. (optional) (default to undefined)
 let endDate: string; //Last day of a custom range, inclusive (UTC). (optional) (default to undefined)
-let provider: string; //Restrict every figure to a single AI provider (e.g. \'chatgpt\', \'google_ai_overview\'). Omit for all providers. (optional) (default to undefined)
+let provider: string; //Any of 1–32 comma-separated provider slugs. (optional) (default to undefined)
 let country: string; //Restrict results to a single tracking country (ISO alpha-2, e.g. \'US\', \'DE\'). Omit for all countries. (optional) (default to undefined)
-let tagId: string; //Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional) (default to undefined)
+let tagId: string; //Any of 1–100 comma-separated tag UUIDs. (optional) (default to undefined)
 let segment: CitationSegment; //Narrow every figure to one slice of the cited sources: \'offsite\' (every host but the tracked domain), a platform (\'youtube\', \'linkedin\', \'reddit\', \'facebook\', \'medium\', \'wikipedia\', \'x\'), or a source type (\'ugc\' for every platform, \'edu\', \'org\', \'other\'). Omit for all sources. (optional) (default to undefined)
 let urlQuery: string; //Narrow every figure to cited URLs containing this text (case-insensitive). (optional) (default to undefined)
 
@@ -1299,9 +1396,9 @@ const { status, data } = await apiInstance.getSourcesMetrics(
 | **days** | [**number**] | Window size ending today (UTC). | (optional) defaults to 30|
 | **startDate** | [**string**] | First day of a custom range (UTC). With end_date, overrides days. | (optional) defaults to undefined|
 | **endDate** | [**string**] | Last day of a custom range, inclusive (UTC). | (optional) defaults to undefined|
-| **provider** | [**string**] | Restrict every figure to a single AI provider (e.g. \&#39;chatgpt\&#39;, \&#39;google_ai_overview\&#39;). Omit for all providers. | (optional) defaults to undefined|
+| **provider** | [**string**] | Any of 1–32 comma-separated provider slugs. | (optional) defaults to undefined|
 | **country** | [**string**] | Restrict results to a single tracking country (ISO alpha-2, e.g. \&#39;US\&#39;, \&#39;DE\&#39;). Omit for all countries. | (optional) defaults to undefined|
-| **tagId** | [**string**] | Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. | (optional) defaults to undefined|
+| **tagId** | [**string**] | Any of 1–100 comma-separated tag UUIDs. | (optional) defaults to undefined|
 | **segment** | **CitationSegment** | Narrow every figure to one slice of the cited sources: \&#39;offsite\&#39; (every host but the tracked domain), a platform (\&#39;youtube\&#39;, \&#39;linkedin\&#39;, \&#39;reddit\&#39;, \&#39;facebook\&#39;, \&#39;medium\&#39;, \&#39;wikipedia\&#39;, \&#39;x\&#39;), or a source type (\&#39;ugc\&#39; for every platform, \&#39;edu\&#39;, \&#39;org\&#39;, \&#39;other\&#39;). Omit for all sources. | (optional) defaults to undefined|
 | **urlQuery** | [**string**] | Narrow every figure to cited URLs containing this text (case-insensitive). | (optional) defaults to undefined|
 

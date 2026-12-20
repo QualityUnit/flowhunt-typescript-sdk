@@ -475,7 +475,7 @@ const apiInstance = new FineTuningsApi(configuration);
 
 let ftType: FTType; // (default to undefined)
 let workspaceId: string; // (default to undefined)
-let file: string; // (default to undefined)
+let file: File; // (default to undefined)
 
 const { status, data } = await apiInstance.uploadImageFt(
     ftType,
@@ -490,7 +490,7 @@ const { status, data } = await apiInstance.uploadImageFt(
 |------------- | ------------- | ------------- | -------------|
 | **ftType** | **FTType** |  | defaults to undefined|
 | **workspaceId** | [**string**] |  | defaults to undefined|
-| **file** | [**string**] |  | defaults to undefined|
+| **file** | [**File**] |  | defaults to undefined|
 
 
 ### Return type

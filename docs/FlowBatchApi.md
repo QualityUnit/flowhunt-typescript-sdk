@@ -1414,7 +1414,7 @@ const apiInstance = new FlowBatchApi(configuration);
 let flowId: string; // (default to undefined)
 let batchRunId: string; // (default to undefined)
 let workspaceId: string; // (default to undefined)
-let file: string; // (default to undefined)
+let file: File; // (default to undefined)
 
 const { status, data } = await apiInstance.importCsv(
     flowId,
@@ -1431,7 +1431,7 @@ const { status, data } = await apiInstance.importCsv(
 | **flowId** | [**string**] |  | defaults to undefined|
 | **batchRunId** | [**string**] |  | defaults to undefined|
 | **workspaceId** | [**string**] |  | defaults to undefined|
-| **file** | [**string**] |  | defaults to undefined|
+| **file** | [**File**] |  | defaults to undefined|
 
 
 ### Return type
@@ -1475,7 +1475,7 @@ const apiInstance = new FlowBatchApi(configuration);
 let flowId: string; // (default to undefined)
 let batchRunId: string; // (default to undefined)
 let workspaceId: string; // (default to undefined)
-let file: string; // (default to undefined)
+let file: File; // (default to undefined)
 
 const { status, data } = await apiInstance.importCsv_0(
     flowId,
@@ -1492,7 +1492,7 @@ const { status, data } = await apiInstance.importCsv_0(
 | **flowId** | [**string**] |  | defaults to undefined|
 | **batchRunId** | [**string**] |  | defaults to undefined|
 | **workspaceId** | [**string**] |  | defaults to undefined|
-| **file** | [**string**] |  | defaults to undefined|
+| **file** | [**File**] |  | defaults to undefined|
 
 
 ### Return type

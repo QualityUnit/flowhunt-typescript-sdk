@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **engines_missing** | **number** |  | [optional] [default to 0]
 **last_refreshed** | **string** |  | [optional] [default to undefined]
 **ad_responses** | **number** |  | [optional] [default to 0]
+**ad_runs** | **number** |  | [optional] [default to undefined]
 **ad_response_share** | **number** |  | [optional] [default to 0.0]
 **ads** | **number** |  | [optional] [default to 0]
 **product_responses** | **number** |  | [optional] [default to 0]
@@ -33,6 +34,7 @@ const instance: AmICitedPromptDetailTotals = {
     engines_missing,
     last_refreshed,
     ad_responses,
+    ad_runs,
     ad_response_share,
     ads,
     product_responses,

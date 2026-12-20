@@ -13,6 +13,7 @@ All URIs are relative to *https://api.flowhunt.io*
 |[**getSiteAuditAnchorAlignment**](#getsiteauditanchoralignment) | **GET** /v2/amicited/domains/{domain_id}/site-audit/anchor-alignment | Get Site Audit Anchor Alignment|
 |[**getSiteAuditAnchorTexts**](#getsiteauditanchortexts) | **GET** /v2/amicited/domains/{domain_id}/site-audit/anchor-texts | Get Site Audit Anchor Texts|
 |[**getSiteAuditInternalLinks**](#getsiteauditinternallinks) | **GET** /v2/amicited/domains/{domain_id}/site-audit/internal-links | Get Site Audit Internal Links|
+|[**getSiteAuditLiveResults**](#getsiteauditliveresults) | **GET** /v2/amicited/domains/{domain_id}/site-audit/runs/{run_id}/live | Get Site Audit Live Results|
 |[**getSiteAuditOverview**](#getsiteauditoverview) | **GET** /v2/amicited/domains/{domain_id}/site-audit/overview | Get Site Audit Overview|
 |[**getSiteAuditResponseTimes**](#getsiteauditresponsetimes) | **GET** /v2/amicited/domains/{domain_id}/site-audit/response-times | Get Site Audit Response Times|
 |[**getSiteAuditRuleLinkDrift**](#getsiteauditrulelinkdrift) | **GET** /v2/amicited/domains/{domain_id}/site-audit/rule-link-drift | Get Site Audit Rule Link Drift|
@@ -30,6 +31,7 @@ All URIs are relative to *https://api.flowhunt.io*
 |[**listSiteAuditRuns**](#listsiteauditruns) | **GET** /v2/amicited/domains/{domain_id}/site-audit/runs | List Site Audit Runs|
 |[**quoteSiteAudit**](#quotesiteaudit) | **POST** /v2/amicited/domains/{domain_id}/site-audit/quotes | Quote Site Audit|
 |[**readSiteAuditSitemapDiscovery**](#readsiteauditsitemapdiscovery) | **POST** /v2/amicited/domains/{domain_id}/site-audit/sitemap-discoveries/{discovery_id}/read | Read Site Audit Sitemap Discovery|
+|[**runSiteAuditNow**](#runsiteauditnow) | **POST** /v2/amicited/domains/{domain_id}/site-audit/runs/{run_id}/run-now | Run Site Audit Now|
 |[**stopSiteAudit**](#stopsiteaudit) | **POST** /v2/amicited/domains/{domain_id}/site-audit/runs/{run_id}/stop | Stop Site Audit|
 
 # **confirmSiteAudit**
@@ -579,6 +581,79 @@ const { status, data } = await apiInstance.getSiteAuditInternalLinks(
 ### Return type
 
 **SiteAuditInternalLinksResponse**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getSiteAuditLiveResults**
+> SiteAuditLiveResponse getSiteAuditLiveResults()
+
+Return durable extraction facts while one audit run is live.
+
+### Example
+
+```typescript
+import {
+    AmICitedSiteAuditApi,
+    Configuration
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new AmICitedSiteAuditApi(configuration);
+
+let domainId: string; // (default to undefined)
+let runId: string; // (default to undefined)
+let workspaceId: string; //Workspace scope (default to undefined)
+let limit: number; // (optional) (default to 50)
+let offset: number; // (optional) (default to 0)
+let sort: 'url' | 'status' | 'response_ms' | 'word_count' | 'fetched_at' | 'internal_links' | 'external_links'; // (optional) (default to undefined)
+let descending: boolean; // (optional) (default to undefined)
+let search: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.getSiteAuditLiveResults(
+    domainId,
+    runId,
+    workspaceId,
+    limit,
+    offset,
+    sort,
+    descending,
+    search
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **domainId** | [**string**] |  | defaults to undefined|
+| **runId** | [**string**] |  | defaults to undefined|
+| **workspaceId** | [**string**] | Workspace scope | defaults to undefined|
+| **limit** | [**number**] |  | (optional) defaults to 50|
+| **offset** | [**number**] |  | (optional) defaults to 0|
+| **sort** | [**&#39;url&#39; | &#39;status&#39; | &#39;response_ms&#39; | &#39;word_count&#39; | &#39;fetched_at&#39; | &#39;internal_links&#39; | &#39;external_links&#39;**]**Array<&#39;url&#39; &#124; &#39;status&#39; &#124; &#39;response_ms&#39; &#124; &#39;word_count&#39; &#124; &#39;fetched_at&#39; &#124; &#39;internal_links&#39; &#124; &#39;external_links&#39;>** |  | (optional) defaults to undefined|
+| **descending** | [**boolean**] |  | (optional) defaults to undefined|
+| **search** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**SiteAuditLiveResponse**
 
 ### Authorization
 
@@ -1175,6 +1250,9 @@ let code: string; //Issue code from the site-audit overview (default to undefine
 let runId: string; // (optional) (default to undefined)
 let limit: number; // (optional) (default to 50)
 let offset: number; // (optional) (default to 0)
+let sort: 'url' | 'status' | 'title' | 'pagerank' | 'inbound' | 'depth'; // (optional) (default to undefined)
+let descending: boolean; // (optional) (default to undefined)
+let search: string; // (optional) (default to undefined)
 
 const { status, data } = await apiInstance.listSiteAuditIssues(
     domainId,
@@ -1182,7 +1260,10 @@ const { status, data } = await apiInstance.listSiteAuditIssues(
     code,
     runId,
     limit,
-    offset
+    offset,
+    sort,
+    descending,
+    search
 );
 ```
 
@@ -1196,6 +1277,9 @@ const { status, data } = await apiInstance.listSiteAuditIssues(
 | **runId** | [**string**] |  | (optional) defaults to undefined|
 | **limit** | [**number**] |  | (optional) defaults to 50|
 | **offset** | [**number**] |  | (optional) defaults to 0|
+| **sort** | [**&#39;url&#39; | &#39;status&#39; | &#39;title&#39; | &#39;pagerank&#39; | &#39;inbound&#39; | &#39;depth&#39;**]**Array<&#39;url&#39; &#124; &#39;status&#39; &#124; &#39;title&#39; &#124; &#39;pagerank&#39; &#124; &#39;inbound&#39; &#124; &#39;depth&#39;>** |  | (optional) defaults to undefined|
+| **descending** | [**boolean**] |  | (optional) defaults to undefined|
+| **search** | [**string**] |  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -1240,12 +1324,18 @@ let domainId: string; // (default to undefined)
 let workspaceId: string; //Workspace scope (default to undefined)
 let limit: number; // (optional) (default to 50)
 let offset: number; // (optional) (default to 0)
+let sort: 'host' | 'links' | 'source_pages' | 'nofollow_links' | 'first_seen' | 'last_seen'; // (optional) (default to undefined)
+let descending: boolean; // (optional) (default to undefined)
+let search: string; // (optional) (default to undefined)
 
 const { status, data } = await apiInstance.listSiteAuditOutboundDomains(
     domainId,
     workspaceId,
     limit,
-    offset
+    offset,
+    sort,
+    descending,
+    search
 );
 ```
 
@@ -1257,6 +1347,9 @@ const { status, data } = await apiInstance.listSiteAuditOutboundDomains(
 | **workspaceId** | [**string**] | Workspace scope | defaults to undefined|
 | **limit** | [**number**] |  | (optional) defaults to 50|
 | **offset** | [**number**] |  | (optional) defaults to 0|
+| **sort** | [**&#39;host&#39; | &#39;links&#39; | &#39;source_pages&#39; | &#39;nofollow_links&#39; | &#39;first_seen&#39; | &#39;last_seen&#39;**]**Array<&#39;host&#39; &#124; &#39;links&#39; &#124; &#39;source_pages&#39; &#124; &#39;nofollow_links&#39; &#124; &#39;first_seen&#39; &#124; &#39;last_seen&#39;>** |  | (optional) defaults to undefined|
+| **descending** | [**boolean**] |  | (optional) defaults to undefined|
+| **search** | [**string**] |  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -1370,7 +1463,7 @@ const apiInstance = new AmICitedSiteAuditApi(configuration);
 let domainId: string; // (default to undefined)
 let workspaceId: string; //Workspace scope (default to undefined)
 let runId: string; // (optional) (default to undefined)
-let sort: string; // (optional) (default to 'pagerank')
+let sort: 'pagerank' | 'inbound' | 'organic_clicks' | 'organic_impressions' | 'paid_clicks' | 'depth' | 'issues' | 'link_equity_gap' | 'fetched' | 'url' | 'title' | 'status' | 'response_ms' | 'word_count' | 'outbound'; // (optional) (default to 'pagerank')
 let descending: boolean; // (optional) (default to true)
 let search: string; // (optional) (default to undefined)
 let pageType: string; // (optional) (default to undefined)
@@ -1403,7 +1496,7 @@ const { status, data } = await apiInstance.listSiteAuditPages(
 | **domainId** | [**string**] |  | defaults to undefined|
 | **workspaceId** | [**string**] | Workspace scope | defaults to undefined|
 | **runId** | [**string**] |  | (optional) defaults to undefined|
-| **sort** | [**string**] |  | (optional) defaults to 'pagerank'|
+| **sort** | [**&#39;pagerank&#39; | &#39;inbound&#39; | &#39;organic_clicks&#39; | &#39;organic_impressions&#39; | &#39;paid_clicks&#39; | &#39;depth&#39; | &#39;issues&#39; | &#39;link_equity_gap&#39; | &#39;fetched&#39; | &#39;url&#39; | &#39;title&#39; | &#39;status&#39; | &#39;response_ms&#39; | &#39;word_count&#39; | &#39;outbound&#39;**]**Array<&#39;pagerank&#39; &#124; &#39;inbound&#39; &#124; &#39;organic_clicks&#39; &#124; &#39;organic_impressions&#39; &#124; &#39;paid_clicks&#39; &#124; &#39;depth&#39; &#124; &#39;issues&#39; &#124; &#39;link_equity_gap&#39; &#124; &#39;fetched&#39; &#124; &#39;url&#39; &#124; &#39;title&#39; &#124; &#39;status&#39; &#124; &#39;response_ms&#39; &#124; &#39;word_count&#39; &#124; &#39;outbound&#39;>** |  | (optional) defaults to 'pagerank'|
 | **descending** | [**boolean**] |  | (optional) defaults to true|
 | **search** | [**string**] |  | (optional) defaults to undefined|
 | **pageType** | [**string**] |  | (optional) defaults to undefined|
@@ -1693,6 +1786,64 @@ const { status, data } = await apiInstance.readSiteAuditSitemapDiscovery(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**202** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **runSiteAuditNow**
+> SiteAuditRunSchema runSiteAuditNow()
+
+Start a scheduled periodic scan once now; the schedule stays as it is.
+
+### Example
+
+```typescript
+import {
+    AmICitedSiteAuditApi,
+    Configuration
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new AmICitedSiteAuditApi(configuration);
+
+let domainId: string; // (default to undefined)
+let runId: string; // (default to undefined)
+let workspaceId: string; //Workspace scope (default to undefined)
+
+const { status, data } = await apiInstance.runSiteAuditNow(
+    domainId,
+    runId,
+    workspaceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **domainId** | [**string**] |  | defaults to undefined|
+| **runId** | [**string**] |  | defaults to undefined|
+| **workspaceId** | [**string**] | Workspace scope | defaults to undefined|
+
+
+### Return type
+
+**SiteAuditRunSchema**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
 |**422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

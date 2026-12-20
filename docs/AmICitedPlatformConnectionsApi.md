@@ -11,9 +11,12 @@ All URIs are relative to *https://api.flowhunt.io*
 |[**listAvailablePlatformResources**](#listavailableplatformresources) | **GET** /v2/amicited/platform-connections/resources/{platform} | List Available Platform Resources|
 |[**listDomainPlatformConnections**](#listdomainplatformconnections) | **GET** /v2/amicited/platform-connections/domains/{domain_id} | List Domain Platform Connections|
 |[**listImportOptions**](#listimportoptions) | **POST** /v2/amicited/platform-connections/domains/{domain_id}/{platform}/import-options | List Import Options|
+|[**listMetaCampaigns**](#listmetacampaigns) | **GET** /v2/amicited/platform-connections/domains/{domain_id}/meta/campaigns | List Meta Campaigns|
 |[**listPlatformSyncStatuses**](#listplatformsyncstatuses) | **GET** /v2/amicited/platform-connections/sync-status | List Platform Sync Statuses|
+|[**previewMetaCampaigns**](#previewmetacampaigns) | **POST** /v2/amicited/platform-connections/domains/{domain_id}/meta/campaigns/preview | Preview Meta Campaigns|
 |[**reimportHistory**](#reimporthistory) | **POST** /v2/amicited/platform-connections/domains/{domain_id}/{platform}/reimport-history | Reimport History|
 |[**retryImport**](#retryimport) | **POST** /v2/amicited/platform-connections/domains/{domain_id}/{platform}/retry-import | Retry Import|
+|[**setMetaCampaignScope**](#setmetacampaignscope) | **PUT** /v2/amicited/platform-connections/domains/{domain_id}/meta/campaign-scope | Set Meta Campaign Scope|
 |[**upsertDomainPlatformConnection**](#upsertdomainplatformconnection) | **PUT** /v2/amicited/platform-connections/domains/{domain_id}/{platform} | Upsert Domain Platform Connection|
 
 # **confirmImport**
@@ -428,6 +431,61 @@ const { status, data } = await apiInstance.listImportOptions(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **listMetaCampaigns**
+> AmICitedMetaCampaignAssignmentsResponse listMetaCampaigns()
+
+List the mapped Meta accounts\' campaigns and which domain imports each.
+
+### Example
+
+```typescript
+import {
+    AmICitedPlatformConnectionsApi,
+    Configuration
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new AmICitedPlatformConnectionsApi(configuration);
+
+let domainId: string; // (default to undefined)
+let workspaceId: string; //Workspace scope (default to undefined)
+
+const { status, data } = await apiInstance.listMetaCampaigns(
+    domainId,
+    workspaceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **domainId** | [**string**] |  | defaults to undefined|
+| **workspaceId** | [**string**] | Workspace scope | defaults to undefined|
+
+
+### Return type
+
+**AmICitedMetaCampaignAssignmentsResponse**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **listPlatformSyncStatuses**
 > AmICitedSyncReadinessResponse listPlatformSyncStatuses()
 
@@ -487,6 +545,65 @@ const { status, data } = await apiInstance.listPlatformSyncStatuses(
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **previewMetaCampaigns**
+> AmICitedMetaCampaignAssignmentsResponse previewMetaCampaigns(amICitedMetaCampaignScopeRequest)
+
+Show how a proposed scope would assign the campaigns, without saving it.
+
+### Example
+
+```typescript
+import {
+    AmICitedPlatformConnectionsApi,
+    Configuration,
+    AmICitedMetaCampaignScopeRequest
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new AmICitedPlatformConnectionsApi(configuration);
+
+let domainId: string; // (default to undefined)
+let workspaceId: string; //Workspace scope (default to undefined)
+let amICitedMetaCampaignScopeRequest: AmICitedMetaCampaignScopeRequest; //
+
+const { status, data } = await apiInstance.previewMetaCampaigns(
+    domainId,
+    workspaceId,
+    amICitedMetaCampaignScopeRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **amICitedMetaCampaignScopeRequest** | **AmICitedMetaCampaignScopeRequest**|  | |
+| **domainId** | [**string**] |  | defaults to undefined|
+| **workspaceId** | [**string**] | Workspace scope | defaults to undefined|
+
+
+### Return type
+
+**AmICitedMetaCampaignAssignmentsResponse**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -610,6 +727,65 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**204** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **setMetaCampaignScope**
+> AmICitedMetaCampaignAssignmentsResponse setMetaCampaignScope(amICitedMetaCampaignScopeRequest)
+
+Save the scope and re-import the domain\'s Meta history under it.
+
+### Example
+
+```typescript
+import {
+    AmICitedPlatformConnectionsApi,
+    Configuration,
+    AmICitedMetaCampaignScopeRequest
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new AmICitedPlatformConnectionsApi(configuration);
+
+let domainId: string; // (default to undefined)
+let workspaceId: string; //Workspace scope (default to undefined)
+let amICitedMetaCampaignScopeRequest: AmICitedMetaCampaignScopeRequest; //
+
+const { status, data } = await apiInstance.setMetaCampaignScope(
+    domainId,
+    workspaceId,
+    amICitedMetaCampaignScopeRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **amICitedMetaCampaignScopeRequest** | **AmICitedMetaCampaignScopeRequest**|  | |
+| **domainId** | [**string**] |  | defaults to undefined|
+| **workspaceId** | [**string**] | Workspace scope | defaults to undefined|
+
+
+### Return type
+
+**AmICitedMetaCampaignAssignmentsResponse**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
 |**422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

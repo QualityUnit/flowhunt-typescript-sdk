@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **pending_to** | **string** |  | [optional] [default to undefined]
 **last_error** | **string** |  | [optional] [default to undefined]
 **last_note** | **string** |  | [optional] [default to undefined]
+**resumes_after_reconnect** | **boolean** |  | [optional] [default to false]
 **updated_at** | **string** |  | [default to undefined]
 
 ## Example
@@ -46,6 +47,7 @@ const instance: AmICitedPlatformSyncStatusResponse = {
     pending_to,
     last_error,
     last_note,
+    resumes_after_reconnect,
     updated_at,
 };
 ```

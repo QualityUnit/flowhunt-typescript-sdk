@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **organic_keyword_count** | **number** |  | [optional] [default to undefined]
 **organic_etv** | **number** |  | [optional] [default to undefined]
 **rank** | **number** |  | [optional] [default to undefined]
+**domain_rank** | **number** |  | [optional] [default to undefined]
 **spam_score** | **number** |  | [optional] [default to undefined]
 **referring_domains** | **number** |  | [optional] [default to undefined]
 **backlinks** | **number** |  | [optional] [default to undefined]
@@ -25,6 +26,7 @@ const instance: BacklinkSourceMetricsSummarySchema = {
     organic_keyword_count,
     organic_etv,
     rank,
+    domain_rank,
     spam_score,
     referring_domains,
     backlinks,

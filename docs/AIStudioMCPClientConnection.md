@@ -14,6 +14,8 @@ Name | Type | Description | Notes
 **connected_at** | **string** |  | [default to undefined]
 **last_refreshed_at** | **string** |  | [default to undefined]
 **expires_at** | **string** |  | [default to undefined]
+**shared_with_other_workspaces** | **boolean** |  | [default to undefined]
+**revoke_ends_connection** | **boolean** |  | [default to undefined]
 
 ## Example
 
@@ -29,6 +31,8 @@ const instance: AIStudioMCPClientConnection = {
     connected_at,
     last_refreshed_at,
     expires_at,
+    shared_with_other_workspaces,
+    revoke_ends_connection,
 };
 ```
 

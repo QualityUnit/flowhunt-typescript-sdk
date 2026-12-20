@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **country** | **string** |  | [optional] [default to undefined]
 **tag_id** | **string** |  | [optional] [default to undefined]
 **providers** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
+**collector** | **string** |  | [optional] [default to undefined]
 **status** | **string** |  | [default to undefined]
 **processing_status** | **string** |  | [default to undefined]
 **error_message** | **string** |  | [optional] [default to undefined]
@@ -45,6 +46,7 @@ const instance: AmICitedPromptMetricRow = {
     country,
     tag_id,
     providers,
+    collector,
     status,
     processing_status,
     error_message,

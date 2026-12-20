@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **url** | **string** |  | [default to undefined]
 **path** | **string** |  | [default to undefined]
+**title** | **string** |  | [optional] [default to undefined]
 **host** | **string** |  | [default to undefined]
 **is_you** | **boolean** |  | [default to undefined]
 **source_type** | [**SourceType**](SourceType.md) |  | [default to undefined]
@@ -33,6 +34,7 @@ import { AmICitedSourceUrlRow } from 'flowhunt';
 const instance: AmICitedSourceUrlRow = {
     url,
     path,
+    title,
     host,
     is_you,
     source_type,

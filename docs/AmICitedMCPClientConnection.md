@@ -14,6 +14,9 @@ Name | Type | Description | Notes
 **connected_at** | **string** |  | [default to undefined]
 **last_refreshed_at** | **string** |  | [default to undefined]
 **expires_at** | **string** |  | [default to undefined]
+**all_workspaces** | **boolean** | An AmICited Desktop sign-in that covers every workspace of its user | [optional] [default to false]
+**user_email** | **string** |  | [optional] [default to undefined]
+**is_own** | **boolean** | True when the grant belongs to the requesting user | [optional] [default to false]
 
 ## Example
 
@@ -29,6 +32,9 @@ const instance: AmICitedMCPClientConnection = {
     connected_at,
     last_refreshed_at,
     expires_at,
+    all_workspaces,
+    user_email,
+    is_own,
 };
 ```
 

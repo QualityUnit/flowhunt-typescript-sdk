@@ -6,7 +6,7 @@ One page of suggestions.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**suggestions** | [**Array&lt;LinkSuggestionSchema&gt;**](LinkSuggestionSchema.md) |  | [optional] [default to undefined]
+**suggestions** | [**Array&lt;AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema&gt;**](AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema.md) |  | [optional] [default to undefined]
 **total** | **number** |  | [optional] [default to 0]
 **page** | **number** |  | [optional] [default to 1]
 **page_size** | **number** |  | [optional] [default to 50]

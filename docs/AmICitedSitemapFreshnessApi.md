@@ -161,9 +161,9 @@ const apiInstance = new AmICitedSitemapFreshnessApi(configuration);
 
 let domainId: string; // (default to undefined)
 let workspaceId: string; //Workspace scope (default to undefined)
-let days: number; //Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given (optional) (default to 30)
+let days: number; //Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given (optional) (default to 30)
 let startDate: string; //First day (UTC) of a custom range; needs end_date (optional) (default to undefined)
-let endDate: string; //Last day (UTC) of a custom range of at most 365 days; overrides days (optional) (default to undefined)
+let endDate: string; //Last day (UTC) of a custom range of at most 3660 days; overrides days (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getFreshnessHosts(
     domainId,
@@ -180,9 +180,9 @@ const { status, data } = await apiInstance.getFreshnessHosts(
 |------------- | ------------- | ------------- | -------------|
 | **domainId** | [**string**] |  | defaults to undefined|
 | **workspaceId** | [**string**] | Workspace scope | defaults to undefined|
-| **days** | [**number**] | Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given | (optional) defaults to 30|
+| **days** | [**number**] | Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given | (optional) defaults to 30|
 | **startDate** | [**string**] | First day (UTC) of a custom range; needs end_date | (optional) defaults to undefined|
-| **endDate** | [**string**] | Last day (UTC) of a custom range of at most 365 days; overrides days | (optional) defaults to undefined|
+| **endDate** | [**string**] | Last day (UTC) of a custom range of at most 3660 days; overrides days | (optional) defaults to undefined|
 
 
 ### Return type
@@ -335,9 +335,9 @@ const apiInstance = new AmICitedSitemapFreshnessApi(configuration);
 
 let domainId: string; // (default to undefined)
 let workspaceId: string; //Workspace scope (default to undefined)
-let days: number; //Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given (optional) (default to 30)
+let days: number; //Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given (optional) (default to 30)
 let startDate: string; //First day (UTC) of a custom range; needs end_date (optional) (default to undefined)
-let endDate: string; //Last day (UTC) of a custom range of at most 365 days; overrides days (optional) (default to undefined)
+let endDate: string; //Last day (UTC) of a custom range of at most 3660 days; overrides days (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getFreshnessTimeline(
     domainId,
@@ -354,9 +354,9 @@ const { status, data } = await apiInstance.getFreshnessTimeline(
 |------------- | ------------- | ------------- | -------------|
 | **domainId** | [**string**] |  | defaults to undefined|
 | **workspaceId** | [**string**] | Workspace scope | defaults to undefined|
-| **days** | [**number**] | Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given | (optional) defaults to 30|
+| **days** | [**number**] | Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given | (optional) defaults to 30|
 | **startDate** | [**string**] | First day (UTC) of a custom range; needs end_date | (optional) defaults to undefined|
-| **endDate** | [**string**] | Last day (UTC) of a custom range of at most 365 days; overrides days | (optional) defaults to undefined|
+| **endDate** | [**string**] | Last day (UTC) of a custom range of at most 3660 days; overrides days | (optional) defaults to undefined|
 
 
 ### Return type

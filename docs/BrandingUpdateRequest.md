@@ -9,7 +9,6 @@ Name | Type | Description | Notes
 **brand_avatar_url** | **string** |  | [optional] [default to undefined]
 **dashboard_primary_color** | **string** |  | [optional] [default to undefined]
 **dashboard_secondary_color** | **string** |  | [optional] [default to undefined]
-**show_ads_ai** | **boolean** |  | [optional] [default to undefined]
 **show_photomatic_ai** | **boolean** |  | [optional] [default to undefined]
 **show_ai_factory** | **boolean** |  | [optional] [default to undefined]
 **show_amicited** | **boolean** |  | [optional] [default to undefined]
@@ -39,7 +38,6 @@ const instance: BrandingUpdateRequest = {
     brand_avatar_url,
     dashboard_primary_color,
     dashboard_secondary_color,
-    show_ads_ai,
     show_photomatic_ai,
     show_ai_factory,
     show_amicited,

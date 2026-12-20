@@ -50,6 +50,8 @@ A workspace integration\'s wire identifier.  ``str(slug)`` and ``f\"{slug}\"`` y
 
 * `PrestashopIntegration` (value: `'prestashop_integration'`)
 
+* `UpgatesIntegration` (value: `'upgates_integration'`)
+
 * `ShoptetIntegration` (value: `'shoptet_integration'`)
 
 * `Bitrix24Integration` (value: `'bitrix24_integration'`)
@@ -113,6 +115,8 @@ A workspace integration\'s wire identifier.  ``str(slug)`` and ``f\"{slug}\"`` y
 * `S3Integration` (value: `'s3_integration'`)
 
 * `OpenaiAdsIntegration` (value: `'openai_ads_integration'`)
+
+* `ClarityIntegration` (value: `'clarity_integration'`)
 
 * `BingWebmastersIntegration` (value: `'bing_webmasters_integration'`)
 

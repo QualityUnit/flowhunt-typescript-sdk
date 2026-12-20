@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **schedule** | [**AmICitedPromptSchedule**](AmICitedPromptSchedule.md) |  | [default to undefined]
 **semantic_map_enabled** | **boolean** |  | [optional] [default to false]
 **providers** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
+**collector** | **string** |  | [optional] [default to undefined]
 **search_volume** | **number** |  | [optional] [default to undefined]
 **freshness_sensitivity** | **number** |  | [optional] [default to undefined]
 **freshness_sensitivity_evidence** | [**FreshnessSensitivityEvidenceResponse**](FreshnessSensitivityEvidenceResponse.md) |  | [optional] [default to undefined]
@@ -44,6 +45,7 @@ const instance: AmICitedPromptResponse = {
     schedule,
     semantic_map_enabled,
     providers,
+    collector,
     search_volume,
     freshness_sensitivity,
     freshness_sensitivity_evidence,

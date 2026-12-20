@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **citations** | [**AmICitedKpiMetric**](AmICitedKpiMetric.md) |  | [default to undefined]
 **tracked_prompts** | [**AmICitedKpiMetric**](AmICitedKpiMetric.md) |  | [default to undefined]
 **missing_prompts** | [**AmICitedKpiMetric**](AmICitedKpiMetric.md) |  | [default to undefined]
+**brand_mentions** | [**AmICitedKpiMetric**](AmICitedKpiMetric.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -25,6 +26,7 @@ const instance: AmICitedDashboardKpis = {
     citations,
     tracked_prompts,
     missing_prompts,
+    brand_mentions,
 };
 ```
 

@@ -383,7 +383,7 @@ let domainId: string; //AmICited domain to find rivals for (default to undefined
 let days: number; //Window size ending today (UTC). (optional) (default to 30)
 let startDate: string; //First day of a custom range (UTC). With end_date, overrides days. (optional) (default to undefined)
 let endDate: string; //Last day of a custom range, inclusive (UTC). (optional) (default to undefined)
-let provider: string; //Restrict to one AI provider. Omit for all providers. (optional) (default to undefined)
+let provider: string; //Any of 1–32 comma-separated provider slugs. (optional) (default to undefined)
 let country: string; //Restrict to one tracking country (ISO alpha-2). (optional) (default to undefined)
 
 const { status, data } = await apiInstance.listAmicitedCompetitorCandidates(
@@ -406,7 +406,7 @@ const { status, data } = await apiInstance.listAmicitedCompetitorCandidates(
 | **days** | [**number**] | Window size ending today (UTC). | (optional) defaults to 30|
 | **startDate** | [**string**] | First day of a custom range (UTC). With end_date, overrides days. | (optional) defaults to undefined|
 | **endDate** | [**string**] | Last day of a custom range, inclusive (UTC). | (optional) defaults to undefined|
-| **provider** | [**string**] | Restrict to one AI provider. Omit for all providers. | (optional) defaults to undefined|
+| **provider** | [**string**] | Any of 1–32 comma-separated provider slugs. | (optional) defaults to undefined|
 | **country** | [**string**] | Restrict to one tracking country (ISO alpha-2). | (optional) defaults to undefined|
 
 

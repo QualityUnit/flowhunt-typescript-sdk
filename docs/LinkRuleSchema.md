@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **status** | **string** |  | [default to undefined]
 **priority** | **number** |  | [default to undefined]
 **locale** | **string** |  | [optional] [default to undefined]
+**url_pattern** | **string** |  | [optional] [default to undefined]
 **case_sensitive** | **boolean** |  | [optional] [default to false]
 **source** | **string** |  | [default to undefined]
 **tag_id** | **string** |  | [optional] [default to undefined]
@@ -32,6 +33,7 @@ const instance: LinkRuleSchema = {
     status,
     priority,
     locale,
+    url_pattern,
     case_sensitive,
     source,
     tag_id,

@@ -18,6 +18,8 @@ Name | Type | Description | Notes
 **comparison_average_position** | **number** |  | [optional] [default to undefined]
 **intent** | **string** |  | [optional] [default to undefined]
 **intent_confidence** | **number** |  | [optional] [default to undefined]
+**search_demand** | **number** |  | [optional] [default to undefined]
+**search_demand_status** | **string** |  | [optional] [default to undefined]
 **page_type** | **string** |  | [optional] [default to undefined]
 **content_format** | **string** |  | [optional] [default to undefined]
 **content_angle** | **string** |  | [optional] [default to undefined]
@@ -40,6 +42,8 @@ const instance: GSCGroupedRowResponse = {
     comparison_average_position,
     intent,
     intent_confidence,
+    search_demand,
+    search_demand_status,
     page_type,
     content_format,
     content_angle,

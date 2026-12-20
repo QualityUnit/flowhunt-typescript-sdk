@@ -10,6 +10,8 @@ All URIs are relative to *https://api.flowhunt.io*
 |[**executeWebhookTriggerGet**](#executewebhooktriggerget) | **GET** /v2/flows/webhooks/trigger/{webhook_id} | Execute Webhook Trigger Get|
 |[**executeWebhookTriggerPost**](#executewebhooktriggerpost) | **POST** /v2/flows/webhooks/trigger/{webhook_id} | Execute Webhook Trigger Post|
 |[**getInstallationMetadata**](#getinstallationmetadata) | **GET** /v2/flows/webhooks/third_party_integrations/installation_metadata | Get Installation Metadata|
+|[**listWebhookTriggerUrls**](#listwebhooktriggerurls) | **GET** /v2/flows/webhooks/trigger_urls/{flow_id} | List Webhook Trigger Urls|
+|[**rotateWebhookTriggerUrl**](#rotatewebhooktriggerurl) | **POST** /v2/flows/webhooks/trigger_urls/{flow_id}/rotate | Rotate Webhook Trigger Url|
 
 # **executeThirdPartyWebhook**
 > any executeThirdPartyWebhook()
@@ -333,6 +335,118 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **listWebhookTriggerUrls**
+> Array<WebhookTriggerUrlResponse> listWebhookTriggerUrls()
+
+
+### Example
+
+```typescript
+import {
+    FlowWebhooksApi,
+    Configuration
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new FlowWebhooksApi(configuration);
+
+let flowId: string; // (default to undefined)
+let workspaceId: string; // (default to undefined)
+
+const { status, data } = await apiInstance.listWebhookTriggerUrls(
+    flowId,
+    workspaceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **flowId** | [**string**] |  | defaults to undefined|
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**Array<WebhookTriggerUrlResponse>**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **rotateWebhookTriggerUrl**
+> WebhookTriggerUrlResponse rotateWebhookTriggerUrl(webhookTriggerRotateRequest)
+
+
+### Example
+
+```typescript
+import {
+    FlowWebhooksApi,
+    Configuration,
+    WebhookTriggerRotateRequest
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new FlowWebhooksApi(configuration);
+
+let flowId: string; // (default to undefined)
+let workspaceId: string; // (default to undefined)
+let webhookTriggerRotateRequest: WebhookTriggerRotateRequest; //
+
+const { status, data } = await apiInstance.rotateWebhookTriggerUrl(
+    flowId,
+    workspaceId,
+    webhookTriggerRotateRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **webhookTriggerRotateRequest** | **WebhookTriggerRotateRequest**|  | |
+| **flowId** | [**string**] |  | defaults to undefined|
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**WebhookTriggerUrlResponse**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

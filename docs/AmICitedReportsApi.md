@@ -73,7 +73,7 @@ let comparisonStartDate: string; //First day of the comparison window (optional)
 let comparisonEndDate: string; //Last day of the comparison window, inclusive (optional) (default to undefined)
 let scope: AuthorityScopeFilter; // (optional) (default to undefined)
 let sortBy: AuthoritySort; // (optional) (default to undefined)
-let sortOrder: SortOrder; // (optional) (default to undefined)
+let sortOrder: AppDomainAmicitedKeywordWarehouseModelsSortOrder; // (optional) (default to undefined)
 let offset: number; // (optional) (default to 0)
 let limit: number; // (optional) (default to 50)
 
@@ -104,7 +104,7 @@ const { status, data } = await apiInstance.getAuthority(
 | **comparisonEndDate** | [**string**] | Last day of the comparison window, inclusive | (optional) defaults to undefined|
 | **scope** | **AuthorityScopeFilter** |  | (optional) defaults to undefined|
 | **sortBy** | **AuthoritySort** |  | (optional) defaults to undefined|
-| **sortOrder** | **SortOrder** |  | (optional) defaults to undefined|
+| **sortOrder** | **AppDomainAmicitedKeywordWarehouseModelsSortOrder** |  | (optional) defaults to undefined|
 | **offset** | [**number**] |  | (optional) defaults to 0|
 | **limit** | [**number**] |  | (optional) defaults to 50|
 
@@ -578,7 +578,7 @@ const { status, data } = await apiInstance.getCompetitorSitemapStructure(
 # **getCompetitorSitemapVelocity**
 > AmICitedCompetitorVelocityResponse getCompetitorSitemapVelocity()
 
-Return host and section publishing velocity over a preset or custom window.  ``start_date`` and ``end_date`` (ISO dates, both required, at most 365 days) override the ``days`` preset.
+Return host and section publishing velocity over a preset or custom window.  ``start_date`` and ``end_date`` (ISO dates, both required, at most 3660 days) override the ``days`` preset.
 
 ### Example
 
@@ -597,7 +597,7 @@ let offset: number; // (optional) (default to 0)
 let limit: number; // (optional) (default to 100)
 let days: number; // (optional) (default to 30)
 let startDate: string; //First day (UTC) of a custom range; needs end_date (optional) (default to undefined)
-let endDate: string; //Last day (UTC) of a custom range of at most 365 days; overrides days (optional) (default to undefined)
+let endDate: string; //Last day (UTC) of a custom range of at most 3660 days; overrides days (optional) (default to undefined)
 let depth: number; // (optional) (default to 1)
 let includeRestamped: boolean; // (optional) (default to false)
 
@@ -624,7 +624,7 @@ const { status, data } = await apiInstance.getCompetitorSitemapVelocity(
 | **limit** | [**number**] |  | (optional) defaults to 100|
 | **days** | [**number**] |  | (optional) defaults to 30|
 | **startDate** | [**string**] | First day (UTC) of a custom range; needs end_date | (optional) defaults to undefined|
-| **endDate** | [**string**] | Last day (UTC) of a custom range of at most 365 days; overrides days | (optional) defaults to undefined|
+| **endDate** | [**string**] | Last day (UTC) of a custom range of at most 3660 days; overrides days | (optional) defaults to undefined|
 | **depth** | [**number**] |  | (optional) defaults to 1|
 | **includeRestamped** | [**boolean**] |  | (optional) defaults to false|
 
@@ -807,7 +807,7 @@ let changeTypes: Array<ContentChangeType>; // (optional) (default to undefined)
 let directory: string; // (optional) (default to '/')
 let includeRestamped: boolean; // (optional) (default to false)
 let sortBy: ContentChangeSort; // (optional) (default to undefined)
-let sortOrder: SortOrder; // (optional) (default to undefined)
+let sortOrder: AppDomainAmicitedKeywordWarehouseModelsSortOrder; // (optional) (default to undefined)
 let offset: number; // (optional) (default to 0)
 let limit: number; // (optional) (default to 50)
 
@@ -846,7 +846,7 @@ const { status, data } = await apiInstance.getContentChanges(
 | **directory** | [**string**] |  | (optional) defaults to '/'|
 | **includeRestamped** | [**boolean**] |  | (optional) defaults to false|
 | **sortBy** | **ContentChangeSort** |  | (optional) defaults to undefined|
-| **sortOrder** | **SortOrder** |  | (optional) defaults to undefined|
+| **sortOrder** | **AppDomainAmicitedKeywordWarehouseModelsSortOrder** |  | (optional) defaults to undefined|
 | **offset** | [**number**] |  | (optional) defaults to 0|
 | **limit** | [**number**] |  | (optional) defaults to 50|
 
@@ -901,7 +901,7 @@ let words: number; // (optional) (default to 3)
 let minOccurrences: number; // (optional) (default to 3)
 let keywordContains: string; // (optional) (default to undefined)
 let sortBy: ContentKeywordPagePairSort; // (optional) (default to undefined)
-let sortOrder: SortOrder; // (optional) (default to undefined)
+let sortOrder: AppDomainAmicitedKeywordWarehouseModelsSortOrder; // (optional) (default to undefined)
 let offset: number; // (optional) (default to 0)
 let limit: number; // (optional) (default to 50)
 
@@ -940,7 +940,7 @@ const { status, data } = await apiInstance.getContentKeywordPagePairs(
 | **minOccurrences** | [**number**] |  | (optional) defaults to 3|
 | **keywordContains** | [**string**] |  | (optional) defaults to undefined|
 | **sortBy** | **ContentKeywordPagePairSort** |  | (optional) defaults to undefined|
-| **sortOrder** | **SortOrder** |  | (optional) defaults to undefined|
+| **sortOrder** | **AppDomainAmicitedKeywordWarehouseModelsSortOrder** |  | (optional) defaults to undefined|
 | **offset** | [**number**] |  | (optional) defaults to 0|
 | **limit** | [**number**] |  | (optional) defaults to 50|
 
@@ -996,7 +996,7 @@ let positionMax: number; // (optional) (default to 10.0)
 let minImpressions: number; // (optional) (default to 100)
 let minGapRatio: number; // (optional) (default to 0.2)
 let sortBy: CtrGapSort; // (optional) (default to undefined)
-let sortOrder: SortOrder; // (optional) (default to undefined)
+let sortOrder: AppDomainAmicitedKeywordWarehouseModelsSortOrder; // (optional) (default to undefined)
 let offset: number; // (optional) (default to 0)
 let limit: number; // (optional) (default to 50)
 
@@ -1037,7 +1037,7 @@ const { status, data } = await apiInstance.getCtrGap(
 | **minImpressions** | [**number**] |  | (optional) defaults to 100|
 | **minGapRatio** | [**number**] |  | (optional) defaults to 0.2|
 | **sortBy** | **CtrGapSort** |  | (optional) defaults to undefined|
-| **sortOrder** | **SortOrder** |  | (optional) defaults to undefined|
+| **sortOrder** | **AppDomainAmicitedKeywordWarehouseModelsSortOrder** |  | (optional) defaults to undefined|
 | **offset** | [**number**] |  | (optional) defaults to 0|
 | **limit** | [**number**] |  | (optional) defaults to 50|
 
@@ -1094,7 +1094,7 @@ let deepPosition: number; // (optional) (default to 20.0)
 let lastImpressionBefore: string; // (optional) (default to undefined)
 let refreshVerdicts: boolean; // (optional) (default to false)
 let sortBy: IndexBloatSort; // (optional) (default to undefined)
-let sortOrder: SortOrder; // (optional) (default to undefined)
+let sortOrder: AppDomainAmicitedKeywordWarehouseModelsSortOrder; // (optional) (default to undefined)
 let offset: number; // (optional) (default to 0)
 let limit: number; // (optional) (default to 50)
 
@@ -1137,7 +1137,7 @@ const { status, data } = await apiInstance.getIndexBloat(
 | **lastImpressionBefore** | [**string**] |  | (optional) defaults to undefined|
 | **refreshVerdicts** | [**boolean**] |  | (optional) defaults to false|
 | **sortBy** | **IndexBloatSort** |  | (optional) defaults to undefined|
-| **sortOrder** | **SortOrder** |  | (optional) defaults to undefined|
+| **sortOrder** | **AppDomainAmicitedKeywordWarehouseModelsSortOrder** |  | (optional) defaults to undefined|
 | **offset** | [**number**] |  | (optional) defaults to 0|
 | **limit** | [**number**] |  | (optional) defaults to 50|
 
@@ -1320,7 +1320,7 @@ let comparisonEndDate: string; //Last day of the comparison window, inclusive (o
 let minPosition: number; // (optional) (default to 20.0)
 let minCitations: number; // (optional) (default to 1)
 let sortBy: InverseGapSort; // (optional) (default to undefined)
-let sortOrder: SortOrder; // (optional) (default to undefined)
+let sortOrder: AppDomainAmicitedKeywordWarehouseModelsSortOrder; // (optional) (default to undefined)
 let offset: number; // (optional) (default to 0)
 let limit: number; // (optional) (default to 50)
 
@@ -1353,7 +1353,7 @@ const { status, data } = await apiInstance.getInverseGap(
 | **minPosition** | [**number**] |  | (optional) defaults to 20.0|
 | **minCitations** | [**number**] |  | (optional) defaults to 1|
 | **sortBy** | **InverseGapSort** |  | (optional) defaults to undefined|
-| **sortOrder** | **SortOrder** |  | (optional) defaults to undefined|
+| **sortOrder** | **AppDomainAmicitedKeywordWarehouseModelsSortOrder** |  | (optional) defaults to undefined|
 | **offset** | [**number**] |  | (optional) defaults to 0|
 | **limit** | [**number**] |  | (optional) defaults to 50|
 
@@ -1483,7 +1483,7 @@ let minImpressions: number; // (optional) (default to 1)
 let maxCitationRate: number; // (optional) (default to 0.2)
 let includeLowConfidence: boolean; // (optional) (default to true)
 let sortBy: InvisibleWinnerSort; // (optional) (default to undefined)
-let sortOrder: SortOrder; // (optional) (default to undefined)
+let sortOrder: AppDomainAmicitedKeywordWarehouseModelsSortOrder; // (optional) (default to undefined)
 let offset: number; // (optional) (default to 0)
 let limit: number; // (optional) (default to 50)
 let intent: string; // (optional) (default to undefined)
@@ -1522,7 +1522,7 @@ const { status, data } = await apiInstance.getInvisibleWinners(
 | **maxCitationRate** | [**number**] |  | (optional) defaults to 0.2|
 | **includeLowConfidence** | [**boolean**] |  | (optional) defaults to true|
 | **sortBy** | **InvisibleWinnerSort** |  | (optional) defaults to undefined|
-| **sortOrder** | **SortOrder** |  | (optional) defaults to undefined|
+| **sortOrder** | **AppDomainAmicitedKeywordWarehouseModelsSortOrder** |  | (optional) defaults to undefined|
 | **offset** | [**number**] |  | (optional) defaults to 0|
 | **limit** | [**number**] |  | (optional) defaults to 50|
 | **intent** | [**string**] |  | (optional) defaults to undefined|
@@ -1575,7 +1575,7 @@ let filter: Array<string>; // (optional) (default to undefined)
 let comparisonStartDate: string; //First day of the comparison window (optional) (default to undefined)
 let comparisonEndDate: string; //Last day of the comparison window, inclusive (optional) (default to undefined)
 let sortBy: KeywordPagePairSort; // (optional) (default to undefined)
-let sortOrder: SortOrder; // (optional) (default to undefined)
+let sortOrder: AppDomainAmicitedKeywordWarehouseModelsSortOrder; // (optional) (default to undefined)
 let offset: number; // (optional) (default to 0)
 let limit: number; // (optional) (default to 50)
 
@@ -1608,7 +1608,7 @@ const { status, data } = await apiInstance.getKeywordPagePairs(
 | **comparisonStartDate** | [**string**] | First day of the comparison window | (optional) defaults to undefined|
 | **comparisonEndDate** | [**string**] | Last day of the comparison window, inclusive | (optional) defaults to undefined|
 | **sortBy** | **KeywordPagePairSort** |  | (optional) defaults to undefined|
-| **sortOrder** | **SortOrder** |  | (optional) defaults to undefined|
+| **sortOrder** | **AppDomainAmicitedKeywordWarehouseModelsSortOrder** |  | (optional) defaults to undefined|
 | **offset** | [**number**] |  | (optional) defaults to 0|
 | **limit** | [**number**] |  | (optional) defaults to 50|
 
@@ -2223,7 +2223,7 @@ let includeClosestPage: boolean; // (optional) (default to false)
 let search: string; // (optional) (default to undefined)
 let intent: string; // (optional) (default to undefined)
 let sortBy: PaidGapsSort; // (optional) (default to undefined)
-let sortOrder: SortOrder; // (optional) (default to undefined)
+let sortOrder: AppDomainAmicitedKeywordWarehouseModelsSortOrder; // (optional) (default to undefined)
 let offset: number; // (optional) (default to 0)
 let limit: number; // (optional) (default to 50)
 
@@ -2264,7 +2264,7 @@ const { status, data } = await apiInstance.getPaidGaps(
 | **search** | [**string**] |  | (optional) defaults to undefined|
 | **intent** | [**string**] |  | (optional) defaults to undefined|
 | **sortBy** | **PaidGapsSort** |  | (optional) defaults to undefined|
-| **sortOrder** | **SortOrder** |  | (optional) defaults to undefined|
+| **sortOrder** | **AppDomainAmicitedKeywordWarehouseModelsSortOrder** |  | (optional) defaults to undefined|
 | **offset** | [**number**] |  | (optional) defaults to 0|
 | **limit** | [**number**] |  | (optional) defaults to 50|
 
@@ -2316,7 +2316,7 @@ let filter: Array<string>; // (optional) (default to undefined)
 let comparisonStartDate: string; //First day of the comparison window (optional) (default to undefined)
 let comparisonEndDate: string; //Last day of the comparison window, inclusive (optional) (default to undefined)
 let sortBy: PaidKeywordPagePairSort; // (optional) (default to undefined)
-let sortOrder: SortOrder; // (optional) (default to undefined)
+let sortOrder: AppDomainAmicitedKeywordWarehouseModelsSortOrder; // (optional) (default to undefined)
 let offset: number; // (optional) (default to 0)
 let limit: number; // (optional) (default to 50)
 
@@ -2349,7 +2349,7 @@ const { status, data } = await apiInstance.getPaidKeywordPagePairs(
 | **comparisonStartDate** | [**string**] | First day of the comparison window | (optional) defaults to undefined|
 | **comparisonEndDate** | [**string**] | Last day of the comparison window, inclusive | (optional) defaults to undefined|
 | **sortBy** | **PaidKeywordPagePairSort** |  | (optional) defaults to undefined|
-| **sortOrder** | **SortOrder** |  | (optional) defaults to undefined|
+| **sortOrder** | **AppDomainAmicitedKeywordWarehouseModelsSortOrder** |  | (optional) defaults to undefined|
 | **offset** | [**number**] |  | (optional) defaults to 0|
 | **limit** | [**number**] |  | (optional) defaults to 50|
 
@@ -3134,7 +3134,7 @@ let comparisonStartDate: string; //First day of the comparison window (optional)
 let comparisonEndDate: string; //Last day of the comparison window, inclusive (optional) (default to undefined)
 let directory: string; // (optional) (default to undefined)
 let sortBy: QueryCoverageSort; // (optional) (default to undefined)
-let sortOrder: SortOrder; // (optional) (default to undefined)
+let sortOrder: AppDomainAmicitedKeywordWarehouseModelsSortOrder; // (optional) (default to undefined)
 let offset: number; // (optional) (default to 0)
 let limit: number; // (optional) (default to 50)
 
@@ -3167,7 +3167,7 @@ const { status, data } = await apiInstance.getQueryCoverage(
 | **comparisonEndDate** | [**string**] | Last day of the comparison window, inclusive | (optional) defaults to undefined|
 | **directory** | [**string**] |  | (optional) defaults to undefined|
 | **sortBy** | **QueryCoverageSort** |  | (optional) defaults to undefined|
-| **sortOrder** | **SortOrder** |  | (optional) defaults to undefined|
+| **sortOrder** | **AppDomainAmicitedKeywordWarehouseModelsSortOrder** |  | (optional) defaults to undefined|
 | **offset** | [**number**] |  | (optional) defaults to 0|
 | **limit** | [**number**] |  | (optional) defaults to 50|
 
@@ -3426,7 +3426,7 @@ let positionMax: number; // (optional) (default to 15.0)
 let minImpressions: number; // (optional) (default to 100)
 let targetPosition: number; // (optional) (default to 3.0)
 let sortBy: StrikingDistanceSort; // (optional) (default to undefined)
-let sortOrder: SortOrder; // (optional) (default to undefined)
+let sortOrder: AppDomainAmicitedKeywordWarehouseModelsSortOrder; // (optional) (default to undefined)
 let offset: number; // (optional) (default to 0)
 let limit: number; // (optional) (default to 50)
 
@@ -3465,7 +3465,7 @@ const { status, data } = await apiInstance.getStrikingDistance(
 | **minImpressions** | [**number**] |  | (optional) defaults to 100|
 | **targetPosition** | [**number**] |  | (optional) defaults to 3.0|
 | **sortBy** | **StrikingDistanceSort** |  | (optional) defaults to undefined|
-| **sortOrder** | **SortOrder** |  | (optional) defaults to undefined|
+| **sortOrder** | **AppDomainAmicitedKeywordWarehouseModelsSortOrder** |  | (optional) defaults to undefined|
 | **offset** | [**number**] |  | (optional) defaults to 0|
 | **limit** | [**number**] |  | (optional) defaults to 50|
 
@@ -3515,6 +3515,7 @@ let endDate: string; // (default to undefined)
 let filter: Array<string>; // (optional) (default to undefined)
 let scopeType: AnnotationScopeType; // (optional) (default to undefined)
 let scopeValue: string; // (optional) (default to undefined)
+let scopeValues: Array<string>; //Several page URLs read in one call, each answered separately in `scopes`. Needs `scope_type=url` and no `scope_value`. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getTrafficSeries(
     workspaceId,
@@ -3523,7 +3524,8 @@ const { status, data } = await apiInstance.getTrafficSeries(
     endDate,
     filter,
     scopeType,
-    scopeValue
+    scopeValue,
+    scopeValues
 );
 ```
 
@@ -3538,6 +3540,7 @@ const { status, data } = await apiInstance.getTrafficSeries(
 | **filter** | **Array&lt;string&gt;** |  | (optional) defaults to undefined|
 | **scopeType** | **AnnotationScopeType** |  | (optional) defaults to undefined|
 | **scopeValue** | [**string**] |  | (optional) defaults to undefined|
+| **scopeValues** | **Array&lt;string&gt;** | Several page URLs read in one call, each answered separately in &#x60;scopes&#x60;. Needs &#x60;scope_type&#x3D;url&#x60; and no &#x60;scope_value&#x60;. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -3659,7 +3662,7 @@ let filter: Array<string>; // (optional) (default to undefined)
 let comparisonStartDate: string; //First day of the comparison window (optional) (default to undefined)
 let comparisonEndDate: string; //Last day of the comparison window, inclusive (optional) (default to undefined)
 let sortBy: 'page' | 'organic_clicks' | 'organic_impressions' | 'paid_clicks' | 'paid_impressions' | 'cost_micros' | 'conversions'; // (optional) (default to 'organic_clicks')
-let sortOrder: SortOrder; // (optional) (default to undefined)
+let sortOrder: AppDomainAmicitedKeywordWarehouseModelsSortOrder; // (optional) (default to undefined)
 let offset: number; // (optional) (default to 0)
 let limit: number; // (optional) (default to 50)
 
@@ -3690,7 +3693,7 @@ const { status, data } = await apiInstance.getUnifiedPages(
 | **comparisonStartDate** | [**string**] | First day of the comparison window | (optional) defaults to undefined|
 | **comparisonEndDate** | [**string**] | Last day of the comparison window, inclusive | (optional) defaults to undefined|
 | **sortBy** | [**&#39;page&#39; | &#39;organic_clicks&#39; | &#39;organic_impressions&#39; | &#39;paid_clicks&#39; | &#39;paid_impressions&#39; | &#39;cost_micros&#39; | &#39;conversions&#39;**]**Array<&#39;page&#39; &#124; &#39;organic_clicks&#39; &#124; &#39;organic_impressions&#39; &#124; &#39;paid_clicks&#39; &#124; &#39;paid_impressions&#39; &#124; &#39;cost_micros&#39; &#124; &#39;conversions&#39;>** |  | (optional) defaults to 'organic_clicks'|
-| **sortOrder** | **SortOrder** |  | (optional) defaults to undefined|
+| **sortOrder** | **AppDomainAmicitedKeywordWarehouseModelsSortOrder** |  | (optional) defaults to undefined|
 | **offset** | [**number**] |  | (optional) defaults to 0|
 | **limit** | [**number**] |  | (optional) defaults to 50|
 

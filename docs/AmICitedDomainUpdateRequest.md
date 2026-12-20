@@ -8,7 +8,6 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **homepage_url** | **string** |  | [optional] [default to undefined]
 **brand_name** | **string** |  | [optional] [default to undefined]
-**is_active** | **boolean** |  | [optional] [default to undefined]
 **sitemap_annotations_enabled** | **boolean** |  | [optional] [default to undefined]
 **tags** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 **alert_settings** | [**AmICitedAlertSettings**](AmICitedAlertSettings.md) |  | [optional] [default to undefined]
@@ -25,7 +24,6 @@ import { AmICitedDomainUpdateRequest } from 'flowhunt';
 const instance: AmICitedDomainUpdateRequest = {
     homepage_url,
     brand_name,
-    is_active,
     sitemap_annotations_enabled,
     tags,
     alert_settings,

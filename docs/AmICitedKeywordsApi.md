@@ -145,7 +145,7 @@ let comparisonStartDate: string; //First day of the comparison window (optional)
 let comparisonEndDate: string; //Last day of the comparison window, inclusive (optional) (default to undefined)
 let brandSegment: BrandSegment; // (optional) (default to undefined)
 let sortBy: DemandKeywordSort; // (optional) (default to undefined)
-let sortOrder: SortOrder; // (optional) (default to undefined)
+let sortOrder: AppDomainAmicitedKeywordWarehouseModelsSortOrder; // (optional) (default to undefined)
 let offset: number; // (optional) (default to 0)
 let limit: number; // (optional) (default to 50)
 let organicWindow: Array<string>; // (optional) (default to undefined)
@@ -182,7 +182,7 @@ const { status, data } = await apiInstance.getUnifiedKeywords(
 | **comparisonEndDate** | [**string**] | Last day of the comparison window, inclusive | (optional) defaults to undefined|
 | **brandSegment** | **BrandSegment** |  | (optional) defaults to undefined|
 | **sortBy** | **DemandKeywordSort** |  | (optional) defaults to undefined|
-| **sortOrder** | **SortOrder** |  | (optional) defaults to undefined|
+| **sortOrder** | **AppDomainAmicitedKeywordWarehouseModelsSortOrder** |  | (optional) defaults to undefined|
 | **offset** | [**number**] |  | (optional) defaults to 0|
 | **limit** | [**number**] |  | (optional) defaults to 50|
 | **organicWindow** | **Array&lt;string&gt;** |  | (optional) defaults to undefined|

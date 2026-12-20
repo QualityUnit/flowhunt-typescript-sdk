@@ -26,6 +26,7 @@ Name | Type | Description | Notes
 **channel_id** | **string** |  | [optional] [default to undefined]
 **channel_url** | **string** |  | [optional] [default to undefined]
 **channel_title** | **string** |  | [optional] [default to undefined]
+**transcript_unavailable_reason** | **string** |  | [optional] [default to undefined]
 **duration** | **number** |  | [optional] [default to undefined]
 **keywords** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 **doc_type** | [**DocumentType**](DocumentType.md) |  | [optional] [default to undefined]
@@ -36,6 +37,7 @@ Name | Type | Description | Notes
 **merchant_metadata** | [**MerchantMetadata**](MerchantMetadata.md) |  | [optional] [default to undefined]
 **etag** | **string** |  | [optional] [default to undefined]
 **http_last_modified** | **string** |  | [optional] [default to undefined]
+**retry_after** | **number** |  | [optional] [default to undefined]
 **variant_key** | **string** |  | [optional] [default to undefined]
 
 ## Example
@@ -65,6 +67,7 @@ const instance: DocumentContent = {
     channel_id,
     channel_url,
     channel_title,
+    transcript_unavailable_reason,
     duration,
     keywords,
     doc_type,
@@ -75,6 +78,7 @@ const instance: DocumentContent = {
     merchant_metadata,
     etag,
     http_last_modified,
+    retry_after,
     variant_key,
 };
 ```

@@ -7,6 +7,7 @@ A single host\'s value series for the prompt trend chart.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **label** | **string** |  | [default to undefined]
+**domain** | **string** |  | [optional] [default to undefined]
 **is_you** | **boolean** |  | [default to undefined]
 **data** | **Array&lt;number&gt;** |  | [default to undefined]
 
@@ -17,6 +18,7 @@ import { AmICitedPromptTrendSeries } from 'flowhunt';
 
 const instance: AmICitedPromptTrendSeries = {
     label,
+    domain,
     is_you,
     data,
 };

@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **scope** | **string** |  | [optional] [default to undefined]
 **prompt_ids** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 **prompts** | [**Array&lt;AmICitedMonitoringProposalPrompt&gt;**](AmICitedMonitoringProposalPrompt.md) |  | [optional] [default to undefined]
+**update_duplicates** | **boolean** |  | [optional] [default to false]
 
 ## Example
 
@@ -21,6 +22,7 @@ const instance: AmICitedMonitoringProposal = {
     scope,
     prompt_ids,
     prompts,
+    update_duplicates,
 };
 ```
 

@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **paid_keywords** | [**Array&lt;AmICitedTrafficSeriesPoint&gt;**](AmICitedTrafficSeriesPoint.md) |  | [default to undefined]
 **paid_clicks** | [**Array&lt;AmICitedTrafficSeriesPoint&gt;**](AmICitedTrafficSeriesPoint.md) |  | [default to undefined]
 **sources** | [**Array&lt;AppPresentationSchemasResponsesAmicitedTrafficSeriesAmICitedTrafficSourceSeries&gt;**](AppPresentationSchemasResponsesAmicitedTrafficSeriesAmICitedTrafficSourceSeries.md) | What each connected source reported, figure by figure, so the report directory can give every one of a source\&#39;s cards the figure its own report is about. A keyword the site both ranks for and bids on counts once per source, which is what the question means. | [default to undefined]
+**scopes** | [**Array&lt;AmICitedTrafficScopeSeries&gt;**](AmICitedTrafficScopeSeries.md) | One entry per URL in &#x60;scope_values&#x60;, in the order asked; the figures above are empty on such a read. | [optional] [default to undefined]
 
 ## Example
 
@@ -47,6 +48,7 @@ const instance: AmICitedTrafficSeriesResponse = {
     paid_keywords,
     paid_clicks,
     sources,
+    scopes,
 };
 ```
 

@@ -12,6 +12,7 @@ All URIs are relative to *https://api.flowhunt.io*
 |[**deleteHeartbeatMonitor**](#deleteheartbeatmonitor) | **DELETE** /v2/amicited/domains/{domain_id}/uptime/heartbeats/{heartbeat_id} | Delete Heartbeat Monitor|
 |[**deleteMaintenanceWindow**](#deletemaintenancewindow) | **DELETE** /v2/amicited/uptime/maintenance-windows/{window_id} | Delete Maintenance Window|
 |[**deleteUptimeMonitor**](#deleteuptimemonitor) | **DELETE** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id} | Delete Uptime Monitor|
+|[**enableHeartbeatBadge**](#enableheartbeatbadge) | **POST** /v2/amicited/domains/{domain_id}/uptime/heartbeats/{heartbeat_id}/badge | Enable Heartbeat Badge|
 |[**enableUptimeBadge**](#enableuptimebadge) | **POST** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id}/badge | Enable Uptime Badge|
 |[**getDomainUptimeIncidents**](#getdomainuptimeincidents) | **GET** /v2/amicited/domains/{domain_id}/uptime/incidents | Get Domain Uptime Incidents|
 |[**getHeartbeatDaily**](#getheartbeatdaily) | **GET** /v2/amicited/domains/{domain_id}/uptime/heartbeats/{heartbeat_id}/daily | Get Heartbeat Daily|
@@ -30,6 +31,9 @@ All URIs are relative to *https://api.flowhunt.io*
 |[**getUptimeSummary**](#getuptimesummary) | **GET** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id}/summary | Get Uptime Summary|
 |[**getUptimeTechnicalHealth**](#getuptimetechnicalhealth) | **GET** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id}/health | Get Uptime Technical Health|
 |[**getUptimeTimeseries**](#getuptimetimeseries) | **GET** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id}/timeseries | Get Uptime Timeseries|
+|[**heartbeatBadgeChart24h**](#heartbeatbadgechart24h) | **GET** /v2/amicited/heartbeat/badge/{badge_token}/chart-24h.svg | Heartbeat Badge Chart 24H|
+|[**heartbeatBadgeChart90d**](#heartbeatbadgechart90d) | **GET** /v2/amicited/heartbeat/badge/{badge_token}/chart-90d.svg | Heartbeat Badge Chart 90D|
+|[**heartbeatBadgeWidget**](#heartbeatbadgewidget) | **GET** /v2/amicited/heartbeat/badge/{badge_token}/widget.svg | Heartbeat Badge Widget|
 |[**heartbeatChart24h**](#heartbeatchart24h) | **GET** /v2/amicited/heartbeat/{ping_token}/chart-24h.svg | Heartbeat Chart 24H|
 |[**heartbeatChart90d**](#heartbeatchart90d) | **GET** /v2/amicited/heartbeat/{ping_token}/chart-90d.svg | Heartbeat Chart 90D|
 |[**heartbeatPixel**](#heartbeatpixel) | **GET** /v2/amicited/heartbeat/{ping_token}/pixel.gif | Heartbeat Pixel|
@@ -42,6 +46,7 @@ All URIs are relative to *https://api.flowhunt.io*
 |[**pingHeartbeatPost**](#pingheartbeatpost) | **POST** /v2/amicited/heartbeat/{ping_token} | Ping Heartbeat Post|
 |[**resetHeartbeatToken**](#resetheartbeattoken) | **POST** /v2/amicited/domains/{domain_id}/uptime/heartbeats/{heartbeat_id}/reset-token | Reset Heartbeat Token|
 |[**resumeUptimeMonitor**](#resumeuptimemonitor) | **POST** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id}/resume | Resume Uptime Monitor|
+|[**revokeHeartbeatBadge**](#revokeheartbeatbadge) | **DELETE** /v2/amicited/domains/{domain_id}/uptime/heartbeats/{heartbeat_id}/badge | Revoke Heartbeat Badge|
 |[**revokeUptimeBadge**](#revokeuptimebadge) | **DELETE** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id}/badge | Revoke Uptime Badge|
 |[**setHeartbeatIncidentComment**](#setheartbeatincidentcomment) | **PATCH** /v2/amicited/domains/{domain_id}/uptime/heartbeats/{heartbeat_id}/incidents/{incident_id} | Set Heartbeat Incident Comment|
 |[**setUptimeIncidentComment**](#setuptimeincidentcomment) | **PATCH** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id}/incidents/{incident_id} | Set Uptime Incident Comment|
@@ -499,6 +504,64 @@ const { status, data } = await apiInstance.deleteUptimeMonitor(
 ### Return type
 
 **Completed**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **enableHeartbeatBadge**
+> UptimeHeartbeatSchema enableHeartbeatBadge()
+
+Enable the read-only public badge token for a heartbeat monitor.
+
+### Example
+
+```typescript
+import {
+    AmICitedUptimeApi,
+    Configuration
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new AmICitedUptimeApi(configuration);
+
+let domainId: string; // (default to undefined)
+let heartbeatId: string; // (default to undefined)
+let workspaceId: string; //Workspace scope (default to undefined)
+
+const { status, data } = await apiInstance.enableHeartbeatBadge(
+    domainId,
+    heartbeatId,
+    workspaceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **domainId** | [**string**] |  | defaults to undefined|
+| **heartbeatId** | [**string**] |  | defaults to undefined|
+| **workspaceId** | [**string**] | Workspace scope | defaults to undefined|
+
+
+### Return type
+
+**UptimeHeartbeatSchema**
 
 ### Authorization
 
@@ -1296,7 +1359,7 @@ let monitorId: string; // (default to undefined)
 let workspaceId: string; //Workspace scope (default to undefined)
 let limit: number; // (optional) (default to 20)
 let offset: number; // (optional) (default to 0)
-let status: string; //up / degraded / down (optional) (default to undefined)
+let status: string; //up / degraded / down / blocked (optional) (default to undefined)
 let minResponseBytes: number; // (optional) (default to undefined)
 let since: string; //ISO lower bound (optional) (default to undefined)
 let until: string; //ISO upper bound (optional) (default to undefined)
@@ -1323,7 +1386,7 @@ const { status, data } = await apiInstance.getUptimeRecentChecks(
 | **workspaceId** | [**string**] | Workspace scope | defaults to undefined|
 | **limit** | [**number**] |  | (optional) defaults to 20|
 | **offset** | [**number**] |  | (optional) defaults to 0|
-| **status** | [**string**] | up / degraded / down | (optional) defaults to undefined|
+| **status** | [**string**] | up / degraded / down / blocked | (optional) defaults to undefined|
 | **minResponseBytes** | [**number**] |  | (optional) defaults to undefined|
 | **since** | [**string**] | ISO lower bound | (optional) defaults to undefined|
 | **until** | [**string**] | ISO upper bound | (optional) defaults to undefined|
@@ -1571,6 +1634,162 @@ const { status, data } = await apiInstance.getUptimeTimeseries(
 ### Authorization
 
 [APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **heartbeatBadgeChart24h**
+> heartbeatBadgeChart24h()
+
+Return a cacheable 24h availability bar SVG resolved by the badge token.
+
+### Example
+
+```typescript
+import {
+    AmICitedUptimeApi,
+    Configuration
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new AmICitedUptimeApi(configuration);
+
+let badgeToken: string; // (default to undefined)
+
+const { status, data } = await apiInstance.heartbeatBadgeChart24h(
+    badgeToken
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **badgeToken** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **heartbeatBadgeChart90d**
+> heartbeatBadgeChart90d()
+
+Return a cacheable 90-day availability bar SVG resolved by the badge token.
+
+### Example
+
+```typescript
+import {
+    AmICitedUptimeApi,
+    Configuration
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new AmICitedUptimeApi(configuration);
+
+let badgeToken: string; // (default to undefined)
+
+const { status, data } = await apiInstance.heartbeatBadgeChart90d(
+    badgeToken
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **badgeToken** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **heartbeatBadgeWidget**
+> heartbeatBadgeWidget()
+
+Return a cacheable public SVG status badge resolved by the read-only badge token.
+
+### Example
+
+```typescript
+import {
+    AmICitedUptimeApi,
+    Configuration
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new AmICitedUptimeApi(configuration);
+
+let badgeToken: string; // (default to undefined)
+
+const { status, data } = await apiInstance.heartbeatBadgeWidget(
+    badgeToken
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **badgeToken** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+No authorization required
 
 ### HTTP request headers
 
@@ -2215,6 +2434,64 @@ const { status, data } = await apiInstance.resumeUptimeMonitor(
 ### Return type
 
 **UptimeMonitorSchema**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **revokeHeartbeatBadge**
+> UptimeHeartbeatSchema revokeHeartbeatBadge()
+
+Revoke the public badge token of a heartbeat monitor.
+
+### Example
+
+```typescript
+import {
+    AmICitedUptimeApi,
+    Configuration
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new AmICitedUptimeApi(configuration);
+
+let domainId: string; // (default to undefined)
+let heartbeatId: string; // (default to undefined)
+let workspaceId: string; //Workspace scope (default to undefined)
+
+const { status, data } = await apiInstance.revokeHeartbeatBadge(
+    domainId,
+    heartbeatId,
+    workspaceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **domainId** | [**string**] |  | defaults to undefined|
+| **heartbeatId** | [**string**] |  | defaults to undefined|
+| **workspaceId** | [**string**] | Workspace scope | defaults to undefined|
+
+
+### Return type
+
+**UptimeHeartbeatSchema**
 
 ### Authorization
 

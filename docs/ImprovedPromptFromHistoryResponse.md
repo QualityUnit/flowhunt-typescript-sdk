@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **rationale** | **string** |  | [optional] [default to undefined]
 **status** | [**SuggestionStatus**](SuggestionStatus.md) |  | [optional] [default to undefined]
 **job_id** | **string** |  | [optional] [default to undefined]
+**run_failed** | **boolean** | True when &#x60;status&#x60; is FAILED because the run itself failed or timed out, so retrying is the answer and rewording the annotation is not | [optional] [default to false]
 
 ## Example
 
@@ -27,6 +28,7 @@ const instance: ImprovedPromptFromHistoryResponse = {
     rationale,
     status,
     job_id,
+    run_failed,
 };
 ```
 

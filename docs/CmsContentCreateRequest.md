@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **post_type** | **string** | A post type slug from &#x60;cms_list_post_types&#x60;, e.g. post or page. | [default to undefined]
 **title** | **string** | The title. | [default to undefined]
-**body_markdown** | **string** | The body in markdown; images in it are uploaded to the CMS. | [default to undefined]
+**body_markdown** | **string** | The body in markdown. Image uploads depend on the CMS. | [default to undefined]
 **slug** | **string** |  | [optional] [default to undefined]
 **excerpt** | **string** |  | [optional] [default to undefined]
 **cover_image_url** | **string** |  | [optional] [default to undefined]

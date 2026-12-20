@@ -543,7 +543,7 @@ const apiInstance = new MemoryApi(configuration);
 
 let catId: string; // (default to undefined)
 let workspaceId: string; // (default to undefined)
-let file: string; // (default to undefined)
+let file: File; // (default to undefined)
 
 const { status, data } = await apiInstance.uploadMemoryNodeDocument(
     catId,
@@ -558,7 +558,7 @@ const { status, data } = await apiInstance.uploadMemoryNodeDocument(
 |------------- | ------------- | ------------- | -------------|
 | **catId** | [**string**] |  | defaults to undefined|
 | **workspaceId** | [**string**] |  | defaults to undefined|
-| **file** | [**string**] |  | defaults to undefined|
+| **file** | [**File**] |  | defaults to undefined|
 
 
 ### Return type

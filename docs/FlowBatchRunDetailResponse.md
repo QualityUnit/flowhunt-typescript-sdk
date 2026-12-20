@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **failed_rows** | **number** |  | [default to undefined]
 **created_at** | **string** |  | [optional] [default to undefined]
 **updated_at** | **string** |  | [optional] [default to undefined]
+**running_rows** | **number** | Number of rows in the whole batch that are running now | [optional] [default to 0]
 **rows** | [**Array&lt;FlowBatchRowResponse&gt;**](FlowBatchRowResponse.md) |  | [optional] [default to undefined]
 **next_cursor** | **number** |  | [optional] [default to undefined]
 
@@ -40,6 +41,7 @@ const instance: FlowBatchRunDetailResponse = {
     failed_rows,
     created_at,
     updated_at,
+    running_rows,
     rows,
     next_cursor,
 };

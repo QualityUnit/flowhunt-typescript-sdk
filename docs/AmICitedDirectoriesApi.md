@@ -32,7 +32,7 @@ let comparisonEndDate: string; //Last day of the comparison window, inclusive (o
 let directory: string; // (optional) (default to '/')
 let depth: number; // (optional) (default to undefined)
 let sortBy: DirectoryTreeSort; // (optional) (default to undefined)
-let sortOrder: SortOrder; // (optional) (default to undefined)
+let sortOrder: AppDomainAmicitedKeywordWarehouseModelsSortOrder; // (optional) (default to undefined)
 let offset: number; // (optional) (default to 0)
 let limit: number; // (optional) (default to 50)
 
@@ -67,7 +67,7 @@ const { status, data } = await apiInstance.getDirectoryTree(
 | **directory** | [**string**] |  | (optional) defaults to '/'|
 | **depth** | [**number**] |  | (optional) defaults to undefined|
 | **sortBy** | **DirectoryTreeSort** |  | (optional) defaults to undefined|
-| **sortOrder** | **SortOrder** |  | (optional) defaults to undefined|
+| **sortOrder** | **AppDomainAmicitedKeywordWarehouseModelsSortOrder** |  | (optional) defaults to undefined|
 | **offset** | [**number**] |  | (optional) defaults to 0|
 | **limit** | [**number**] |  | (optional) defaults to 50|
 

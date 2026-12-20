@@ -12,6 +12,9 @@ Name | Type | Description | Notes
 **amicited_integrations** | [**Array&lt;AmICitedOnboardingIntegration&gt;**](AmICitedOnboardingIntegration.md) | Integrations the user asked for in the AmICited wizard. | [optional] [default to undefined]
 **aistudio_integrations** | [**Array&lt;AIStudioOnboardingIntegration&gt;**](AIStudioOnboardingIntegration.md) | Systems the user asked their chatbot to reach in the AI Studio wizard. | [optional] [default to undefined]
 **aistudio_completed** | **boolean** | Whether the user finished the AI Studio chatbot wizard. | [optional] [default to false]
+**phone_number** | **string** |  | [optional] [default to undefined]
+**acquisition_channel** | [**AcquisitionChannel**](AcquisitionChannel.md) |  | [optional] [default to undefined]
+**acquisition_channel_other** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -25,6 +28,9 @@ const instance: OnboardingStateResponse = {
     amicited_integrations,
     aistudio_integrations,
     aistudio_completed,
+    phone_number,
+    acquisition_channel,
+    acquisition_channel_other,
 };
 ```
 

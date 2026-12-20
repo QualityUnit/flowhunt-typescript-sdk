@@ -1,0 +1,39 @@
+# KeywordListSummaryResponse
+
+A saved list with UTC timestamps.
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**list_id** | **string** |  | [default to undefined]
+**name** | **string** |  | [default to undefined]
+**country** | **string** |  | [default to undefined]
+**language** | **string** |  | [default to undefined]
+**is_shared** | **boolean** |  | [default to undefined]
+**is_starred** | **boolean** |  | [default to undefined]
+**keyword_count** | **number** |  | [default to undefined]
+**is_owner** | **boolean** |  | [default to undefined]
+**created_at** | **string** |  | [default to undefined]
+**updated_at** | **string** |  | [default to undefined]
+
+## Example
+
+```typescript
+import { KeywordListSummaryResponse } from 'flowhunt';
+
+const instance: KeywordListSummaryResponse = {
+    list_id,
+    name,
+    country,
+    language,
+    is_shared,
+    is_starred,
+    keyword_count,
+    is_owner,
+    created_at,
+    updated_at,
+};
+```
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

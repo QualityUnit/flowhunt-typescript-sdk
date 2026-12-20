@@ -215,7 +215,7 @@ let minImpressions: number; // (optional) (default to 0)
 let positionMin: number; // (optional) (default to undefined)
 let positionMax: number; // (optional) (default to undefined)
 let sortBy: OrganicSearchSort; // (optional) (default to undefined)
-let sortOrder: SortOrder; // (optional) (default to undefined)
+let sortOrder: AppDomainAmicitedKeywordWarehouseModelsSortOrder; // (optional) (default to undefined)
 let offset: number; // (optional) (default to 0)
 let limit: number; // (optional) (default to 50)
 
@@ -262,7 +262,7 @@ const { status, data } = await apiInstance.getBingWmtDirectories(
 | **positionMin** | [**number**] |  | (optional) defaults to undefined|
 | **positionMax** | [**number**] |  | (optional) defaults to undefined|
 | **sortBy** | **OrganicSearchSort** |  | (optional) defaults to undefined|
-| **sortOrder** | **SortOrder** |  | (optional) defaults to undefined|
+| **sortOrder** | **AppDomainAmicitedKeywordWarehouseModelsSortOrder** |  | (optional) defaults to undefined|
 | **offset** | [**number**] |  | (optional) defaults to 0|
 | **limit** | [**number**] |  | (optional) defaults to 50|
 
@@ -321,7 +321,7 @@ let minImpressions: number; // (optional) (default to 0)
 let positionMin: number; // (optional) (default to undefined)
 let positionMax: number; // (optional) (default to undefined)
 let sortBy: OrganicSearchSort; // (optional) (default to undefined)
-let sortOrder: SortOrder; // (optional) (default to undefined)
+let sortOrder: AppDomainAmicitedKeywordWarehouseModelsSortOrder; // (optional) (default to undefined)
 let offset: number; // (optional) (default to 0)
 let limit: number; // (optional) (default to 50)
 
@@ -368,7 +368,7 @@ const { status, data } = await apiInstance.getBingWmtOverview(
 | **positionMin** | [**number**] |  | (optional) defaults to undefined|
 | **positionMax** | [**number**] |  | (optional) defaults to undefined|
 | **sortBy** | **OrganicSearchSort** |  | (optional) defaults to undefined|
-| **sortOrder** | **SortOrder** |  | (optional) defaults to undefined|
+| **sortOrder** | **AppDomainAmicitedKeywordWarehouseModelsSortOrder** |  | (optional) defaults to undefined|
 | **offset** | [**number**] |  | (optional) defaults to 0|
 | **limit** | [**number**] |  | (optional) defaults to 50|
 
@@ -427,7 +427,7 @@ let minImpressions: number; // (optional) (default to 0)
 let positionMin: number; // (optional) (default to undefined)
 let positionMax: number; // (optional) (default to undefined)
 let sortBy: OrganicSearchSort; // (optional) (default to undefined)
-let sortOrder: SortOrder; // (optional) (default to undefined)
+let sortOrder: AppDomainAmicitedKeywordWarehouseModelsSortOrder; // (optional) (default to undefined)
 let offset: number; // (optional) (default to 0)
 let limit: number; // (optional) (default to 50)
 
@@ -474,7 +474,7 @@ const { status, data } = await apiInstance.getBingWmtPages(
 | **positionMin** | [**number**] |  | (optional) defaults to undefined|
 | **positionMax** | [**number**] |  | (optional) defaults to undefined|
 | **sortBy** | **OrganicSearchSort** |  | (optional) defaults to undefined|
-| **sortOrder** | **SortOrder** |  | (optional) defaults to undefined|
+| **sortOrder** | **AppDomainAmicitedKeywordWarehouseModelsSortOrder** |  | (optional) defaults to undefined|
 | **offset** | [**number**] |  | (optional) defaults to 0|
 | **limit** | [**number**] |  | (optional) defaults to 50|
 
@@ -533,7 +533,7 @@ let minImpressions: number; // (optional) (default to 0)
 let positionMin: number; // (optional) (default to undefined)
 let positionMax: number; // (optional) (default to undefined)
 let sortBy: OrganicSearchSort; // (optional) (default to undefined)
-let sortOrder: SortOrder; // (optional) (default to undefined)
+let sortOrder: AppDomainAmicitedKeywordWarehouseModelsSortOrder; // (optional) (default to undefined)
 let offset: number; // (optional) (default to 0)
 let limit: number; // (optional) (default to 50)
 
@@ -580,7 +580,7 @@ const { status, data } = await apiInstance.getBingWmtQueries(
 | **positionMin** | [**number**] |  | (optional) defaults to undefined|
 | **positionMax** | [**number**] |  | (optional) defaults to undefined|
 | **sortBy** | **OrganicSearchSort** |  | (optional) defaults to undefined|
-| **sortOrder** | **SortOrder** |  | (optional) defaults to undefined|
+| **sortOrder** | **AppDomainAmicitedKeywordWarehouseModelsSortOrder** |  | (optional) defaults to undefined|
 | **offset** | [**number**] |  | (optional) defaults to 0|
 | **limit** | [**number**] |  | (optional) defaults to 50|
 

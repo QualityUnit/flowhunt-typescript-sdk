@@ -32,6 +32,9 @@ Name | Type | Description | Notes
 **created_at** | **string** |  | [default to undefined]
 **last_error** | **string** |  | [optional] [default to undefined]
 **progress** | **number** |  | [default to undefined]
+**pages_per_minute** | **number** |  | [optional] [default to undefined]
+**estimated_finish_at** | **string** |  | [optional] [default to undefined]
+**slowed_down** | **boolean** |  | [optional] [default to false]
 
 ## Example
 
@@ -65,6 +68,9 @@ const instance: SiteAuditRunSchema = {
     created_at,
     last_error,
     progress,
+    pages_per_minute,
+    estimated_finish_at,
+    slowed_down,
 };
 ```
 

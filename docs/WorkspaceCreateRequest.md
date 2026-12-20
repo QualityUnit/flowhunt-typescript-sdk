@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **string** | Name of the workspace | [default to undefined]
+**owner_workspace_id** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -14,6 +15,7 @@ import { WorkspaceCreateRequest } from 'flowhunt';
 
 const instance: WorkspaceCreateRequest = {
     name,
+    owner_workspace_id,
 };
 ```
 

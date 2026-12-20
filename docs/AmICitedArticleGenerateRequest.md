@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **tag_id** | **string** |  | [optional] [default to undefined]
 **custom_instructions** | **string** |  | [optional] [default to undefined]
 **flow_id** | **string** |  | [optional] [default to undefined]
+**post_type_id** | **string** |  | [optional] [default to undefined]
 **content_score_id** | **string** |  | [optional] [default to undefined]
 
 ## Example
@@ -28,6 +29,7 @@ const instance: AmICitedArticleGenerateRequest = {
     tag_id,
     custom_instructions,
     flow_id,
+    post_type_id,
     content_score_id,
 };
 ```

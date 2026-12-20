@@ -29,9 +29,9 @@ let domainId: string; //AmICited domain to report on (default to undefined)
 let days: number; //Window size ending today (UTC). (optional) (default to 30)
 let startDate: string; //First day of a custom range (UTC). With end_date, overrides days. (optional) (default to undefined)
 let endDate: string; //Last day of a custom range, inclusive (UTC). (optional) (default to undefined)
-let provider: string; //Restrict every figure to one AI engine (e.g. \'chatgpt\', \'google_ai_overview\'). Omit for all engines. (optional) (default to undefined)
+let provider: string; //Any of 1–32 comma-separated provider slugs. (optional) (default to undefined)
 let country: string; //Restrict results to a single tracking country (ISO alpha-2, e.g. \'US\', \'DE\'). Omit for all countries. (optional) (default to undefined)
-let tagId: string; //Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional) (default to undefined)
+let tagId: string; //Any of 1–100 comma-separated tag UUIDs. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getSentiment(
     workspaceId,
@@ -54,9 +54,9 @@ const { status, data } = await apiInstance.getSentiment(
 | **days** | [**number**] | Window size ending today (UTC). | (optional) defaults to 30|
 | **startDate** | [**string**] | First day of a custom range (UTC). With end_date, overrides days. | (optional) defaults to undefined|
 | **endDate** | [**string**] | Last day of a custom range, inclusive (UTC). | (optional) defaults to undefined|
-| **provider** | [**string**] | Restrict every figure to one AI engine (e.g. \&#39;chatgpt\&#39;, \&#39;google_ai_overview\&#39;). Omit for all engines. | (optional) defaults to undefined|
+| **provider** | [**string**] | Any of 1–32 comma-separated provider slugs. | (optional) defaults to undefined|
 | **country** | [**string**] | Restrict results to a single tracking country (ISO alpha-2, e.g. \&#39;US\&#39;, \&#39;DE\&#39;). Omit for all countries. | (optional) defaults to undefined|
-| **tagId** | [**string**] | Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. | (optional) defaults to undefined|
+| **tagId** | [**string**] | Any of 1–100 comma-separated tag UUIDs. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -169,9 +169,9 @@ let domainId: string; //AmICited domain to report on (default to undefined)
 let days: number; //Window size ending today (UTC). (optional) (default to 30)
 let startDate: string; //First day of a custom range (UTC). With end_date, overrides days. (optional) (default to undefined)
 let endDate: string; //Last day of a custom range, inclusive (UTC). (optional) (default to undefined)
-let provider: string; //Restrict every figure to one AI engine (e.g. \'chatgpt\', \'google_ai_overview\'). Omit for all engines. (optional) (default to undefined)
+let provider: string; //Any of 1–32 comma-separated provider slugs. (optional) (default to undefined)
 let country: string; //Restrict results to a single tracking country (ISO alpha-2, e.g. \'US\', \'DE\'). Omit for all countries. (optional) (default to undefined)
-let tagId: string; //Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional) (default to undefined)
+let tagId: string; //Any of 1–100 comma-separated tag UUIDs. (optional) (default to undefined)
 let brand: string; //One brand\'s normalized key, as the report\'s brand rows carry it. Omit for every brand. (optional) (default to undefined)
 let limit: number; //Rows per page. (optional) (default to 25)
 let offset: number; //Rows to skip. (optional) (default to 0)
@@ -200,9 +200,9 @@ const { status, data } = await apiInstance.getSentimentMentions(
 | **days** | [**number**] | Window size ending today (UTC). | (optional) defaults to 30|
 | **startDate** | [**string**] | First day of a custom range (UTC). With end_date, overrides days. | (optional) defaults to undefined|
 | **endDate** | [**string**] | Last day of a custom range, inclusive (UTC). | (optional) defaults to undefined|
-| **provider** | [**string**] | Restrict every figure to one AI engine (e.g. \&#39;chatgpt\&#39;, \&#39;google_ai_overview\&#39;). Omit for all engines. | (optional) defaults to undefined|
+| **provider** | [**string**] | Any of 1–32 comma-separated provider slugs. | (optional) defaults to undefined|
 | **country** | [**string**] | Restrict results to a single tracking country (ISO alpha-2, e.g. \&#39;US\&#39;, \&#39;DE\&#39;). Omit for all countries. | (optional) defaults to undefined|
-| **tagId** | [**string**] | Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. | (optional) defaults to undefined|
+| **tagId** | [**string**] | Any of 1–100 comma-separated tag UUIDs. | (optional) defaults to undefined|
 | **brand** | [**string**] | One brand\&#39;s normalized key, as the report\&#39;s brand rows carry it. Omit for every brand. | (optional) defaults to undefined|
 | **limit** | [**number**] | Rows per page. | (optional) defaults to 25|
 | **offset** | [**number**] | Rows to skip. | (optional) defaults to 0|

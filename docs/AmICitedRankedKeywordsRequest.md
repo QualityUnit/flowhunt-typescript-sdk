@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **url** | **string** | URL (or domain) to analyze | [default to undefined]
 **country** | **string** | ISO alpha-2 tracking country | [optional] [default to 'US']
 **limit** | **number** | Maximum number of ranked keywords to return | [optional] [default to 100]
+**transactional_domain** | **boolean** | Find transactional organic keywords across the domain | [optional] [default to false]
 
 ## Example
 
@@ -19,6 +20,7 @@ const instance: AmICitedRankedKeywordsRequest = {
     url,
     country,
     limit,
+    transactional_domain,
 };
 ```
 

@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **integration_id** | **string** |  | [default to undefined]
 **account_name** | **string** |  | [optional] [default to undefined]
 **external_account_id** | **string** |  | [optional] [default to undefined]
+**external_account_ids** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 **external_property** | **string** |  | [optional] [default to undefined]
 **brand_terms** | **Array&lt;string&gt;** |  | [default to undefined]
 **auto_indexing_enabled** | **boolean** |  | [default to undefined]
@@ -32,6 +33,7 @@ const instance: AmICitedPlatformConnectionResponse = {
     integration_id,
     account_name,
     external_account_id,
+    external_account_ids,
     external_property,
     brand_terms,
     auto_indexing_enabled,

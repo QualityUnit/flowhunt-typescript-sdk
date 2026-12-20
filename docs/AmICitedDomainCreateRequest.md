@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **brand_name** | **string** |  | [optional] [default to undefined]
 **tags** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 **alert_settings** | [**AmICitedAlertSettings**](AmICitedAlertSettings.md) |  | [optional] [default to undefined]
+**visibility_only** | **boolean** |  | [optional] [default to false]
 
 ## Example
 
@@ -21,6 +22,7 @@ const instance: AmICitedDomainCreateRequest = {
     brand_name,
     tags,
     alert_settings,
+    visibility_only,
 };
 ```
 

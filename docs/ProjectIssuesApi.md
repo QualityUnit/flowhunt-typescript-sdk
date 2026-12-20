@@ -673,7 +673,7 @@ const apiInstance = new ProjectIssuesApi(configuration);
 let projectId: string; // (default to undefined)
 let issueId: string; // (default to undefined)
 let workspaceId: string; // (default to undefined)
-let file: string; //The file to attach (default to undefined)
+let file: File; //The file to attach (default to undefined)
 let caption: string; // (optional) (default to undefined)
 
 const { status, data } = await apiInstance.uploadArtefact(
@@ -692,7 +692,7 @@ const { status, data } = await apiInstance.uploadArtefact(
 | **projectId** | [**string**] |  | defaults to undefined|
 | **issueId** | [**string**] |  | defaults to undefined|
 | **workspaceId** | [**string**] |  | defaults to undefined|
-| **file** | [**string**] | The file to attach | defaults to undefined|
+| **file** | [**File**] | The file to attach | defaults to undefined|
 | **caption** | [**string**] |  | (optional) defaults to undefined|
 
 

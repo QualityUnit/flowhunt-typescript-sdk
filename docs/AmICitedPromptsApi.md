@@ -20,6 +20,7 @@ All URIs are relative to *https://api.flowhunt.io*
 |[**getAmicitedPromptMonitoringForecast**](#getamicitedpromptmonitoringforecast) | **GET** /v2/amicited/prompts/monitoring/forecast | Get Amicited Prompt Monitoring Forecast|
 |[**getAmicitedPromptsCsvExportStatus**](#getamicitedpromptscsvexportstatus) | **GET** /v2/amicited/prompts/export-csv/{task_id} | Get Amicited Prompts Csv Export Status|
 |[**listAmicitedPromptArticles**](#listamicitedpromptarticles) | **GET** /v2/amicited/domains/{domain_id}/prompts/{prompt_id}/articles | List Amicited Prompt Articles|
+|[**listAmicitedPromptFanoutSuggestions**](#listamicitedpromptfanoutsuggestions) | **GET** /v2/amicited/domains/{domain_id}/prompts/fan-out-suggestions | List Amicited Prompt Fanout Suggestions|
 |[**listAmicitedPrompts**](#listamicitedprompts) | **GET** /v2/amicited/prompts/ | List Amicited Prompts|
 |[**listAmicitedProviders**](#listamicitedproviders) | **GET** /v2/amicited/prompts/providers | List Amicited Providers|
 |[**lookupAmicitedPrompts**](#lookupamicitedprompts) | **POST** /v2/amicited/prompts/bulk-lookup | Lookup Amicited Prompts|
@@ -28,6 +29,7 @@ All URIs are relative to *https://api.flowhunt.io*
 |[**reprocessAmicitedPrompt**](#reprocessamicitedprompt) | **POST** /v2/amicited/domains/{domain_id}/prompts/{prompt_id}/reprocess | Reprocess Amicited Prompt|
 |[**reprocessAmicitedPromptsBulk**](#reprocessamicitedpromptsbulk) | **POST** /v2/amicited/prompts/bulk-reprocess | Reprocess Amicited Prompts Bulk|
 |[**setAmicitedPromptCoverageOwner**](#setamicitedpromptcoverageowner) | **PUT** /v2/amicited/domains/{domain_id}/prompts/{prompt_id}/coverage/owner | Set Amicited Prompt Coverage Owner|
+|[**setAmicitedPromptsCountryBulk**](#setamicitedpromptscountrybulk) | **POST** /v2/amicited/prompts/bulk-country | Set Amicited Prompts Country Bulk|
 |[**setAmicitedPromptsProvidersBulk**](#setamicitedpromptsprovidersbulk) | **POST** /v2/amicited/prompts/bulk-providers | Set Amicited Prompts Providers Bulk|
 |[**setAmicitedPromptsScheduleBulk**](#setamicitedpromptsschedulebulk) | **POST** /v2/amicited/prompts/bulk-schedule | Set Amicited Prompts Schedule Bulk|
 |[**setAmicitedPromptsTagBulk**](#setamicitedpromptstagbulk) | **POST** /v2/amicited/prompts/bulk-tag | Set Amicited Prompts Tag Bulk|
@@ -769,7 +771,7 @@ let domainId: string; // (default to undefined)
 let workspaceId: string; // (default to undefined)
 let days: number; //Window length in days; ignored when start_date and end_date are given (optional) (default to 30)
 let startDate: string; //First day (UTC) of a custom range; needs end_date (optional) (default to undefined)
-let endDate: string; //Last day (UTC) of a custom range of at most 365 days; overrides days (optional) (default to undefined)
+let endDate: string; //Last day (UTC) of a custom range of at most 3660 days; overrides days (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getAmicitedPromptFanoutHistory(
     promptId,
@@ -790,7 +792,7 @@ const { status, data } = await apiInstance.getAmicitedPromptFanoutHistory(
 | **workspaceId** | [**string**] |  | defaults to undefined|
 | **days** | [**number**] | Window length in days; ignored when start_date and end_date are given | (optional) defaults to 30|
 | **startDate** | [**string**] | First day (UTC) of a custom range; needs end_date | (optional) defaults to undefined|
-| **endDate** | [**string**] | Last day (UTC) of a custom range of at most 365 days; overrides days | (optional) defaults to undefined|
+| **endDate** | [**string**] | Last day (UTC) of a custom range of at most 3660 days; overrides days | (optional) defaults to undefined|
 
 
 ### Return type
@@ -998,6 +1000,60 @@ const { status, data } = await apiInstance.listAmicitedPromptArticles(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **listAmicitedPromptFanoutSuggestions**
+> AmICitedPromptFanOutSuggestionsResponse listAmicitedPromptFanoutSuggestions()
+
+
+### Example
+
+```typescript
+import {
+    AmICitedPromptsApi,
+    Configuration
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new AmICitedPromptsApi(configuration);
+
+let domainId: string; // (default to undefined)
+let workspaceId: string; // (default to undefined)
+
+const { status, data } = await apiInstance.listAmicitedPromptFanoutSuggestions(
+    domainId,
+    workspaceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **domainId** | [**string**] |  | defaults to undefined|
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**AmICitedPromptFanOutSuggestionsResponse**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **listAmicitedPrompts**
 > AmICitedPromptListResponse listAmicitedPrompts()
 
@@ -1018,6 +1074,7 @@ let workspaceId: string; // (default to undefined)
 let domainId: string; //AmICited domain ID (default to undefined)
 let tagId: string; //Optional tag filter (optional) (default to undefined)
 let search: string; //Case-insensitive substring match on prompt text (optional) (default to undefined)
+let collector: 'desktop' | 'cloud'; //Only prompts AmICited Desktop checks (\'desktop\') or the cloud checks (\'cloud\'). Omit for both. On prompts-metrics it narrows the rows, not the header stats. (optional) (default to undefined)
 let limit: number; // (optional) (default to 50)
 let offset: number; // (optional) (default to 0)
 
@@ -1026,6 +1083,7 @@ const { status, data } = await apiInstance.listAmicitedPrompts(
     domainId,
     tagId,
     search,
+    collector,
     limit,
     offset
 );
@@ -1039,6 +1097,7 @@ const { status, data } = await apiInstance.listAmicitedPrompts(
 | **domainId** | [**string**] | AmICited domain ID | defaults to undefined|
 | **tagId** | [**string**] | Optional tag filter | (optional) defaults to undefined|
 | **search** | [**string**] | Case-insensitive substring match on prompt text | (optional) defaults to undefined|
+| **collector** | [**&#39;desktop&#39; | &#39;cloud&#39;**]**Array<&#39;desktop&#39; &#124; &#39;cloud&#39;>** | Only prompts AmICited Desktop checks (\&#39;desktop\&#39;) or the cloud checks (\&#39;cloud\&#39;). Omit for both. On prompts-metrics it narrows the rows, not the header stats. | (optional) defaults to undefined|
 | **limit** | [**number**] |  | (optional) defaults to 50|
 | **offset** | [**number**] |  | (optional) defaults to 0|
 
@@ -1444,6 +1503,62 @@ const { status, data } = await apiInstance.setAmicitedPromptCoverageOwner(
 ### Return type
 
 **PromptOwnerResponse**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **setAmicitedPromptsCountryBulk**
+> AmICitedPromptBulkCountryResponse setAmicitedPromptsCountryBulk(amICitedPromptBulkCountryRequest)
+
+Move many AmICited prompts to another tracking country. Prompts that already exist in that country are left in place and returned as skipped.
+
+### Example
+
+```typescript
+import {
+    AmICitedPromptsApi,
+    Configuration,
+    AmICitedPromptBulkCountryRequest
+} from 'flowhunt';
+
+const configuration = new Configuration();
+const apiInstance = new AmICitedPromptsApi(configuration);
+
+let workspaceId: string; // (default to undefined)
+let amICitedPromptBulkCountryRequest: AmICitedPromptBulkCountryRequest; //
+
+const { status, data } = await apiInstance.setAmicitedPromptsCountryBulk(
+    workspaceId,
+    amICitedPromptBulkCountryRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **amICitedPromptBulkCountryRequest** | **AmICitedPromptBulkCountryRequest**|  | |
+| **workspaceId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**AmICitedPromptBulkCountryResponse**
 
 ### Authorization
 

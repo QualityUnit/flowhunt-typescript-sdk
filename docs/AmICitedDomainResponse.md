@@ -16,7 +16,6 @@ Name | Type | Description | Notes
 **alert_settings** | [**AmICitedAlertSettings**](AmICitedAlertSettings.md) |  | [optional] [default to undefined]
 **cms_source** | **string** |  | [optional] [default to undefined]
 **cms_mcp_connector_ids** | **Array&lt;string | null&gt;** |  | [optional] [default to undefined]
-**is_active** | **boolean** |  | [default to undefined]
 **sitemap_annotations_enabled** | **boolean** |  | [default to undefined]
 **page_query_mode** | [**PageQueryMode**](PageQueryMode.md) |  | [default to undefined]
 **page_query_parameters** | **Array&lt;string&gt;** |  | [default to undefined]
@@ -44,7 +43,6 @@ const instance: AmICitedDomainResponse = {
     alert_settings,
     cms_source,
     cms_mcp_connector_ids,
-    is_active,
     sitemap_annotations_enabled,
     page_query_mode,
     page_query_parameters,

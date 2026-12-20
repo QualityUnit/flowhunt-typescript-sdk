@@ -232,7 +232,7 @@ const { status, data } = await apiInstance.deleteChatbot(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getChatbot**
-> ChatbotResponse getChatbot()
+> ChatbotEmbedResponse getChatbot()
 
 Return a chatbot\'s configuration.  Deliberately reachable without a credential: the embedded widget loader and the public ``/start_chat`` share page read a chatbot\'s appearance on behalf of anonymous site visitors. Such a caller gets only the embed-safe subset — a signed-in user with workspace ``READ`` gets the full response (#7268).
 
@@ -266,7 +266,7 @@ const { status, data } = await apiInstance.getChatbot(
 
 ### Return type
 
-**ChatbotResponse**
+**ChatbotEmbedResponse**
 
 ### Authorization
 

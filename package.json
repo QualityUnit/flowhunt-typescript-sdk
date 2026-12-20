@@ -1,6 +1,6 @@
 {
   "name": "flowhunt",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "description": "OpenAPI client for flowhunt",
   "author": "FlowHunt Team <support@flowhunt.io>",
   "repository": {
